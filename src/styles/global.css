@@ -209,17 +209,6 @@
   box-sizing: border-box;
 }
 
-/* Con el menú móvil abierto, la página de detrás no se desplaza.
-   El bloqueo va acotado al breakpoint móvil a propósito: por encima de
-   768px el menú no existe, y si el estado se quedase abierto (por
-   ejemplo al girar el móvil) la página quedaría sin scroll y sin nada
-   visible que cerrar. Acotándolo, eso no puede pasar. */
-@media (max-width: 767.98px) {
-  body:has(#menu-movil:not([hidden])) {
-    overflow: hidden;
-  }
-}
-
 /* Esqueleto de página. Lo comparten todas las plantillas: de borde a
    borde, con el margen y el hueco entre bandas en tokens. Una página
    que necesite otro ritmo redefine --space-band en su propio ámbito,
@@ -402,7 +391,7 @@
 }
 
 /* Superficies oscuras: el anillo pasa a blanco por herencia. */
-:where(.nav, .menu, .footer) {
+:where(.footer) {
   --focus-ring-color: var(--color-on-dark);
 }
 

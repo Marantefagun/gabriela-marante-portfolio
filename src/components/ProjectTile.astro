@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../data/projects';
+
+/* Tarjeta de proyecto de la home: panel oscuro con la imagen dentro y,
+   debajo, el nombre a la izquierda y las etiquetas apiladas a la
+   derecha. Toda la tarjeta es el enlace. */
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  title: string;
+  slug: string;
+  tags: string[];
+  /* La destacada ocupa las dos columnas en escritorio. */
+  feature?: boolean;
+  badge?: ImageMetadata;
+  badgeAlt?: string;
+}
+
+const { image, alt, title, slug, tags, feature = false, badge, badgeAlt = '' } = Astro.props;
+
+const proyecto = projects.find((p) => p.slug === slug);
+const href = proyecto?.published ? `/projects/${proyecto.slug}` : undefined;
+const Tag = href ? 'a' : 'div';
+
+const sizes = feature
+  ? '(min-width: 768px) calc(100vw - 112px), calc(100vw - 56px)'
+  : '(min-width: 1200px) calc((100vw - 136px) / 2), (min-width: 768px) calc(100vw - 112px), calc(100vw - 56px)';
+---
+
+<Tag
+  class:list={['tile', feature && 'tile--feature']}
+  href={href}
+  data-cursor-zona={href ? '' : undefined}
+>
+  <div class="tile__media">
+    <Image
+      class="tile__image"
+      src={image}
+      alt={alt}
+      widths={[400, 800, 1200, 1600, 2400]}
+      sizes={sizes}
+    />
+    {
+      badge && (
+        <div class="tile__badge">
+          <Image class="tile__badge-image" src={badge} alt={badgeAlt} width={171} height={171} />
+        </div>
+      )
+    }
+  </div>
+
+  <div class="tile__info">
+    <h3 class="tile__title">{title}</h3>
+    <ul class="tile__tags" aria-label="Topics">
+      {tags.map((t) => <li>{t}</li>)}
+    </ul>
+  </div>
+</Tag>
+
+<style>
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 12px 12px var(--space-3);
+    border-radius: 4px;
+    background-color: var(--color-ink);
+    color: var(--color-on-dark);
+    text-decoration: none;
+  }
+
+  .tile--feature {
+    grid-column: 1 / -1;
+  }
+
+  .tile__media {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 4 / 3;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .tile--feature .tile__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (min-width: 768px) {
+    .tile--feature .tile__media {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  .tile__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  a.tile:hover .tile__image,
+  a.tile:focus-visible .tile__image {
+    transform: scale(1.03);
+  }
+
+  @media (hover: hover) {
+    a.tile {
+      cursor: none;
+    }
+  }
+
+  /* Sello del premio: recorte exacto del original cuadrado. */
+  .tile__badge {
+    position: relative;
+    width: 148px;
+    height: 74px;
+    margin: var(--space-3);
+    background-color: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .tile__badge-image {
+    position: absolute;
+    top: -64.84%;
+    left: -7.46%;
+    width: 115.24%;
+    height: 230.07%;
+    max-width: none;
+  }
+
+  .tile__info {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0 4px;
+  }
+
+  .tile__title {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: var(--weight-regular);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .tile__tags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 0;
+    padding: 0;
+    color: var(--color-muted-on-dark);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    text-align: right;
+    text-transform: uppercase;
+    white-space: nowrap;
+    list-style: none;
+  }
+
+  a.tile:hover .tile__tags,
+  a.tile:focus-visible .tile__tags {
+    color: var(--color-on-dark);
+  }
+</style>

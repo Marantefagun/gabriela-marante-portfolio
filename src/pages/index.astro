@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Hero from '../components/Hero.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectTile from '../components/ProjectTile.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BackToTop from '../components/BackToTop.astro';
 
@@ -19,63 +19,61 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
     <SiteNav />
 
     <Hero
-      headline="Hi! I’m Gaby, a Product Designer passionate about AI Interactions & Data Analytics."
-      lead="I design data-driven products that simplify complex information. With a background in DevOps, I help businesses make smarter decisions through design."
-    />
+      eyebrow="Portfolio ’26"
+      status="Based in Madrid"
+      lead="Hi! I’m Gaby, a Product Designer passionate about AI interactions and data analytics. With a background in DevOps, I design data-driven products that simplify complex information and help businesses make smarter decisions."
+      cta={{ href: '/contact', label: 'Get in touch' }}
+    >
+      <em>UX design</em> for <em>data</em> &amp; <em>AI</em> products that turn complexity into clarity
+    </Hero>
 
-    <div class="projects" id="projects">
-      <section class="group">
-        <h2 class="group__title">Data Analysis Use Cases in Graphext</h2>
+    <section class="work" id="projects" aria-labelledby="work-title">
+      <div class="work__head">
+        <h2 class="work__title" id="work-title">Selected work</h2>
+        <span class="work__count">(05)</span>
+      </div>
 
-        <div class="grid">
-          <ProjectCard
-            image={graphext1}
-            alt="Portátil mostrando un panel de Graphext con flujos de integración de datos."
-            title="Data Integration Flows"
-            slug="data-integration-flows"
-          />
-          <ProjectCard
-            image={graphext2}
-            alt="Portátil sobre un escritorio con un cuadro de mando de métricas en Graphext."
-            title="AI for Creating Metrics"
-            slug="ai-for-creating-metrics"
-          />
-        </div>
-      </section>
-
-      <section class="group">
-        <h2 class="group__title">Data &amp; AI projects</h2>
-
-        <ProjectCard
+      <div class="work__grid">
+        <ProjectTile
           image={serinaOrb}
           alt="Persona con unas gafas de realidad virtual en un entorno clínico, usando Serina Orb."
           title="Serina Orb"
-            slug="serina-orb"
-          subtitle="(VR for healthcare meditation)"
-          variant="feature"
+          slug="serina-orb"
+          tags={['VR', 'Healthcare', 'Meditation', 'iF Design Award']}
+          feature
           badge={ifDesignAward}
           badgeAlt="iF Design Award 2023"
         />
-
-        <div class="grid">
-          <ProjectCard
-            image={nuba}
-            alt="Profesional sanitario sosteniendo una tableta con el panel de Nuba."
-            title="Nuba"
-            slug="nuba"
-            subtitle="(AI assistant & data management)"
-          />
-          <ProjectCard
-            image={bubblaOppo}
-            alt="Dos móviles plegables de OPPO mostrando la aplicación Bubbla."
-            title="BUBBLA x OPPO"
-            slug="bubbla-x-oppo"
-            subtitle="(Generative environmental data)"
-            variant="tall"
-          />
-        </div>
-      </section>
-    </div>
+        <ProjectTile
+          image={graphext1}
+          alt="Portátil mostrando un panel de Graphext con flujos de integración de datos."
+          title="Data Integration Flows"
+          slug="data-integration-flows"
+          tags={['Graphext', 'Data', 'UX/UI design']}
+        />
+        <ProjectTile
+          image={graphext2}
+          alt="Portátil sobre un escritorio con un cuadro de mando de métricas en Graphext."
+          title="AI for Creating Metrics"
+          slug="ai-for-creating-metrics"
+          tags={['Graphext', 'AI', 'Data analytics']}
+        />
+        <ProjectTile
+          image={nuba}
+          alt="Profesional sanitario sosteniendo una tableta con el panel de Nuba."
+          title="Nuba"
+          slug="nuba"
+          tags={['AI assistant', 'Data management', 'Healthcare']}
+        />
+        <ProjectTile
+          image={bubblaOppo}
+          alt="Dos móviles plegables de OPPO mostrando la aplicación Bubbla."
+          title="BUBBLA x OPPO"
+          slug="bubbla-x-oppo"
+          tags={['Generative design', 'Environmental data', 'Mobile']}
+        />
+      </div>
+    </section>
 
     <div class="page__end">
       <BackToTop />
@@ -89,32 +87,35 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
 </Layout>
 
 <style>
-  .projects {
+  .work {
     display: flex;
     flex-direction: column;
-    gap: var(--space-section);
+    gap: var(--space-2);
   }
 
-  .group {
+  .work__head {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .group__title {
-    margin: 0;
-    color: var(--color-brand);
-    font-family: var(--font-display);
-    font-size: var(--text-section);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-default);
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
   }
 
-  .grid {
+  .work__title {
+    margin: 0;
+    font-size: inherit;
+    font-weight: var(--weight-medium);
+  }
+
+  .work__count {
+    color: var(--color-muted);
+  }
+
+  .work__grid {
     display: grid;
     grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
-    gap: var(--layout-gutter);
+    gap: 12px;
   }
 
   /* Ancla del botón "subir", que va fuera de flujo sobre el footer y,
