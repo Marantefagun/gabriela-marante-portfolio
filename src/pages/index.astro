@@ -28,10 +28,7 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
     </Hero>
 
     <section class="work" id="projects" aria-labelledby="work-title">
-      <div class="work__head">
-        <h2 class="work__title" id="work-title">Selected work</h2>
-        <span class="work__count">(05)</span>
-      </div>
+      <h2 class="work__title" id="work-title">Selected works</h2>
 
       <div class="work__grid">
         <ProjectTile
@@ -39,7 +36,7 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
           alt="Persona con unas gafas de realidad virtual en un entorno clínico, usando Serina Orb."
           title="Serina Orb"
           slug="serina-orb"
-          tags={['VR', 'Healthcare', 'Meditation', 'iF Design Award']}
+          index={1}
           feature
           badge={ifDesignAward}
           badgeAlt="iF Design Award 2023"
@@ -49,28 +46,28 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
           alt="Portátil mostrando un panel de Graphext con flujos de integración de datos."
           title="Data Integration Flows"
           slug="data-integration-flows"
-          tags={['Graphext', 'Data', 'UX/UI design']}
+          index={2}
         />
         <ProjectTile
           image={graphext2}
           alt="Portátil sobre un escritorio con un cuadro de mando de métricas en Graphext."
           title="AI for Creating Metrics"
           slug="ai-for-creating-metrics"
-          tags={['Graphext', 'AI', 'Data analytics']}
+          index={3}
         />
         <ProjectTile
           image={nuba}
           alt="Profesional sanitario sosteniendo una tableta con el panel de Nuba."
           title="Nuba"
           slug="nuba"
-          tags={['AI assistant', 'Data management', 'Healthcare']}
+          index={4}
         />
         <ProjectTile
           image={bubblaOppo}
           alt="Dos móviles plegables de OPPO mostrando la aplicación Bubbla."
           title="BUBBLA x OPPO"
           slug="bubbla-x-oppo"
-          tags={['Generative design', 'Environmental data', 'Mobile']}
+          index={5}
         />
       </div>
     </section>
@@ -90,32 +87,22 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
   .work {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .work__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    font-size: 0.875rem;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
   }
 
   .work__title {
     margin: 0;
-    font-size: inherit;
+    color: var(--color-ink);
+    font-size: clamp(2.5rem, 5.5vw, 5rem);
     font-weight: var(--weight-medium);
-  }
-
-  .work__count {
-    color: var(--color-muted);
+    line-height: 1;
+    letter-spacing: -0.04em;
   }
 
   .work__grid {
     display: grid;
     grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
-    gap: 12px;
+    gap: clamp(2rem, 4vw, 3.5rem) 8px;
   }
 
   /* Ancla del botón "subir", que va fuera de flujo sobre el footer y,
