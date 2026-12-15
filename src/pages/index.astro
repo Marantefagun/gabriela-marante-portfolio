@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Hero from '../components/Hero.astro';
 import ProjectTile from '../components/ProjectTile.astro';
+import Marquee from '../components/Marquee.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BackToTop from '../components/BackToTop.astro';
 
@@ -22,11 +23,22 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
       lead="Hey! I’m Gaby, a Product Designer passionate about AI interactions and data analytics. With a background in DevOps, I design data-driven products that simplify complex information and help businesses make smarter decisions."
       cta={{ href: 'mailto:marante.g.fagun@gmail.com', label: 'Get in touch' }}
     >
-      <em>Product design</em> for data, strategy &amp; AI product build
+      <em>Product design</em> for data, strategy &amp; AI product build.
     </Hero>
 
+    <Marquee
+      items={[
+        'Product strategy',
+        'AI interactions',
+        'Data visualization',
+        'UX research',
+        'Dashboards & analytics',
+        'Healthcare & VR',
+      ]}
+    />
+
     <section class="work" id="projects" aria-labelledby="work-title">
-      <h2 class="work__title" id="work-title">Selected works</h2>
+      <h2 class="work__title" id="work-title" data-reveal>Selected works</h2>
 
       <div class="work__grid">
         <ProjectTile
@@ -96,6 +108,17 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
     letter-spacing: -0.04em;
   }
 
+  .work__title[data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .work__title[data-reveal='in'] {
+    transition:
+      opacity 800ms ease,
+      transform 1000ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
   .work__grid {
     display: grid;
     grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
@@ -108,3 +131,57 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
     position: relative;
   }
 </style>
+
+<script>
+  /* Entradas al hacer scroll y rejilla que sigue al ratón en las
+     tarjetas. Solo se ocultan los elementos que aún están por debajo
+     de la pantalla al cargar, así nada parpadea. */
+  let observador: IntersectionObserver | null = null;
+
+  const iniciar = () => {
+    observador?.disconnect();
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const elementos = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+    if (quieto || !('IntersectionObserver' in window)) {
+      elementos.forEach((el) => (el.dataset.reveal = 'in'));
+      return;
+    }
+
+    observador = new IntersectionObserver(
+      (entradas) => {
+        for (const entrada of entradas) {
+          if (!entrada.isIntersecting) continue;
+          (entrada.target as HTMLElement).dataset.reveal = 'in';
+          observador?.unobserve(entrada.target);
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+
+    elementos.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        el.dataset.reveal = 'in';
+      } else {
+        el.dataset.reveal = 'pending';
+        observador?.observe(el);
+      }
+    });
+  };
+
+  document.addEventListener('astro:page-load', iniciar);
+
+  /* La rejilla de la tarjeta se ilumina alrededor del puntero. */
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const media = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('.tile__media');
+      if (!media) return;
+      const caja = media.getBoundingClientRect();
+      media.style.setProperty('--mx', `${e.clientX - caja.left}px`);
+      media.style.setProperty('--my', `${e.clientY - caja.top}px`);
+    },
+    { passive: true },
+  );
+</script>

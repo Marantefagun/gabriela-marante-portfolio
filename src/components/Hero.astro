@@ -9,13 +9,44 @@ interface Props {
 }
 
 const { lead, cta } = Astro.props;
+
+/* El titular se parte en palabras para que entren una a una. Se hace
+   aquí, en el servidor, para no tener parpadeos: las etiquetas (<em>)
+   se respetan y solo se trocea el texto que hay entre ellas. */
+const titular = await Astro.slots.render('default');
+let n = 0;
+const titularPartido = titular
+  .split(/(<[^>]+>)/)
+  .map((trozo) =>
+    trozo.startsWith('<')
+      ? trozo
+      : trozo.replace(/[^\s]+/g, (palabra) => {
+          const i = n++;
+          return `<span class="w"><span class="w__i" style="--i:${i}">${palabra}</span></span>`;
+        }),
+  )
+  .join('');
+
+/* El párrafo también va por palabras: se van entintando al hacer
+   scroll. --p es la posición relativa de cada una (0 a 1). */
+const palabras = lead.split(/\s+/);
 ---
 
 <header class="hero">
-  <h1 class="hero__headline"><slot /></h1>
+  <canvas class="hero__grid" data-dot-grid aria-hidden="true"></canvas>
+
+  <h1 class="hero__headline" set:html={titularPartido} />
 
   <div class="hero__row hero__foot">
-    <p class="hero__lead">{lead}</p>
+    <p class="hero__lead">
+      {
+        palabras.map((p, i) => (
+          <>
+            <span class="lw" style={`--p:${(i / palabras.length).toFixed(3)}`}>{p}</span>{' '}
+          </>
+        ))
+      }
+    </p>
     {
       cta && (
         <a class="hero__cta" href={cta.href}>
@@ -36,6 +67,8 @@ const { lead, cta } = Astro.props;
 
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     gap: clamp(3rem, 8vw, 7rem);
@@ -48,6 +81,20 @@ const { lead, cta } = Astro.props;
       justify-content: space-between;
       min-height: min(60svh, 600px);
     }
+  }
+
+  /* Rejilla de puntos detrás del hero. Se sale hasta los bordes de la
+     página y se desvanece hacia abajo para no pelearse con el párrafo. */
+  .hero__grid {
+    position: absolute;
+    top: calc(-1 * var(--space-band) + var(--space-2));
+    left: calc(-1 * var(--space-page));
+    z-index: -1;
+    width: calc(100% + 2 * var(--space-page));
+    height: calc(100% + var(--space-band));
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 85%);
   }
 
   .hero__row {
@@ -112,4 +159,184 @@ const { lead, cta } = Astro.props;
       font-size: 1.125rem;
     }
   }
+
+  /* ---------- Entrada del titular ----------
+     Cada palabra sube desde detrás de una máscara, con un pequeño
+     escalonado. El relleno inferior evita que se corten los rabos de
+     letras como la g o la y. */
+  .hero__headline :global(.w) {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+    vertical-align: top;
+  }
+
+  .hero__headline :global(.w__i) {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: sube 1000ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    animation-delay: calc(120ms + var(--i) * 70ms);
+  }
+
+  @keyframes sube {
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  /* ---------- Párrafo que se entinta al hacer scroll ----------
+     Solo donde hay animaciones ligadas al scroll; en el resto el texto
+     se queda en su color normal desde el principio. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__lead {
+        view-timeline-name: --entradilla;
+      }
+
+      .lw {
+        color: #a0a0a0;
+        animation: entinta linear both;
+        animation-timeline: --entradilla;
+        animation-range: cover calc(16% + var(--p) * 32%) cover calc(22% + var(--p) * 32%);
+      }
+    }
+  }
+
+  @keyframes entinta {
+    to {
+      color: var(--color-ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__headline :global(.w__i) {
+      transform: none;
+      animation: none;
+    }
+  }
 </style>
+
+<script>
+  /* Rejilla de puntos interactiva. En reposo es una trama gris muy
+     suave; cerca del ratón los puntos crecen y se tiñen de azul, como
+     si se iluminaran los datos. Al cargar, una onda diagonal la recorre
+     una vez. Solo se repinta cuando algo cambia. */
+  const PASO = 28;
+  const RADIO = 190;
+  const AZUL = [39, 72, 255];
+  const GRIS = [205, 205, 205];
+
+  let limpiar: (() => void) | null = null;
+
+  const iniciar = () => {
+    limpiar?.();
+    limpiar = null;
+
+    const lienzo = document.querySelector<HTMLCanvasElement>('[data-dot-grid]');
+    const ctx = lienzo?.getContext('2d');
+    if (!lienzo || !ctx) return;
+
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ancho = 0;
+    let alto = 0;
+    let raton: { x: number; y: number } | null = null;
+    let onda = quieto ? 2 : -0.2; // posición de la onda de entrada (0 a 1, en diagonal)
+    let inicioOnda = performance.now();
+    let pendiente = 0;
+
+    const medir = () => {
+      const caja = lienzo.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ancho = caja.width;
+      alto = caja.height;
+      lienzo.width = Math.round(ancho * dpr);
+      lienzo.height = Math.round(alto * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const pintar = (ahora: number) => {
+      pendiente = 0;
+      if (onda <= 1.2) onda = -0.2 + (ahora - inicioOnda) / 1600;
+
+      ctx.clearRect(0, 0, ancho, alto);
+      const diagonal = ancho + alto;
+
+      for (let y = PASO / 2; y < alto; y += PASO) {
+        for (let x = PASO / 2; x < ancho; x += PASO) {
+          let f = 0;
+
+          if (raton) {
+            const d = Math.hypot(x - raton.x, y - raton.y);
+            if (d < RADIO) f = 1 - d / RADIO;
+          }
+
+          if (onda > -0.2 && onda < 1.2) {
+            const dOnda = Math.abs((x + y) / diagonal - onda);
+            f = Math.max(f, Math.max(0, 1 - dOnda / 0.08) * 0.8);
+          }
+
+          f = f * f * (3 - 2 * f); // suavizado
+          const c = GRIS.map((g, i) => Math.round(g + (AZUL[i] - g) * f));
+          const r = 1 + f * 1.6;
+          ctx.fillStyle = `rgb(${c[0]} ${c[1]} ${c[2]} / ${0.55 + f * 0.45})`;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (onda > -0.2 && onda <= 1.2) pedir();
+    };
+
+    const pedir = () => {
+      if (!pendiente) pendiente = requestAnimationFrame(pintar);
+    };
+
+    const alMover = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const caja = lienzo.getBoundingClientRect();
+      const x = e.clientX - caja.left;
+      const y = e.clientY - caja.top;
+      const dentro = x > -RADIO && y > -RADIO && x < ancho + RADIO && y < alto + RADIO;
+      if (!dentro && !raton) return;
+      raton = dentro ? { x, y } : null;
+      pedir();
+    };
+
+    const alSalir = () => {
+      raton = null;
+      pedir();
+    };
+
+    const alRedimensionar = () => {
+      medir();
+      pedir();
+    };
+
+    medir();
+    inicioOnda = performance.now();
+    pedir();
+
+    if (!quieto) {
+      window.addEventListener('pointermove', alMover, { passive: true });
+      document.documentElement.addEventListener('pointerleave', alSalir);
+    }
+    window.addEventListener('resize', alRedimensionar, { passive: true });
+
+    limpiar = () => {
+      cancelAnimationFrame(pendiente);
+      window.removeEventListener('pointermove', alMover);
+      document.documentElement.removeEventListener('pointerleave', alSalir);
+      window.removeEventListener('resize', alRedimensionar);
+    };
+  };
+
+  /* Con navegación por cliente, cada llegada a la home vuelve a montar
+     la rejilla y cada salida la desmonta. */
+  document.addEventListener('astro:page-load', iniciar);
+  document.addEventListener('astro:before-swap', () => {
+    limpiar?.();
+    limpiar = null;
+  });
+</script>

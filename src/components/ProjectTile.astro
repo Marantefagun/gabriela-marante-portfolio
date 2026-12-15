@@ -30,7 +30,12 @@ const sizes = feature
   : '(min-width: 1200px) calc((100vw - 88px) / 2), (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)';
 ---
 
-<Tag class:list={['tile', feature && 'tile--feature']} href={href}>
+<Tag
+  class:list={['tile', feature && 'tile--feature']}
+  href={href}
+  data-reveal
+  style={`--reveal-delay:${index % 2 === 0 ? 120 : 0}ms`}
+>
   <div class="tile__media" data-cursor-zona={href ? '' : undefined}>
     <Image
       class="tile__image"
@@ -101,6 +106,52 @@ const sizes = feature
     height: 100%;
     object-fit: cover;
     transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Rejilla azul que aparece al pasar el ratón, iluminada solo
+     alrededor del puntero (--mx/--my los pone el script de la home). */
+  .tile__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(39 72 255 / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(39 72 255 / 0.45) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), #000, transparent);
+    mask-image: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), #000, transparent);
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  @media (hover: hover) {
+    a.tile:hover .tile__media::after {
+      opacity: 1;
+    }
+  }
+
+  /* Entrada al hacer scroll: la tarjeta sube y la imagen se destapa
+     de abajo arriba. El estado "pending" solo lo pone el script, y
+     solo a lo que aún no se ve, así que sin JS no se oculta nada. */
+  .tile[data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .tile[data-reveal='pending'] .tile__media {
+    clip-path: inset(18% 0 0 0);
+  }
+
+  .tile[data-reveal='in'] {
+    transition:
+      opacity 900ms ease var(--reveal-delay, 0ms),
+      transform 1100ms cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms);
+  }
+
+  .tile[data-reveal='in'] .tile__media {
+    transition: clip-path 1200ms cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms);
   }
 
   a.tile:hover .tile__image,
