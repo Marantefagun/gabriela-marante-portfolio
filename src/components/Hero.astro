@@ -8,10 +8,7 @@ const { headline, lead } = Astro.props;
 ---
 
 <header class="hero">
-  <div class="spot" data-spot>
-    <h1 class="hero__headline">{headline}</h1>
-    <p class="hero__headline spot__brillo" aria-hidden="true">{headline}</p>
-  </div>
+  <h1 class="hero__headline">{headline}</h1>
 
   <div class="spot" data-spot>
     <p class="hero__lead">{lead}</p>
