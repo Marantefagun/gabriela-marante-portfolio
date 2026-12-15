@@ -196,7 +196,12 @@ const palabras = lead.split(/\s+/);
 
       .lw {
         color: #a0a0a0;
-        animation: entinta linear both;
+        /* Longhands a propósito: el minificador junta el atajo
+           "animation" con la línea de tiempo y el resultado no es válido. */
+        animation-name: entinta;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: --entradilla;
         animation-range: cover calc(16% + var(--p) * 32%) cover calc(22% + var(--p) * 32%);
       }
