@@ -4,21 +4,14 @@
    clave con <em>. Debajo, el párrafo de presentación a la izquierda y
    el enlace de contacto a la derecha. */
 interface Props {
-  eyebrow: string;
-  status?: string;
   lead: string;
   cta?: { href: string; label: string };
 }
 
-const { eyebrow, status, lead, cta } = Astro.props;
+const { lead, cta } = Astro.props;
 ---
 
 <header class="hero">
-  <div class="hero__row hero__meta">
-    <span>{eyebrow}</span>
-    {status && <span class="hero__status">{status}</span>}
-  </div>
-
   <h1 class="hero__headline"><slot /></h1>
 
   <div class="hero__row hero__foot">
@@ -46,11 +39,6 @@ const { eyebrow, status, lead, cta } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: clamp(2rem, 5vw, 4rem);
-    /* La línea va pegada bajo la cabecera, no a la distancia entre
-       bandas que usa el resto de la página. */
-    margin-top: calc(var(--space-3) - var(--space-band));
-    padding-top: var(--space-2);
-    border-top: 1px solid var(--color-ink);
   }
 
   .hero__row {
@@ -59,26 +47,6 @@ const { eyebrow, status, lead, cta } = Astro.props;
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-3);
-  }
-
-  .hero__meta {
-    font-size: 0.875rem;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
-
-  .hero__status {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-  }
-
-  .hero__status::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--color-brand);
   }
 
   .hero__headline {
