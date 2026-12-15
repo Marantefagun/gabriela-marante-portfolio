@@ -28,12 +28,15 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
 
     <Marquee
       items={[
-        'Product strategy',
-        'AI interactions',
+        'Figma',
+        'Interactive design',
+        'User experience',
         'Data visualization',
+        'Finance data',
+        'Healthcare data',
+        'AI interactions',
+        'Prototyping',
         'UX research',
-        'Dashboards & analytics',
-        'Healthcare & VR',
       ]}
     />
 
@@ -170,18 +173,4 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
   };
 
   document.addEventListener('astro:page-load', iniciar);
-
-  /* La rejilla de la tarjeta se ilumina alrededor del puntero. */
-  document.addEventListener(
-    'pointermove',
-    (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const media = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('.tile__media');
-      if (!media) return;
-      const caja = media.getBoundingClientRect();
-      media.style.setProperty('--mx', `${e.clientX - caja.left}px`);
-      media.style.setProperty('--my', `${e.clientY - caja.top}px`);
-    },
-    { passive: true },
-  );
 </script>

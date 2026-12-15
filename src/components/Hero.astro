@@ -33,7 +33,7 @@ const palabras = lead.split(/\s+/);
 ---
 
 <header class="hero">
-  <canvas class="hero__grid" data-dot-grid aria-hidden="true"></canvas>
+  <div class="bubble" data-bubble aria-hidden="true"></div>
 
   <h1 class="hero__headline" set:html={titularPartido} />
 
@@ -68,7 +68,6 @@ const palabras = lead.split(/\s+/);
 <style>
   .hero {
     position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
     gap: clamp(3rem, 8vw, 7rem);
@@ -83,18 +82,57 @@ const palabras = lead.split(/\s+/);
     }
   }
 
-  /* Rejilla de puntos detrás del hero. Se sale hasta los bordes de la
-     página y se desvanece hacia abajo para no pelearse con el párrafo. */
-  .hero__grid {
-    position: absolute;
-    top: calc(-1 * var(--space-band) + var(--space-2));
-    left: calc(-1 * var(--space-page));
-    z-index: -1;
-    width: calc(100% + 2 * var(--space-page));
-    height: calc(100% + var(--space-band));
+  /* ---------- Burbuja de cristal ----------
+     Sigue al ratón dentro del hero. No tapa nada: invierte lo que hay
+     debajo (fondo blanco a negro, texto negro a blanco) y gira el tono
+     para que el azul siga siendo azul. Un borde y un brillo suaves le
+     dan el aspecto de cristal. */
+  .bubble {
+    --size: 180px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 85%);
-    mask-image: linear-gradient(to bottom, #000 45%, transparent 85%);
+    translate: var(--bx, -300px) var(--by, -300px);
+    transform: translate(-50%, -50%) scale(0);
+    -webkit-backdrop-filter: invert(1) hue-rotate(180deg);
+    backdrop-filter: invert(1) hue-rotate(180deg);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.35),
+      inset 0 10px 24px rgb(255 255 255 / 0.18),
+      inset 0 -12px 28px rgb(0 0 0 / 0.25),
+      0 12px 32px rgb(0 0 0 / 0.12);
+    transition: transform 450ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  /* Reflejo de cristal en la parte superior. */
+  .bubble::after {
+    content: '';
+    position: absolute;
+    inset: 8% 18% auto;
+    height: 28%;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.22), transparent);
+  }
+
+  .bubble[data-on] {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  @media not all and (hover: hover) {
+    .bubble {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bubble {
+      display: none;
+    }
   }
 
   .hero__row {
@@ -167,8 +205,11 @@ const palabras = lead.split(/\s+/);
   .hero__headline :global(.w) {
     display: inline-block;
     overflow: hidden;
-    padding-bottom: 0.1em;
-    margin-bottom: -0.1em;
+    /* Holgura alrededor de cada palabra: sin ella la máscara corta los
+       rabos de la g y la y, y el final de palabras con tracking
+       negativo. El margen negativo la compensa en el maquetado. */
+    padding: 0 0.12em 0.24em;
+    margin: 0 -0.12em -0.24em;
     vertical-align: top;
   }
 
@@ -223,125 +264,78 @@ const palabras = lead.split(/\s+/);
 </style>
 
 <script>
-  /* Rejilla de puntos interactiva. En reposo es una trama gris muy
-     suave; cerca del ratón los puntos crecen y se tiñen de azul, como
-     si se iluminaran los datos. Al cargar, una onda diagonal la recorre
-     una vez. Solo se repinta cuando algo cambia. */
-  const PASO = 28;
-  const RADIO = 190;
-  const AZUL = [39, 72, 255];
-  const GRIS = [205, 205, 205];
-
-  let limpiar: (() => void) | null = null;
+  /* La burbuja sigue al ratón con un poco de inercia y solo se ve
+     mientras el puntero está sobre el hero. */
+  let parar: (() => void) | null = null;
 
   const iniciar = () => {
-    limpiar?.();
-    limpiar = null;
+    parar?.();
+    parar = null;
 
-    const lienzo = document.querySelector<HTMLCanvasElement>('[data-dot-grid]');
-    const ctx = lienzo?.getContext('2d');
-    if (!lienzo || !ctx) return;
+    const burbuja = document.querySelector<HTMLElement>('[data-bubble]');
+    const hero = burbuja?.closest<HTMLElement>('.hero');
+    if (!burbuja || !hero) return;
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let ancho = 0;
-    let alto = 0;
-    let raton: { x: number; y: number } | null = null;
-    let onda = quieto ? 2 : -0.2; // posición de la onda de entrada (0 a 1, en diagonal)
-    let inicioOnda = performance.now();
-    let pendiente = 0;
+    let objetivo = { x: -300, y: -300 };
+    let actual = { ...objetivo };
+    let frame = 0;
+    let primera = true;
 
-    const medir = () => {
-      const caja = lienzo.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      ancho = caja.width;
-      alto = caja.height;
-      lienzo.width = Math.round(ancho * dpr);
-      lienzo.height = Math.round(alto * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const pintar = (ahora: number) => {
-      pendiente = 0;
-      if (onda <= 1.2) onda = -0.2 + (ahora - inicioOnda) / 1600;
-
-      ctx.clearRect(0, 0, ancho, alto);
-      const diagonal = ancho + alto;
-
-      for (let y = PASO / 2; y < alto; y += PASO) {
-        for (let x = PASO / 2; x < ancho; x += PASO) {
-          let f = 0;
-
-          if (raton) {
-            const d = Math.hypot(x - raton.x, y - raton.y);
-            if (d < RADIO) f = 1 - d / RADIO;
-          }
-
-          if (onda > -0.2 && onda < 1.2) {
-            const dOnda = Math.abs((x + y) / diagonal - onda);
-            f = Math.max(f, Math.max(0, 1 - dOnda / 0.08) * 0.8);
-          }
-
-          f = f * f * (3 - 2 * f); // suavizado
-          const c = GRIS.map((g, i) => Math.round(g + (AZUL[i] - g) * f));
-          const r = 1 + f * 1.6;
-          ctx.fillStyle = `rgb(${c[0]} ${c[1]} ${c[2]} / ${0.55 + f * 0.45})`;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      if (onda > -0.2 && onda <= 1.2) pedir();
-    };
-
-    const pedir = () => {
-      if (!pendiente) pendiente = requestAnimationFrame(pintar);
+    const paso = () => {
+      actual.x += (objetivo.x - actual.x) * 0.18;
+      actual.y += (objetivo.y - actual.y) * 0.18;
+      burbuja.style.setProperty('--bx', `${actual.x}px`);
+      burbuja.style.setProperty('--by', `${actual.y}px`);
+      const quieta = Math.abs(objetivo.x - actual.x) < 0.3 && Math.abs(objetivo.y - actual.y) < 0.3;
+      frame = quieta ? 0 : requestAnimationFrame(paso);
     };
 
     const alMover = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      const caja = lienzo.getBoundingClientRect();
-      const x = e.clientX - caja.left;
-      const y = e.clientY - caja.top;
-      const dentro = x > -RADIO && y > -RADIO && x < ancho + RADIO && y < alto + RADIO;
-      if (!dentro && !raton) return;
-      raton = dentro ? { x, y } : null;
-      pedir();
+      const caja = hero.getBoundingClientRect();
+      const dentro =
+        e.clientX >= caja.left && e.clientX <= caja.right && e.clientY >= caja.top && e.clientY <= caja.bottom;
+
+      if (!dentro) {
+        burbuja.removeAttribute('data-on');
+        primera = true;
+        return;
+      }
+
+      objetivo = { x: e.clientX, y: e.clientY };
+      /* Al entrar aparece donde está el ratón, sin viajar desde lejos. */
+      if (primera) {
+        actual = { ...objetivo };
+        primera = false;
+      }
+      burbuja.dataset.on = '';
+      if (!frame) frame = requestAnimationFrame(paso);
     };
 
     const alSalir = () => {
-      raton = null;
-      pedir();
+      burbuja.removeAttribute('data-on');
+      primera = true;
     };
 
-    const alRedimensionar = () => {
-      medir();
-      pedir();
-    };
+    window.addEventListener('pointermove', alMover, { passive: true });
+    document.documentElement.addEventListener('pointerleave', alSalir);
+    /* Al hacer scroll el hero se mueve bajo el ratón: se esconde y
+       vuelve a aparecer con el siguiente movimiento. */
+    window.addEventListener('scroll', alSalir, { passive: true });
 
-    medir();
-    inicioOnda = performance.now();
-    pedir();
-
-    if (!quieto) {
-      window.addEventListener('pointermove', alMover, { passive: true });
-      document.documentElement.addEventListener('pointerleave', alSalir);
-    }
-    window.addEventListener('resize', alRedimensionar, { passive: true });
-
-    limpiar = () => {
-      cancelAnimationFrame(pendiente);
+    parar = () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', alMover);
       document.documentElement.removeEventListener('pointerleave', alSalir);
-      window.removeEventListener('resize', alRedimensionar);
+      window.removeEventListener('scroll', alSalir);
     };
   };
 
-  /* Con navegación por cliente, cada llegada a la home vuelve a montar
-     la rejilla y cada salida la desmonta. */
   document.addEventListener('astro:page-load', iniciar);
   document.addEventListener('astro:before-swap', () => {
-    limpiar?.();
-    limpiar = null;
+    parar?.();
+    parar = null;
   });
 </script>
