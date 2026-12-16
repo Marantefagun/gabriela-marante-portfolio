@@ -17,7 +17,6 @@
     --s: 0;
     --sx: 1;
     --sy: 1;
-    --rot: 0deg;
     position: fixed;
     top: 0;
     left: 0;
@@ -29,7 +28,7 @@
     border-radius: 999px;
     pointer-events: none;
     translate: var(--gx, -400px) var(--gy, -400px);
-    transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--sx), var(--sy)) scale(var(--s));
+    transform: translate(-50%, -50%) scale(var(--sx), var(--sy)) scale(var(--s));
     opacity: 0;
 
     /* El cristal: casi invisible por dentro, el texto de debajo se ve
@@ -52,8 +51,8 @@
       0 2px 8px rgb(0 0 0 / 0.06);
 
     transition:
-      width 520ms cubic-bezier(0.34, 1.4, 0.64, 1),
-      height 520ms cubic-bezier(0.34, 1.4, 0.64, 1),
+      width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 420ms cubic-bezier(0.22, 1, 0.36, 1),
       opacity 250ms ease,
       background-color 300ms ease;
   }
@@ -93,14 +92,14 @@
   /* Encima de un proyecto: gota horizontal con un velo un poco más
      oscuro para que el texto blanco se lea sobre cualquier foto. */
   .glass[data-mode='project'] {
-    --w: 196px;
-    --h: 64px;
+    --w: 118px;
+    --h: 38px;
     background-color: rgb(20 20 20 / 0.16);
   }
 
   .glass__label {
     color: var(--color-on-dark);
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
     font-weight: var(--weight-medium);
     letter-spacing: 0.01em;
     white-space: nowrap;
@@ -109,13 +108,13 @@
     transform: scale(0.85);
     transition:
       opacity 200ms ease,
-      transform 400ms cubic-bezier(0.34, 1.4, 0.64, 1);
+      transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .glass[data-mode='project'] .glass__label {
     opacity: 1;
     transform: scale(1);
-    transition-delay: 120ms;
+    transition-delay: 80ms;
   }
 
   @media not all and (hover: hover) {
@@ -133,7 +132,7 @@
 
 <script>
   /* Sigue al ratón con algo de inercia. Mientras se mueve rápido, la
-     burbuja se estira en la dirección del movimiento como una gota. */
+     burbuja se estira un poco, como una gota. */
   let parar: (() => void) | null = null;
 
   const iniciar = () => {
@@ -148,14 +147,27 @@
     let objetivo = { x: -400, y: -400 };
     let actual = { ...objetivo };
     let ultimo = { x: 0, y: 0 };
+    let estira = { x: 1, y: 1 };
     let frame = 0;
     let primera = true;
+    let salida = 0;
 
+    /* Al salir de una tarjeta se espera un instante antes de volver a
+       burbuja: si en ese tiempo se entra en otra tarjeta, la gota no
+       llega a deshacerse y no hay salto entre una y otra. */
     const modoEn = (x: number, y: number) => {
       const bajo = document.elementFromPoint(x, y) as HTMLElement | null;
       const enProyecto = !!bajo?.closest?.('[data-cursor-zona]');
-      if (enProyecto) gota.dataset.mode = 'project';
-      else gota.removeAttribute('data-mode');
+      if (enProyecto) {
+        clearTimeout(salida);
+        salida = 0;
+        gota.dataset.mode = 'project';
+      } else if (gota.dataset.mode && !salida) {
+        salida = window.setTimeout(() => {
+          salida = 0;
+          gota.removeAttribute('data-mode');
+        }, 140);
+      }
     };
 
     const paso = () => {
@@ -164,19 +176,25 @@
       gota.style.setProperty('--gx', `${actual.x}px`);
       gota.style.setProperty('--gy', `${actual.y}px`);
 
-      /* Estiramiento según la velocidad, solo en forma de burbuja. */
-      const vx = actual.x - ultimo.x;
-      const vy = actual.y - ultimo.y;
+      /* Estiramiento suave según la velocidad, solo en forma de burbuja
+         y sin girar: se ensancha en horizontal o en vertical. */
+      const vx = Math.min(Math.abs(actual.x - ultimo.x), 40);
+      const vy = Math.min(Math.abs(actual.y - ultimo.y), 40);
       ultimo = { ...actual };
-      const v = Math.min(Math.hypot(vx, vy), 40);
       const burbuja = !gota.dataset.mode;
-      const estira = burbuja ? v * 0.006 : 0;
-      gota.style.setProperty('--sx', `${1 + estira}`);
-      gota.style.setProperty('--sy', `${1 - estira * 0.6}`);
-      if (burbuja && v > 0.5) gota.style.setProperty('--rot', `${Math.atan2(vy, vx)}rad`);
-      if (!burbuja) gota.style.setProperty('--rot', '0rad');
+      const meta = burbuja
+        ? { x: 1 + vx * 0.005 - vy * 0.0025, y: 1 + vy * 0.005 - vx * 0.0025 }
+        : { x: 1, y: 1 };
+      estira.x += (meta.x - estira.x) * 0.25;
+      estira.y += (meta.y - estira.y) * 0.25;
+      gota.style.setProperty('--sx', estira.x.toFixed(4));
+      gota.style.setProperty('--sy', estira.y.toFixed(4));
 
-      const quieta = Math.abs(objetivo.x - actual.x) < 0.2 && Math.abs(objetivo.y - actual.y) < 0.2 && v < 0.2;
+      const quieta =
+        Math.abs(objetivo.x - actual.x) < 0.2 &&
+        Math.abs(objetivo.y - actual.y) < 0.2 &&
+        Math.abs(estira.x - 1) < 0.002 &&
+        Math.abs(estira.y - 1) < 0.002;
       frame = quieta ? 0 : requestAnimationFrame(paso);
     };
 
@@ -186,6 +204,7 @@
       if (primera) {
         actual = { ...objetivo };
         ultimo = { ...objetivo };
+        estira = { x: 1, y: 1 };
         primera = false;
       }
       gota.dataset.on = '';
@@ -210,6 +229,7 @@
 
     parar = () => {
       cancelAnimationFrame(frame);
+      clearTimeout(salida);
       window.removeEventListener('pointermove', alMover);
       document.documentElement.removeEventListener('pointerleave', alSalir);
       window.removeEventListener('scroll', alScroll);
