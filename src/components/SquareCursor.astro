@@ -1,14 +1,9 @@
 ---
-/* Cursor de la home: un cuadrado azul de 12px que sigue al ratón y
-   deja una estela de píxeles más pequeños que se desvanecen. Al
+/* Cursor de la home: un cuadrado azul de 12px que sigue al ratón. Al
    pasar por encima de una tarjeta de proyecto se despliega en una
    etiqueta azul con "View project". Solo con ratón y solo si no se ha
    pedido reducir el movimiento. */
 ---
-
-<div class="sq-trail" data-trail aria-hidden="true">
-  {Array.from({ length: 8 }, () => <span class="sq-trail__px" />)}
-</div>
 
 <div class="sq" data-glass aria-hidden="true">
   <span class="sq__label">View project</span>
@@ -39,34 +34,13 @@
       opacity 200ms ease;
   }
 
-  /* Estela: píxeles más pequeños que se quedan atrás al moverse y se
-     desvanecen en menos de un segundo. */
-  .sq-trail__px {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 49;
-    width: 6px;
-    height: 6px;
-    background-color: var(--color-brand);
-    pointer-events: none;
-    opacity: 0;
-  }
-
   /* Sobre el azul (footer o ventana de contacto) el cursor va en blanco. */
-  :global(html[data-sq-claro]) .sq,
-  :global(html[data-sq-claro]) .sq-trail__px {
+  :global(html[data-sq-claro]) .sq {
     background-color: #fff;
   }
 
   :global(html[data-sq-claro]) .sq__label {
     color: var(--color-brand);
-  }
-
-  @media not all and (hover: hover) {
-    .sq-trail {
-      display: none;
-    }
   }
 
   .sq[data-on] {
@@ -118,32 +92,6 @@
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* Estela: cada cierto recorrido se suelta un píxel en la posición
-       del cursor. Se reutiliza un grupo fijo de elementos. */
-    const pixeles = Array.from(document.querySelectorAll<HTMLElement>('[data-trail] .sq-trail__px'));
-    const TRAMO = 26; // px de recorrido entre píxel y píxel
-    const TAMANOS = [7, 5, 4];
-    let siguiente = 0;
-    let recorrido = 0;
-    let ultimoSoltado: { x: number; y: number } | null = null;
-
-    const soltar = (x: number, y: number) => {
-      if (quieto || !pixeles.length || sq.dataset.mode) return;
-      const px = pixeles[siguiente % pixeles.length];
-      const lado = TAMANOS[siguiente % TAMANOS.length];
-      siguiente++;
-      px.style.width = px.style.height = `${lado}px`;
-      px.style.translate = `${x - lado / 2}px ${y - lado / 2}px`;
-      px.getAnimations().forEach((a) => a.cancel());
-      px.animate(
-        [
-          { opacity: 0.9, transform: 'scale(1)' },
-          { opacity: 0, transform: 'scale(0.4)' },
-        ],
-        { duration: 900, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
-      );
-    };
-
     let objetivo = { x: -100, y: -100 };
     let actual = { ...objetivo };
     let frame = 0;
@@ -181,19 +129,9 @@
       objetivo = { x: e.clientX, y: e.clientY };
       if (primera) {
         actual = { ...objetivo };
-        ultimoSoltado = { ...objetivo };
-        recorrido = 0;
         primera = false;
       }
 
-      if (ultimoSoltado) {
-        recorrido += Math.hypot(objetivo.x - ultimoSoltado.x, objetivo.y - ultimoSoltado.y);
-        ultimoSoltado = { ...objetivo };
-        if (recorrido >= TRAMO) {
-          recorrido = 0;
-          soltar(objetivo.x, objetivo.y);
-        }
-      }
       sq.dataset.on = '';
       modoEn(e.clientX, e.clientY);
       if (!frame) frame = requestAnimationFrame(paso);

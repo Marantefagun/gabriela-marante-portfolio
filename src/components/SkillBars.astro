@@ -1,0 +1,166 @@
+---
+/* Franjas de habilidades. Después del párrafo de la home, la pantalla
+   se queda fija y entran desde la izquierda, una detrás de otra, cinco
+   franjas horizontales con el degradado con grano del footer (lila,
+   rosa, magenta, índigo y gris oscuro). Cada una trae una habilidad.
+   Al seguir bajando salen por los lados, alternando, y vuelve el fondo
+   blanco con "Selected works". Con movimiento reducido se ven quietas. */
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="sb" data-sb aria-label="Skills">
+  <div class="sb__sticky">
+    <ul class="sb__list">
+      {
+        items.map((item) => (
+          <li class="sb__bar">
+            <span class="sb__label">{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* De borde a borde, saliéndose del margen de página. La altura extra
+     es el recorrido de scroll de la animación. */
+  .sb {
+    height: 300svh;
+    margin-inline: calc(var(--space-page) * -1);
+  }
+
+  .sb__sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .sb__list {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sb__bar {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: -1px; /* sin rendijas al redondear */
+    padding-inline: var(--space-page);
+    transform: translateX(-100%);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(
+        to right,
+        rgb(239 230 255 / 0) 0,
+        #efe6ff 6%,
+        #f2a0d8 22%,
+        #b530d0 40%,
+        #3b2bd9 60%,
+        #1d1c22 86%
+      );
+    background-blend-mode: soft-light, normal;
+    background-size: 220px 220px, 100% 100%;
+    color: #fff;
+    will-change: transform;
+  }
+
+  .sb__label {
+    font-size: clamp(1.5rem, 4vw, 3.5rem);
+    font-weight: var(--weight-medium);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb {
+      height: 100svh;
+    }
+
+    .sb__bar {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  let limpiar: (() => void) | null = null;
+
+  const iniciar = () => {
+    limpiar?.();
+    limpiar = null;
+
+    const sb = document.querySelector<HTMLElement>('[data-sb]');
+    const barras = Array.from(sb?.querySelectorAll<HTMLElement>('.sb__bar') ?? []);
+    if (!sb || !barras.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const limitar = (v: number) => Math.min(1, Math.max(0, v));
+    const suave = (t: number) => t * t * (3 - 2 * t);
+    const n = barras.length;
+    const RETRASO = 0.1; // desfase entre franjas, en fracción de cada fase
+
+    /* Posición de cada franja en % de su ancho: -100 fuera por la
+       izquierda, 0 en su sitio, ±100 fuera por un lado al salir. */
+    const objetivo = (i: number, p: number) => {
+      const tramo = 1 - (n - 1) * RETRASO;
+      const entra = suave(limitar((limitar(p / 0.42) - i * RETRASO) / tramo));
+      const sale = suave(limitar((limitar((p - 0.55) / 0.4) - i * RETRASO) / tramo));
+      const lado = i % 2 === 0 ? 1 : -1;
+      return -100 * (1 - entra) + 100 * lado * sale;
+    };
+
+    let actual: number[] = barras.map(() => -100);
+    let pedido = 0;
+
+    const pintar = () => {
+      pedido = 0;
+      const r = sb.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = limitar(-r.top / (r.height - vh));
+      let seguir = false;
+
+      barras.forEach((barra, i) => {
+        const meta = objetivo(i, p);
+        actual[i] += (meta - actual[i]) * 0.18;
+        if (Math.abs(meta - actual[i]) < 0.05) actual[i] = meta;
+        else seguir = true;
+        barra.style.transform = `translateX(${actual[i]}%)`;
+      });
+
+      if (seguir) pedir();
+    };
+
+    const pedir = () => {
+      if (!pedido) pedido = requestAnimationFrame(pintar);
+    };
+
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    pintar();
+
+    limpiar = () => {
+      window.removeEventListener('scroll', pedir);
+      window.removeEventListener('resize', pedir);
+      cancelAnimationFrame(pedido);
+    };
+  };
+
+  document.addEventListener('astro:page-load', iniciar);
+  document.addEventListener('astro:before-swap', () => {
+    limpiar?.();
+    limpiar = null;
+  });
+</script>
