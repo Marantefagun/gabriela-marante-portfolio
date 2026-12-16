@@ -1,7 +1,7 @@
 ---
 /* Ventana de contacto: la pestaña Contact abre el mismo footer azul a
-   pantalla completa con un clic, creciendo desde el punto donde se ha
-   pulsado (el cuadrado del cursor). Es un <dialog>, así que Escape lo
+   pantalla completa con un clic: el cuadrado del cursor se estira en
+   una línea de lado a lado y luego se abre hasta llenar la pantalla. Es un <dialog>, así que Escape lo
    cierra y el foco queda dentro. Sin JS el enlace sigue llevando a la
    página /contact. */
 import FooterContent from './FooterContent.astro';
@@ -82,6 +82,13 @@ import FooterContent from './FooterContent.astro';
     return `inset(${y - m}px ${w - x - m}px ${h - y - m}px ${x - m}px)`;
   };
 
+  /* Paso intermedio: el cuadrado ya estirado en una línea de lado a lado. */
+  const linea = (y: number) => {
+    const h = window.innerHeight;
+    const m = LADO / 2;
+    return `inset(${y - m}px 0px ${h - y - m}px 0px)`;
+  };
+
   let origen = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
   const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -91,8 +98,12 @@ import FooterContent from './FooterContent.astro';
     document.documentElement.setAttribute('data-sq-claro', '');
     if (reducido()) return;
     dlg.animate(
-      [{ clipPath: recorte(origen.x, origen.y) }, { clipPath: 'inset(0px 0px 0px 0px)' }],
-      { duration: 750, easing: 'cubic-bezier(0.76, 0, 0.24, 1)' },
+      [
+        { clipPath: recorte(origen.x, origen.y) },
+        { clipPath: linea(origen.y), offset: 0.35 },
+        { clipPath: 'inset(0px 0px 0px 0px)' },
+      ],
+      { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
     );
     const contenido = dlg.querySelector<HTMLElement>('.fc');
     contenido?.animate(
@@ -100,7 +111,7 @@ import FooterContent from './FooterContent.astro';
         { opacity: 0, transform: 'translateY(40px)' },
         { opacity: 1, transform: 'none' },
       ],
-      { duration: 600, delay: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
+      { duration: 600, delay: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
     );
   };
 
@@ -110,7 +121,11 @@ import FooterContent from './FooterContent.astro';
     };
     if (reducido()) return fin();
     const a = dlg.animate(
-      [{ clipPath: 'inset(0px 0px 0px 0px)' }, { clipPath: recorte(origen.x, origen.y) }],
+      [
+        { clipPath: 'inset(0px 0px 0px 0px)' },
+        { clipPath: linea(origen.y), offset: 0.65 },
+        { clipPath: recorte(origen.x, origen.y) },
+      ],
       { duration: 550, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'forwards' },
     );
     a.onfinish = () => {

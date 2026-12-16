@@ -1,8 +1,9 @@
 ---
 /* Footer azul que se abre con el scroll. Justo después del último
    proyecto aparece un cuadrado azul del tamaño del cursor; al seguir
-   bajando, sube con la página y se abre hasta pintar toda la pantalla,
-   y entonces aparece el contenido en blanco. Con movimiento reducido
+   bajando, se estira en una banda azul de lado a lado cuyo borde de
+   arriba sube recto hasta pintar toda la pantalla, y entonces aparece
+   el contenido en blanco. Con movimiento reducido
    (o sin JS) el footer se ve directamente en azul a pantalla completa. */
 import FooterContent from './FooterContent.astro';
 ---
@@ -20,7 +21,7 @@ import FooterContent from './FooterContent.astro';
      abre con la pantalla ya fija. */
   .bf {
     position: relative;
-    height: 190svh;
+    height: 140svh;
   }
 
   .bf__sticky {
@@ -103,25 +104,30 @@ import FooterContent from './FooterContent.astro';
       else if (origenX === null) origenX = ratonX ?? vw / 2;
 
       const ox = Math.min(vw - LADO, Math.max(LADO, origenX ?? vw / 2));
-      const oy = vh * (0.15 + 0.35 * suave(limitar((p - 0.3) / 0.62)));
+      const oy = vh * 0.15;
 
-      /* Crecimiento: muy poco mientras sube, y se abre del todo en la
-         segunda mitad del recorrido. */
-      const g = suave(limitar((p - 0.3) / 0.62));
+      /* Primero el cuadrado se estira en horizontal hasta ser una línea
+         de lado a lado; la línea se rellena hacia abajo y queda una banda
+         azul a todo el ancho.
+         Después su borde de arriba sube recto hasta tapar la pantalla. */
+      const g = limitar((p - 0.22) / 0.72);
+      const estira = suave(limitar(g / 0.16));
+      const llena = suave(limitar((g - 0.14) / 0.16));
+      const sube = suave(limitar((g - 0.22) / 0.78));
       const medio = LADO / 2;
-      const izq = (ox - medio) * (1 - g);
-      const der = (vw - ox - medio) * (1 - g);
-      const arr = (oy - medio) * (1 - g);
-      const aba = (vh - oy - medio) * (1 - g);
+      const izq = (ox - medio) * (1 - estira);
+      const der = (vw - ox - medio) * (1 - estira);
+      const aba = (vh - oy - medio) * (1 - llena);
+      const arr = (oy - medio) * (1 - sube);
 
       pintura.style.setProperty('--l', `${izq}px`);
       pintura.style.setProperty('--r', `${der}px`);
       pintura.style.setProperty('--t', `${arr}px`);
       pintura.style.setProperty('--b', `${aba}px`);
-      pintura.style.setProperty('--o', String(suave(limitar((g - 0.75) / 0.25))));
+      pintura.style.setProperty('--o', String(suave(limitar((sube - 0.75) / 0.25))));
 
       /* Sobre el azul el cursor pasa a blanco para no desaparecer. */
-      document.documentElement.toggleAttribute('data-sq-claro', g > 0.55 && r.top < vh / 2);
+      document.documentElement.toggleAttribute('data-sq-claro', sube > 0.6);
     };
 
     const pedir = () => {
