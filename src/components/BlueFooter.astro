@@ -1,15 +1,19 @@
 ---
-/* Footer azul que se abre con el scroll. Justo después del último
-   proyecto aparece un cuadrado azul del tamaño del cursor; al seguir
-   bajando, se estira en una banda azul de lado a lado cuyo borde de
-   arriba sube recto hasta pintar toda la pantalla, y entonces aparece
-   el contenido en blanco. Con movimiento reducido
-   (o sin JS) el footer se ve directamente en azul a pantalla completa. */
+/* Footer que se pinta de azul con el scroll. Entra como el resto de la
+   página, en blanco y negro, y se queda fijo; al seguir bajando, una
+   capa azul a todo el ancho sube desde abajo con el borde recto y lo
+   va tiñendo hasta cubrir la pantalla (texto en blanco). Al subir, el
+   azul baja. Las dos capas tienen el mismo contenido en la misma
+   posición, así que el texto cambia de color justo donde pasa el borde.
+   Con movimiento reducido se ve directamente la versión azul. */
 import FooterContent from './FooterContent.astro';
 ---
 
 <footer class="bf" id="contact" data-bf>
   <div class="bf__sticky">
+    <div class="bf__base" aria-hidden="true" inert>
+      <FooterContent />
+    </div>
     <div class="bf__paint" data-bf-paint>
       <FooterContent />
     </div>
@@ -17,11 +21,11 @@ import FooterContent from './FooterContent.astro';
 </footer>
 
 <style>
-  /* La altura extra es el recorrido de scroll durante el que el azul se
-     abre con la pantalla ya fija. */
+  /* La altura extra es el recorrido de scroll durante el que sube el
+     azul con el footer ya fijo. */
   .bf {
     position: relative;
-    height: 140svh;
+    height: 200svh;
   }
 
   .bf__sticky {
@@ -31,16 +35,20 @@ import FooterContent from './FooterContent.astro';
     overflow: hidden;
   }
 
+  .bf__base,
   .bf__paint {
     position: absolute;
     inset: 0;
-    background-color: var(--color-brand);
-    clip-path: inset(var(--t, 0px) var(--r, 0px) var(--b, 0px) var(--l, 0px));
   }
 
-  .bf__paint :global(.fc) {
-    opacity: var(--o, 1);
-    transform: translateY(calc((1 - var(--o, 1)) * 40px));
+  .bf__base {
+    color: var(--color-ink);
+  }
+
+  .bf__paint {
+    background-color: var(--color-brand);
+    color: #fff;
+    clip-path: inset(var(--t, 100%) 0 0 0);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -51,7 +59,10 @@ import FooterContent from './FooterContent.astro';
     .bf__sticky {
       position: static;
       height: auto;
-      min-height: 100svh;
+    }
+
+    .bf__base {
+      display: none;
     }
 
     .bf__paint {
@@ -63,8 +74,6 @@ import FooterContent from './FooterContent.astro';
 </style>
 
 <script>
-  const LADO = 12; // el cuadrado de partida mide lo mismo que el cursor
-
   let limpiar: (() => void) | null = null;
 
   const iniciar = () => {
@@ -76,16 +85,6 @@ import FooterContent from './FooterContent.astro';
     if (!bf || !pintura) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    /* El cuadrado nace donde está el cursor (en horizontal) o, sin
-       ratón, en el centro. Se fija al empezar a abrirse para que no
-       se mueva mientras crece. */
-    let ratonX: number | null = null;
-    let origenX: number | null = null;
-    const alMover = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse') ratonX = e.clientX;
-    };
-
-    const suave = (t: number) => t * t * (3 - 2 * t);
     const limitar = (v: number) => Math.min(1, Math.max(0, v));
 
     let pedido = 0;
@@ -93,41 +92,22 @@ import FooterContent from './FooterContent.astro';
       pedido = 0;
       const r = bf.getBoundingClientRect();
       const vh = window.innerHeight;
-      const vw = pintura.clientWidth;
 
-      /* 0 cuando el footer asoma por abajo, 1 cuando acaba el recorrido
-         con la pantalla fija. Casi todo el crecimiento ocurre ya fijado. */
-      const total = vh + (r.height - vh);
-      const p = limitar((vh - r.top) / total);
+      /* 0 justo cuando el footer queda fijo arriba, 1 al acabar el
+         recorrido. Se deja un margen al principio para leer el footer
+         en blanco y negro antes de que empiece a subir el azul. */
+      const p = limitar((-r.top / (r.height - vh) - 0.12) / 0.8);
+      const t = (1 - p) * 100;
+      pintura.style.setProperty('--t', `${t}%`);
 
-      if (p <= 0) origenX = null;
-      else if (origenX === null) origenX = ratonX ?? vw / 2;
+      /* El cursor pasa a blanco cuando ya está sobre el azul. */
+      document.documentElement.toggleAttribute('data-sq-claro', p > 0 && ultimoY > (t / 100) * vh);
+    };
 
-      const ox = Math.min(vw - LADO, Math.max(LADO, origenX ?? vw / 2));
-      const oy = vh * 0.15;
-
-      /* Primero el cuadrado se estira en horizontal hasta ser una línea
-         de lado a lado; la línea se rellena hacia abajo y queda una banda
-         azul a todo el ancho.
-         Después su borde de arriba sube recto hasta tapar la pantalla. */
-      const g = limitar((p - 0.22) / 0.72);
-      const estira = suave(limitar(g / 0.16));
-      const llena = suave(limitar((g - 0.14) / 0.16));
-      const sube = suave(limitar((g - 0.22) / 0.78));
-      const medio = LADO / 2;
-      const izq = (ox - medio) * (1 - estira);
-      const der = (vw - ox - medio) * (1 - estira);
-      const aba = (vh - oy - medio) * (1 - llena);
-      const arr = (oy - medio) * (1 - sube);
-
-      pintura.style.setProperty('--l', `${izq}px`);
-      pintura.style.setProperty('--r', `${der}px`);
-      pintura.style.setProperty('--t', `${arr}px`);
-      pintura.style.setProperty('--b', `${aba}px`);
-      pintura.style.setProperty('--o', String(suave(limitar((sube - 0.75) / 0.25))));
-
-      /* Sobre el azul el cursor pasa a blanco para no desaparecer. */
-      document.documentElement.toggleAttribute('data-sq-claro', sube > 0.6);
+    let ultimoY = -1;
+    const alMover = (e: PointerEvent) => {
+      ultimoY = e.clientY;
+      pedir();
     };
 
     const pedir = () => {
