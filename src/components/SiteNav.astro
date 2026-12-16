@@ -4,7 +4,7 @@
    hace falta hamburguesa ni menú desplegable. */
 const enlaces = [
   { href: '/about', texto: 'About' },
-  { href: '/contact', texto: 'Contact' },
+  { href: '/contact', texto: 'Contact', abre: true },
 ];
 
 /* Marca la página en la que estás, para lectores de pantalla y para el
@@ -25,7 +25,11 @@ const esActual = (href: string) => normaliza(href) === rutaActual;
     {
       enlaces.map((e) => (
         <li>
-          <a href={e.href} aria-current={esActual(e.href) ? 'page' : undefined}>
+          <a
+            href={e.href}
+            aria-current={esActual(e.href) ? 'page' : undefined}
+            data-contact-open={e.abre ? '' : undefined}
+          >
             {e.texto}
           </a>
         </li>

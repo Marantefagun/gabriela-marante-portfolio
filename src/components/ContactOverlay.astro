@@ -1,0 +1,169 @@
+---
+/* Ventana de contacto: la pestaña Contact abre el mismo footer azul a
+   pantalla completa con un clic, creciendo desde el punto donde se ha
+   pulsado (el cuadrado del cursor). Es un <dialog>, así que Escape lo
+   cierra y el foco queda dentro. Sin JS el enlace sigue llevando a la
+   página /contact. */
+import FooterContent from './FooterContent.astro';
+---
+
+<dialog class="co" data-co aria-label="Contact">
+  <button class="co__close" type="button" data-co-close>
+    Close
+    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+      <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+      ></path>
+    </svg>
+  </button>
+  <FooterContent />
+</dialog>
+
+<style>
+  .co {
+    width: 100vw;
+    max-width: none;
+    height: 100svh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--color-brand);
+    color: #fff;
+    overflow: auto;
+  }
+
+  .co::backdrop {
+    background: transparent;
+  }
+
+  .co__close {
+    position: absolute;
+    top: var(--space-page);
+    right: var(--space-page);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 99px;
+    background-color: rgb(255 255 255 / 0.16);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    transition: background-color 200ms ease;
+  }
+
+  .co__close svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .co__close:hover {
+    background-color: rgb(255 255 255 / 0.28);
+  }
+
+  @media (min-width: 768px) {
+    .co__close {
+      height: 44px;
+      padding: 0 18px;
+    }
+  }
+</style>
+
+<script>
+  const LADO = 12;
+  const recorte = (x: number, y: number) => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const m = LADO / 2;
+    return `inset(${y - m}px ${w - x - m}px ${h - y - m}px ${x - m}px)`;
+  };
+
+  let origen = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+  const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const abrir = (dlg: HTMLDialogElement) => {
+    dlg.showModal();
+    document.documentElement.setAttribute('data-sq-claro', '');
+    if (reducido()) return;
+    dlg.animate(
+      [{ clipPath: recorte(origen.x, origen.y) }, { clipPath: 'inset(0px 0px 0px 0px)' }],
+      { duration: 750, easing: 'cubic-bezier(0.76, 0, 0.24, 1)' },
+    );
+    const contenido = dlg.querySelector<HTMLElement>('.fc');
+    contenido?.animate(
+      [
+        { opacity: 0, transform: 'translateY(40px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 600, delay: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
+    );
+  };
+
+  const cerrar = (dlg: HTMLDialogElement) => {
+    const fin = () => {
+      dlg.close();
+    };
+    if (reducido()) return fin();
+    const a = dlg.animate(
+      [{ clipPath: 'inset(0px 0px 0px 0px)' }, { clipPath: recorte(origen.x, origen.y) }],
+      { duration: 550, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'forwards' },
+    );
+    a.onfinish = () => {
+      fin();
+      a.cancel();
+    };
+  };
+
+  /* Escuchadores delegados: se registran una sola vez y valen para
+     cualquier página tras navegar por cliente. */
+  document.addEventListener(
+    'click',
+    (e) => {
+      const objetivo = e.target as Element | null;
+      const dlg = document.querySelector<HTMLDialogElement>('[data-co]');
+      if (!dlg || !objetivo) return;
+
+      const enlace = objetivo.closest('a[data-contact-open]');
+      if (enlace) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e as MouseEvent).button !== 0) return;
+        e.preventDefault();
+        const m = e as MouseEvent;
+        /* Con teclado no hay coordenadas: se abre desde el propio botón. */
+        if (m.clientX || m.clientY) origen = { x: m.clientX, y: m.clientY };
+        else {
+          const r = enlace.getBoundingClientRect();
+          origen = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        }
+        abrir(dlg);
+        return;
+      }
+
+      if (objetivo.closest('[data-co-close]')) cerrar(dlg);
+    },
+    true,
+  );
+
+  /* Escape: se anima igual que el botón de cerrar. */
+  document.addEventListener('cancel', (e) => {
+    const dlg = e.target as HTMLDialogElement;
+    if (!dlg.matches?.('[data-co]')) return;
+    e.preventDefault();
+    cerrar(dlg);
+  }, true);
+
+  document.addEventListener(
+    'close',
+    (e) => {
+      if ((e.target as Element).matches?.('[data-co]') && !document.querySelector('[data-bf]'))
+        document.documentElement.removeAttribute('data-sq-claro');
+      else if ((e.target as Element).matches?.('[data-co]'))
+        window.dispatchEvent(new Event('scroll'));
+    },
+    true,
+  );
+</script>

@@ -1,0 +1,150 @@
+---
+/* Footer azul que se abre con el scroll. Justo después del último
+   proyecto aparece un cuadrado azul del tamaño del cursor; al seguir
+   bajando, sube con la página y se abre hasta pintar toda la pantalla,
+   y entonces aparece el contenido en blanco. Con movimiento reducido
+   (o sin JS) el footer se ve directamente en azul a pantalla completa. */
+import FooterContent from './FooterContent.astro';
+---
+
+<footer class="bf" id="contact" data-bf>
+  <div class="bf__sticky">
+    <div class="bf__paint" data-bf-paint>
+      <FooterContent />
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* La altura extra es el recorrido de scroll durante el que el azul se
+     abre con la pantalla ya fija. */
+  .bf {
+    position: relative;
+    height: 190svh;
+  }
+
+  .bf__sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .bf__paint {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-brand);
+    clip-path: inset(var(--t, 0px) var(--r, 0px) var(--b, 0px) var(--l, 0px));
+  }
+
+  .bf__paint :global(.fc) {
+    opacity: var(--o, 1);
+    transform: translateY(calc((1 - var(--o, 1)) * 40px));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bf {
+      height: auto;
+    }
+
+    .bf__sticky {
+      position: static;
+      height: auto;
+      min-height: 100svh;
+    }
+
+    .bf__paint {
+      position: relative;
+      min-height: 100svh;
+      clip-path: none;
+    }
+  }
+</style>
+
+<script>
+  const LADO = 12; // el cuadrado de partida mide lo mismo que el cursor
+
+  let limpiar: (() => void) | null = null;
+
+  const iniciar = () => {
+    limpiar?.();
+    limpiar = null;
+
+    const bf = document.querySelector<HTMLElement>('[data-bf]');
+    const pintura = bf?.querySelector<HTMLElement>('[data-bf-paint]');
+    if (!bf || !pintura) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    /* El cuadrado nace donde está el cursor (en horizontal) o, sin
+       ratón, en el centro. Se fija al empezar a abrirse para que no
+       se mueva mientras crece. */
+    let ratonX: number | null = null;
+    let origenX: number | null = null;
+    const alMover = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') ratonX = e.clientX;
+    };
+
+    const suave = (t: number) => t * t * (3 - 2 * t);
+    const limitar = (v: number) => Math.min(1, Math.max(0, v));
+
+    let pedido = 0;
+    const pintar = () => {
+      pedido = 0;
+      const r = bf.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const vw = pintura.clientWidth;
+
+      /* 0 cuando el footer asoma por abajo, 1 cuando acaba el recorrido
+         con la pantalla fija. Casi todo el crecimiento ocurre ya fijado. */
+      const total = vh + (r.height - vh);
+      const p = limitar((vh - r.top) / total);
+
+      if (p <= 0) origenX = null;
+      else if (origenX === null) origenX = ratonX ?? vw / 2;
+
+      const ox = Math.min(vw - LADO, Math.max(LADO, origenX ?? vw / 2));
+      const oy = vh * (0.15 + 0.35 * suave(limitar((p - 0.3) / 0.62)));
+
+      /* Crecimiento: muy poco mientras sube, y se abre del todo en la
+         segunda mitad del recorrido. */
+      const g = suave(limitar((p - 0.3) / 0.62));
+      const medio = LADO / 2;
+      const izq = (ox - medio) * (1 - g);
+      const der = (vw - ox - medio) * (1 - g);
+      const arr = (oy - medio) * (1 - g);
+      const aba = (vh - oy - medio) * (1 - g);
+
+      pintura.style.setProperty('--l', `${izq}px`);
+      pintura.style.setProperty('--r', `${der}px`);
+      pintura.style.setProperty('--t', `${arr}px`);
+      pintura.style.setProperty('--b', `${aba}px`);
+      pintura.style.setProperty('--o', String(suave(limitar((g - 0.75) / 0.25))));
+
+      /* Sobre el azul el cursor pasa a blanco para no desaparecer. */
+      document.documentElement.toggleAttribute('data-sq-claro', g > 0.55 && r.top < vh / 2);
+    };
+
+    const pedir = () => {
+      if (!pedido) pedido = requestAnimationFrame(pintar);
+    };
+
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    window.addEventListener('pointermove', alMover, { passive: true });
+    pintar();
+
+    limpiar = () => {
+      window.removeEventListener('scroll', pedir);
+      window.removeEventListener('resize', pedir);
+      window.removeEventListener('pointermove', alMover);
+      cancelAnimationFrame(pedido);
+      document.documentElement.removeAttribute('data-sq-claro');
+    };
+  };
+
+  document.addEventListener('astro:page-load', iniciar);
+  document.addEventListener('astro:before-swap', () => {
+    limpiar?.();
+    limpiar = null;
+  });
+</script>

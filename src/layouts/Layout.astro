@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
+import ContactOverlay from '../components/ContactOverlay.astro';
 
 interface Props {
   title?: string;
@@ -55,6 +56,7 @@ const previsualizacion = new URL(image ?? '/og/portada.jpg', Astro.site);
   </head>
   <body>
     <slot />
+    <ContactOverlay />
 
     <div class="cursor" data-cursor aria-hidden="true">
       VIEW

@@ -6,8 +6,7 @@ import ProjectTile from '../components/ProjectTile.astro';
 import Marquee from '../components/Marquee.astro';
 import SquareCursor from '../components/SquareCursor.astro';
 import DotGrid from '../components/DotGrid.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import BackToTop from '../components/BackToTop.astro';
+import BlueFooter from '../components/BlueFooter.astro';
 
 import graphext1 from '../assets/projects/graphext-1.webp';
 import graphext2 from '../assets/projects/graphext-2.webp';
@@ -88,15 +87,8 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
       </div>
     </section>
 
-    <div class="page__end">
-      <BackToTop />
-      <SiteFooter
-        role="Product Designer"
-        email="marante.g.fagun@gmail.com"
-        location="Based in Madrid, Spain."
-      />
-    </div>
   </div>
+  <BlueFooter />
 </Layout>
 
 <style>
@@ -132,11 +124,6 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
     gap: clamp(2rem, 4vw, 3.5rem) 8px;
   }
 
-  /* Ancla del botón "subir", que va fuera de flujo sobre el footer y,
-     como él, se alinea con el borde de la pantalla. */
-  .page__end {
-    position: relative;
-  }
 </style>
 
 <script>

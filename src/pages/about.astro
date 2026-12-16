@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import BlueFooter from '../components/BlueFooter.astro';
 import Chip from '../components/Chip.astro';
 
 const empresas = ['El Corte Inglés', 'Meta', 'Factorial', 'Ogilvy', 'Seedtag', 'Freepik'];
@@ -59,12 +59,8 @@ const empresas = ['El Corte Inglés', 'Meta', 'Factorial', 'Ogilvy', 'Seedtag', 
       </section>
     </main>
 
-    <SiteFooter
-      role="Product Designer"
-      email="marante.g.fagun@gmail.com"
-      location="Based in Madrid, Spain."
-    />
   </div>
+  <BlueFooter />
 </Layout>
 
 <style>

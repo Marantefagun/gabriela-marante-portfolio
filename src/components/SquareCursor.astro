@@ -53,6 +53,16 @@
     opacity: 0;
   }
 
+  /* Sobre el azul (footer o ventana de contacto) el cursor va en blanco. */
+  :global(html[data-sq-claro]) .sq,
+  :global(html[data-sq-claro]) .sq-trail__px {
+    background-color: #fff;
+  }
+
+  :global(html[data-sq-claro]) .sq__label {
+    color: var(--color-brand);
+  }
+
   @media not all and (hover: hover) {
     .sq-trail {
       display: none;
