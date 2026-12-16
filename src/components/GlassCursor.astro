@@ -1,0 +1,224 @@
+---
+/* Cursor de cristal líquido. Una burbuja transparente que sigue al
+   ratón por toda la página sin deformar lo que hay debajo. Al pasar
+   por encima de una tarjeta de proyecto se estira en una gota
+   horizontal con el texto "View project". Solo con ratón y solo si no
+   se ha pedido reducir el movimiento. */
+---
+
+<div class="glass" data-glass aria-hidden="true">
+  <span class="glass__label">View project</span>
+</div>
+
+<style>
+  .glass {
+    --w: 132px;
+    --h: 132px;
+    --s: 0;
+    --sx: 1;
+    --sy: 1;
+    --rot: 0deg;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    width: var(--w);
+    height: var(--h);
+    border-radius: 999px;
+    pointer-events: none;
+    translate: var(--gx, -400px) var(--gy, -400px);
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--sx), var(--sy)) scale(var(--s));
+    opacity: 0;
+
+    /* El cristal: casi invisible por dentro, el texto de debajo se ve
+       nítido. Solo se aviva un poco el color, como hace el cristal. */
+    background:
+      radial-gradient(120% 120% at 30% 20%, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.04) 45%, transparent 60%),
+      radial-gradient(100% 100% at 50% 50%, transparent 62%, rgb(255 255 255 / 0.18));
+    -webkit-backdrop-filter: saturate(1.6) brightness(1.05);
+    backdrop-filter: saturate(1.6) brightness(1.05);
+
+    /* Volumen: borde fino brillante, luz arriba a la izquierda, sombra
+       interior abajo a la derecha y una sombra exterior muy suave. */
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.65),
+      inset 2px 3px 3px -1px rgb(255 255 255 / 0.95),
+      inset -3px -4px 8px -2px rgb(0 0 0 / 0.2),
+      inset 0 0 18px rgb(0 0 0 / 0.04),
+      0 0 0 0.75px rgb(0 0 0 / 0.14),
+      0 14px 34px rgb(0 0 0 / 0.1),
+      0 2px 8px rgb(0 0 0 / 0.06);
+
+    transition:
+      width 520ms cubic-bezier(0.34, 1.4, 0.64, 1),
+      height 520ms cubic-bezier(0.34, 1.4, 0.64, 1),
+      opacity 250ms ease,
+      background-color 300ms ease;
+  }
+
+  /* Reflejo irisado en el borde inferior derecho, como en el cristal
+     de verdad cuando descompone la luz. */
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+      from 100deg,
+      transparent 0deg,
+      rgb(255 170 200 / 0.55) 30deg,
+      rgb(170 220 255 / 0.55) 55deg,
+      rgb(200 255 200 / 0.5) 75deg,
+      transparent 110deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0.8;
+  }
+
+  .glass[data-on] {
+    --s: 1;
+    opacity: 1;
+  }
+
+  /* Encima de un proyecto: gota horizontal con un velo un poco más
+     oscuro para que el texto blanco se lea sobre cualquier foto. */
+  .glass[data-mode='project'] {
+    --w: 196px;
+    --h: 64px;
+    background-color: rgb(20 20 20 / 0.16);
+  }
+
+  .glass__label {
+    color: var(--color-on-dark);
+    font-size: 0.9375rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.35);
+    opacity: 0;
+    transform: scale(0.85);
+    transition:
+      opacity 200ms ease,
+      transform 400ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  .glass[data-mode='project'] .glass__label {
+    opacity: 1;
+    transform: scale(1);
+    transition-delay: 120ms;
+  }
+
+  @media not all and (hover: hover) {
+    .glass {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glass {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  /* Sigue al ratón con algo de inercia. Mientras se mueve rápido, la
+     burbuja se estira en la dirección del movimiento como una gota. */
+  let parar: (() => void) | null = null;
+
+  const iniciar = () => {
+    parar?.();
+    parar = null;
+
+    const gota = document.querySelector<HTMLElement>('[data-glass]');
+    if (!gota) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let objetivo = { x: -400, y: -400 };
+    let actual = { ...objetivo };
+    let ultimo = { x: 0, y: 0 };
+    let frame = 0;
+    let primera = true;
+
+    const modoEn = (x: number, y: number) => {
+      const bajo = document.elementFromPoint(x, y) as HTMLElement | null;
+      const enProyecto = !!bajo?.closest?.('[data-cursor-zona]');
+      if (enProyecto) gota.dataset.mode = 'project';
+      else gota.removeAttribute('data-mode');
+    };
+
+    const paso = () => {
+      actual.x += (objetivo.x - actual.x) * 0.2;
+      actual.y += (objetivo.y - actual.y) * 0.2;
+      gota.style.setProperty('--gx', `${actual.x}px`);
+      gota.style.setProperty('--gy', `${actual.y}px`);
+
+      /* Estiramiento según la velocidad, solo en forma de burbuja. */
+      const vx = actual.x - ultimo.x;
+      const vy = actual.y - ultimo.y;
+      ultimo = { ...actual };
+      const v = Math.min(Math.hypot(vx, vy), 40);
+      const burbuja = !gota.dataset.mode;
+      const estira = burbuja ? v * 0.006 : 0;
+      gota.style.setProperty('--sx', `${1 + estira}`);
+      gota.style.setProperty('--sy', `${1 - estira * 0.6}`);
+      if (burbuja && v > 0.5) gota.style.setProperty('--rot', `${Math.atan2(vy, vx)}rad`);
+      if (!burbuja) gota.style.setProperty('--rot', '0rad');
+
+      const quieta = Math.abs(objetivo.x - actual.x) < 0.2 && Math.abs(objetivo.y - actual.y) < 0.2 && v < 0.2;
+      frame = quieta ? 0 : requestAnimationFrame(paso);
+    };
+
+    const alMover = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      objetivo = { x: e.clientX, y: e.clientY };
+      if (primera) {
+        actual = { ...objetivo };
+        ultimo = { ...objetivo };
+        primera = false;
+      }
+      gota.dataset.on = '';
+      modoEn(e.clientX, e.clientY);
+      if (!frame) frame = requestAnimationFrame(paso);
+    };
+
+    const alSalir = () => {
+      gota.removeAttribute('data-on');
+      primera = true;
+    };
+
+    /* Al hacer scroll cambia lo que hay bajo el ratón aunque este no
+       se mueva: se vuelve a mirar. */
+    const alScroll = () => {
+      if (!primera) modoEn(objetivo.x, objetivo.y);
+    };
+
+    window.addEventListener('pointermove', alMover, { passive: true });
+    document.documentElement.addEventListener('pointerleave', alSalir);
+    window.addEventListener('scroll', alScroll, { passive: true });
+
+    parar = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', alMover);
+      document.documentElement.removeEventListener('pointerleave', alSalir);
+      window.removeEventListener('scroll', alScroll);
+    };
+  };
+
+  document.addEventListener('astro:page-load', iniciar);
+  document.addEventListener('astro:before-swap', () => {
+    parar?.();
+    parar = null;
+  });
+</script>

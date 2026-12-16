@@ -362,6 +362,11 @@
   height: 0.85em;
 }
 
+/* Donde está el cursor de cristal (la home), él hace de etiqueta. */
+body:has([data-glass]) .cursor {
+  display: none;
+}
+
 /* Sin ratón no hay puntero que sustituir. */
 @media not all and (hover: hover) {
   .cursor {
