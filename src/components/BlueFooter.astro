@@ -23,9 +23,20 @@ import FooterContent from './FooterContent.astro';
 <style>
   /* La altura extra es el recorrido de scroll durante el que sube el
      azul con el nombre ya fijo. */
+  /* El nombre se fija bastante abajo en la pantalla; para que no quede
+     un hueco blanco grande tras el último proyecto, el footer sube por
+     encima del final de la página (su parte de arriba es transparente y
+     deja pasar los clics). --sube depende de dónde se fija el nombre. */
   .bf {
+    --sube: calc(24svh - 4.5rem);
     position: relative;
     height: 230svh;
+    margin-top: calc(var(--sube) * -1);
+    pointer-events: none;
+  }
+
+  .bf__paint {
+    pointer-events: auto;
   }
 
   .bf__sticky {
@@ -80,6 +91,10 @@ import FooterContent from './FooterContent.astro';
   }
 
   @media (min-width: 768px) {
+    .bf {
+      --sube: calc(38svh - 7rem);
+    }
+
     .bf :global(.fc__big) {
       top: 38%;
     }
@@ -88,6 +103,8 @@ import FooterContent from './FooterContent.astro';
   @media (prefers-reduced-motion: reduce) {
     .bf {
       height: auto;
+      margin-top: 0;
+      pointer-events: auto;
     }
 
     .bf__sticky {
