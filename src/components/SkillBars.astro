@@ -30,8 +30,10 @@ const { items } = Astro.props;
   /* De borde a borde, saliéndose del margen de página. La altura extra
      es el recorrido de scroll de la animación. */
   .sb {
-    height: 300svh;
+    height: 200svh;
     margin-inline: calc(var(--space-page) * -1);
+    margin-top: calc(var(--space-band) * -0.6);
+    margin-bottom: calc(var(--space-band) * -0.6);
   }
 
   .sb__sticky {
@@ -114,10 +116,14 @@ const { items } = Astro.props;
 
     /* Posición de cada franja en % de su ancho: -100 fuera por la
        izquierda, 0 en su sitio, ±100 fuera por un lado al salir. */
-    const objetivo = (i: number, p: number) => {
+    /* Los tramos van en pantallas de scroll (s), contando desde que la
+       sección llega arriba: empiezan a entrar cuando aún está a 2/3 de
+       la pantalla, y la salida termina mientras la sección ya se va,
+       para no dejar una pantalla en blanco. */
+    const objetivo = (i: number, s: number) => {
       const tramo = 1 - (n - 1) * RETRASO;
-      const entra = suave(limitar((limitar(p / 0.42) - i * RETRASO) / tramo));
-      const sale = suave(limitar((limitar((p - 0.55) / 0.4) - i * RETRASO) / tramo));
+      const entra = suave(limitar((limitar((s + 0.65) / 1.05) - i * RETRASO) / tramo));
+      const sale = suave(limitar((limitar((s - 0.62) / 0.85) - i * RETRASO) / tramo));
       const lado = i % 2 === 0 ? 1 : -1;
       return -100 * (1 - entra) + 100 * lado * sale;
     };
@@ -129,7 +135,7 @@ const { items } = Astro.props;
       pedido = 0;
       const r = sb.getBoundingClientRect();
       const vh = window.innerHeight;
-      const p = limitar(-r.top / (r.height - vh));
+      const p = -r.top / vh;
       let seguir = false;
 
       barras.forEach((barra, i) => {
