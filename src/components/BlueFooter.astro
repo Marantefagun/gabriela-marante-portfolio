@@ -1,12 +1,14 @@
 ---
-/* Footer que se pinta de azul con el scroll. El nombre entra con la
-   página, en negro, y al llegar a su altura se queda quieto. Al seguir
-   bajando sube desde abajo una capa azul de lado a lado con el borde
-   recto, y el resto del footer (año, texto y contacto) sube montado
-   sobre ella. Al final del recorrido el azul alcanza también el nombre,
-   que pasa a blanco, y la pantalla queda entera en azul. Al subir, el
-   azul baja. Con movimiento reducido se ve directamente en azul. */
+/* Footer en columnas. El titular entra con la página, en negro, y se
+   queda quieto. Al seguir bajando suben columnas verticales, una detrás
+   de otra de izquierda a derecha como una ola; cada una es un degradado
+   con grano (lila, rosa, magenta, índigo) que acaba en gris muy oscuro.
+   Cuando todas han subido, la parte de abajo es gris oscuro con el
+   texto en blanco y las puntas de color quedan escalonadas arriba.
+   El texto blanco solo se ve donde ya hay oscuro (máscara por columna).
+   Con movimiento reducido se muestra directamente el estado final. */
 import FooterContent from './FooterContent.astro';
+const COLUMNAS = 10;
 ---
 
 <footer class="bf" id="contact" data-bf>
@@ -14,29 +16,22 @@ import FooterContent from './FooterContent.astro';
     <div class="bf__base" aria-hidden="true" inert>
       <FooterContent />
     </div>
-    <div class="bf__paint aura" data-bf-paint>
+    <div class="bf__cols" aria-hidden="true">
+      {Array.from({ length: COLUMNAS }, () => <span class="columna bf__col" />)}
+    </div>
+    <div class="bf__paint" data-bf-paint>
       <FooterContent />
     </div>
   </div>
 </footer>
 
 <style>
-  /* La altura extra es el recorrido de scroll durante el que sube el
-     azul con el nombre ya fijo. */
-  /* El nombre se fija bastante abajo en la pantalla; para que no quede
-     un hueco blanco grande tras el último proyecto, el footer sube por
-     encima del final de la página (su parte de arriba es transparente y
-     deja pasar los clics). --sube depende de dónde se fija el nombre. */
   .bf {
-    --sube: calc(24svh - 4.5rem);
+    --sube: calc(30svh - 4.5rem);
     position: relative;
     height: 230svh;
     margin-top: calc(var(--sube) * -1);
     pointer-events: none;
-  }
-
-  .bf__paint {
-    pointer-events: auto;
   }
 
   .bf__sticky {
@@ -47,7 +42,8 @@ import FooterContent from './FooterContent.astro';
   }
 
   .bf__base,
-  .bf__paint {
+  .bf__paint,
+  .bf__cols {
     position: absolute;
     inset: 0;
   }
@@ -56,14 +52,29 @@ import FooterContent from './FooterContent.astro';
     color: var(--color-ink);
   }
 
-  .bf__paint {
-    color: #fff;
-    clip-path: inset(var(--t, 100%) 0 0 0);
+  .bf__cols {
+    display: flex;
   }
 
-  /* Misma composición en las dos capas: el nombre a una altura fija y
-     la información anclada abajo. En la capa de abajo solo se ve el
-     nombre; la información sube con el azul. */
+  /* El degradado y el grano vienen de .columna (global.css). */
+  .bf__col {
+    flex: 1;
+    transform: translateY(100svh);
+    will-change: transform;
+  }
+
+  /* Un solo píxel de solape evita rendijas entre columnas al redondear. */
+  .bf__col + .bf__col {
+    margin-left: -1px;
+  }
+
+  .bf__paint {
+    color: #fff;
+    pointer-events: auto;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
   .bf :global(.fc) {
     position: relative;
     display: block;
@@ -73,7 +84,7 @@ import FooterContent from './FooterContent.astro';
 
   .bf :global(.fc__big) {
     position: absolute;
-    top: 24%;
+    top: 30%;
     left: var(--space-page);
   }
 
@@ -82,11 +93,16 @@ import FooterContent from './FooterContent.astro';
     right: var(--space-page);
     bottom: var(--space-page);
     left: var(--space-page);
-    transform: translateY(var(--di, 0px));
   }
 
   .bf__base :global(.fc__grid) {
     visibility: hidden;
+  }
+
+  @media (max-width: 767px) {
+    .bf__col:nth-child(n + 7) {
+      display: none;
+    }
   }
 
   @media (min-width: 768px) {
@@ -101,21 +117,7 @@ import FooterContent from './FooterContent.astro';
 
   @media (prefers-reduced-motion: reduce) {
     .bf {
-      height: auto;
-      margin-top: 0;
-      pointer-events: auto;
-    }
-
-    .bf__sticky {
-      position: relative;
-    }
-
-    .bf__base {
-      display: none;
-    }
-
-    .bf__paint {
-      clip-path: none;
+      height: 100svh;
     }
   }
 </style>
@@ -129,48 +131,90 @@ import FooterContent from './FooterContent.astro';
 
     const bf = document.querySelector<HTMLElement>('[data-bf]');
     const pintura = bf?.querySelector<HTMLElement>('[data-bf-paint]');
-    const info = pintura?.querySelector<HTMLElement>('.fc__grid');
-    if (!bf || !pintura || !info) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const todas = Array.from(bf?.querySelectorAll<HTMLElement>('.bf__col') ?? []);
+    if (!bf || !pintura || !todas.length) return;
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const limitar = (v: number) => Math.min(1, Math.max(0, v));
-    const AIRE = 40; // espacio entre el borde azul y la información
+    const suave = (t: number) => t * t * (3 - 2 * t);
 
-    let ultimoY = -1;
-    let pedido = 0;
-    let t: number | null = null; // altura del borde morado en pantalla
-    const pintar = () => {
-      pedido = 0;
-      const r = bf.getBoundingClientRect();
-      const vh = window.innerHeight;
-
-      /* 0 cuando el nombre se queda quieto, 1 al acabar el recorrido. */
-      const p = limitar((-r.top / (r.height - vh) - 0.06) / 0.88);
-      /* Curva suave en los extremos y, además, el borde no salta a su
-         sitio: lo persigue poco a poco (ver más abajo). */
-      const suave = p * p * (3 - 2 * p);
-      const objetivo = (1 - suave) * vh;
-      if (t === null) t = objetivo;
-      t += (objetivo - t) * 0.16;
-      if (Math.abs(objetivo - t) < 0.5) t = objetivo;
-      else pedir();
-
-      /* La información va pegada al borde mientras sube y se queda
-         abajo, en su sitio, cuando el azul sigue hacia el nombre. */
-      const finalTop = info.offsetTop;
-      const di = Math.max(0, t + AIRE - finalTop);
-
-      pintura.style.setProperty('--t', `${t}px`);
-      pintura.style.setProperty('--di', `${di}px`);
-
-      /* El cursor pasa a blanco cuando está sobre el azul. */
-      document.documentElement.toggleAttribute('data-sq-claro', p > 0 && ultimoY > t);
+    /* Altura final de cada columna (en fracciones de pantalla): una ola
+       suave para que las puntas de color queden escalonadas. */
+    const finales = (n: number) => {
+      const movil = window.innerWidth < 768;
+      const base = movil ? -0.24 : -0.2;
+      const amplitud = movil ? 0.1 : 0.2;
+      return Array.from(
+        { length: n },
+        (_, i) => base + amplitud * (0.5 + 0.5 * Math.sin((i / Math.max(1, n - 1)) * Math.PI * 1.6 + 0.6)),
+      );
     };
 
+    const RETRASO = 0.055; // desfase entre columnas (la ola)
+    const MASCARA = 0.28; // a partir de aquí la columna ya es índigo/oscura
+
+    let actual: number[] = [];
+    let ultimoY = -1;
+    let pedido = 0;
+
+    const pintar = () => {
+      pedido = 0;
+      const cols = todas.filter((c) => c.offsetParent !== null);
+      const n = cols.length;
+      const r = bf.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const fin = finales(n);
+      const p = reducido ? 1 : limitar((-r.top / (r.height - vh) - 0.04) / 0.9);
+      const tramo = 1 - (n - 1) * RETRASO;
+
+      if (actual.length !== n) actual = fin.map(() => vh);
+
+      let seguir = false;
+      const capas: string[] = [];
+      const posiciones: string[] = [];
+      const anchos: string[] = [];
+
+      cols.forEach((col, i) => {
+        const local = suave(limitar((p - i * RETRASO) / tramo));
+        const objetivo = vh + (fin[i] * vh - vh) * local;
+        actual[i] += (objetivo - actual[i]) * (reducido ? 1 : 0.18);
+        if (Math.abs(objetivo - actual[i]) < 0.5) actual[i] = objetivo;
+        else seguir = true;
+
+        const y = actual[i];
+        col.style.transform = `translateY(${y}px)`;
+
+        const desde = y + MASCARA * vh;
+        capas.push(`linear-gradient(to bottom, transparent ${desde}px, #000 ${desde + 0.04 * vh}px)`);
+        posiciones.push(`${col.offsetLeft}px 0`);
+        anchos.push(`${col.offsetWidth + 1}px 100%`);
+      });
+
+      const m = pintura.style;
+      m.setProperty('mask-image', capas.join(','));
+      m.setProperty('-webkit-mask-image', capas.join(','));
+      m.setProperty('mask-position', posiciones.join(','));
+      m.setProperty('-webkit-mask-position', posiciones.join(','));
+      m.setProperty('mask-size', anchos.join(','));
+      m.setProperty('-webkit-mask-size', anchos.join(','));
+
+      /* El cursor pasa a blanco cuando está sobre lo oscuro. */
+      const bajo = cols.find((c) => {
+        const b = c.getBoundingClientRect();
+        return ultimoX >= b.left && ultimoX < b.right;
+      });
+      const yBajo = bajo ? actual[cols.indexOf(bajo)] + MASCARA * vh : Infinity;
+      document.documentElement.toggleAttribute('data-sq-claro', ultimoY > yBajo);
+
+      if (seguir) pedir();
+    };
+
+    let ultimoX = -1;
     const pedir = () => {
       if (!pedido) pedido = requestAnimationFrame(pintar);
     };
     const alMover = (e: PointerEvent) => {
+      ultimoX = e.clientX;
       ultimoY = e.clientY;
       pedir();
     };

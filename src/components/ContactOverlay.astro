@@ -1,13 +1,16 @@
 ---
-/* Ventana de contacto: la pestaña Contact abre el mismo footer azul a
-   pantalla completa con un clic: el azul sube desde abajo hasta llenar
-   la pantalla. Es un <dialog>, así que Escape lo
-   cierra y el foco queda dentro. Sin JS el enlace sigue llevando a la
+/* Ventana de contacto: la pestaña Contact abre el footer a pantalla
+   completa con un clic. Las mismas columnas de degradado suben en ola
+   de izquierda a derecha y luego aparece el texto. Es un <dialog>, así
+   que Escape lo cierra y el foco queda dentro. Sin JS el enlace sigue llevando a la
    página /contact. */
 import FooterContent from './FooterContent.astro';
 ---
 
-<dialog class="co aura" data-co aria-label="Contact">
+<dialog class="co" data-co aria-label="Contact">
+  <div class="co__cols" aria-hidden="true">
+    {Array.from({ length: 10 }, (_, i) => <span class="columna co__col" style={`--i:${i}`} />)}
+  </div>
   <button class="co__close" type="button" data-co-close>
     Close
     <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -27,8 +30,38 @@ import FooterContent from './FooterContent.astro';
     margin: 0;
     padding: 0;
     border: 0;
+    background-color: var(--color-bg);
     color: #fff;
-    overflow: auto;
+    overflow: hidden auto;
+  }
+
+  .co__cols {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Altura final de cada columna: una ola suave entre -20% y 0%. */
+  .co__col {
+    flex: 1;
+    transform: translateY(calc(-20svh + 20svh * (0.5 + 0.5 * sin(var(--i) * 0.56rad + 0.6rad))));
+  }
+
+  .co__col + .co__col {
+    margin-left: -1px;
+  }
+
+  .co :global(.fc) {
+    position: relative;
+    min-height: 100%;
+    padding-top: 34svh;
+  }
+
+  @media (max-width: 767px) {
+    .co__col:nth-child(n + 7) {
+      display: none;
+    }
   }
 
   .co::backdrop {
@@ -37,6 +70,7 @@ import FooterContent from './FooterContent.astro';
 
   .co__close {
     position: absolute;
+    z-index: 2;
     top: var(--space-page);
     right: var(--space-page);
     display: inline-flex;
@@ -73,27 +107,28 @@ import FooterContent from './FooterContent.astro';
 </style>
 
 <script>
-  /* Igual que el footer: el azul sube desde abajo con el borde recto. */
-  const abajo = 'inset(100% 0px 0px 0px)';
-  const lleno = 'inset(0% 0px 0px 0px)';
-
   const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const abrir = (dlg: HTMLDialogElement) => {
     dlg.showModal();
     document.documentElement.setAttribute('data-sq-claro', '');
     if (reducido()) return;
-    dlg.animate(
-      [{ clipPath: abajo }, { clipPath: lleno }],
-      { duration: 800, easing: 'cubic-bezier(0.76, 0, 0.24, 1)' },
-    );
+    /* Las columnas suben en ola, de izquierda a derecha. */
+    dlg.querySelectorAll<HTMLElement>('.co__col').forEach((col, i) => {
+      col.animate([{ translate: '0 100svh' }, { translate: '0 0' }], {
+        duration: 900,
+        delay: i * 45,
+        easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+        fill: 'backwards',
+      });
+    });
     const contenido = dlg.querySelector<HTMLElement>('.fc');
     contenido?.animate(
       [
         { opacity: 0, transform: 'translateY(40px)' },
         { opacity: 1, transform: 'none' },
       ],
-      { duration: 600, delay: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
+      { duration: 600, delay: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
     );
   };
 
@@ -102,13 +137,29 @@ import FooterContent from './FooterContent.astro';
       dlg.close();
     };
     if (reducido()) return fin();
-    const a = dlg.animate(
-      [{ clipPath: lleno }, { clipPath: abajo }],
-      { duration: 550, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'forwards' },
+    const cols = Array.from(dlg.querySelectorAll<HTMLElement>('.co__col'));
+    dlg.querySelector<HTMLElement>('.fc')?.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 200,
+      fill: 'forwards',
+    });
+    const anims = cols.map((col, i) =>
+      col.animate([{ translate: '0 0' }, { translate: '0 100svh' }], {
+        duration: 600,
+        delay: (cols.length - 1 - i) * 30,
+        easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+        fill: 'forwards',
+      }),
     );
+    const fade = dlg.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 200,
+      delay: 600 + cols.length * 30,
+      fill: 'forwards',
+    });
+    const a = fade;
     a.onfinish = () => {
       fin();
-      a.cancel();
+      dlg.getAnimations({ subtree: true }).forEach((x) => x.cancel());
+      anims.length = 0;
     };
   };
 
