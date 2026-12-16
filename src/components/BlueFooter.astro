@@ -1,11 +1,11 @@
 ---
-/* Footer que se pinta de azul con el scroll. Entra como el resto de la
-   página, en blanco y negro, y se queda fijo; al seguir bajando, una
-   capa azul a todo el ancho sube desde abajo con el borde recto y lo
-   va tiñendo hasta cubrir la pantalla (texto en blanco). Al subir, el
-   azul baja. Las dos capas tienen el mismo contenido en la misma
-   posición, así que el texto cambia de color justo donde pasa el borde.
-   Con movimiento reducido se ve directamente la versión azul. */
+/* Footer que se pinta de azul con el scroll. El nombre entra con la
+   página, en negro, y al llegar a su altura se queda quieto. Al seguir
+   bajando sube desde abajo una capa azul de lado a lado con el borde
+   recto, y el resto del footer (año, texto y contacto) sube montado
+   sobre ella. Al final del recorrido el azul alcanza también el nombre,
+   que pasa a blanco, y la pantalla queda entera en azul. Al subir, el
+   azul baja. Con movimiento reducido se ve directamente en azul. */
 import FooterContent from './FooterContent.astro';
 ---
 
@@ -22,10 +22,10 @@ import FooterContent from './FooterContent.astro';
 
 <style>
   /* La altura extra es el recorrido de scroll durante el que sube el
-     azul con el footer ya fijo. */
+     azul con el nombre ya fijo. */
   .bf {
     position: relative;
-    height: 200svh;
+    height: 230svh;
   }
 
   .bf__sticky {
@@ -51,14 +51,47 @@ import FooterContent from './FooterContent.astro';
     clip-path: inset(var(--t, 100%) 0 0 0);
   }
 
+  /* Misma composición en las dos capas: el nombre a una altura fija y
+     la información anclada abajo. En la capa de abajo solo se ve el
+     nombre; la información sube con el azul. */
+  .bf :global(.fc) {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding: 0;
+  }
+
+  .bf :global(.fc__big) {
+    position: absolute;
+    top: 24%;
+    left: var(--space-page);
+  }
+
+  .bf :global(.fc__grid) {
+    position: absolute;
+    right: var(--space-page);
+    bottom: var(--space-page);
+    left: var(--space-page);
+    transform: translateY(var(--di, 0px));
+  }
+
+  .bf__base :global(.fc__grid) {
+    visibility: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .bf :global(.fc__big) {
+      top: 38%;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .bf {
       height: auto;
     }
 
     .bf__sticky {
-      position: static;
-      height: auto;
+      position: relative;
     }
 
     .bf__base {
@@ -66,8 +99,6 @@ import FooterContent from './FooterContent.astro';
     }
 
     .bf__paint {
-      position: relative;
-      min-height: 100svh;
       clip-path: none;
     }
   }
@@ -82,36 +113,42 @@ import FooterContent from './FooterContent.astro';
 
     const bf = document.querySelector<HTMLElement>('[data-bf]');
     const pintura = bf?.querySelector<HTMLElement>('[data-bf-paint]');
-    if (!bf || !pintura) return;
+    const info = pintura?.querySelector<HTMLElement>('.fc__grid');
+    if (!bf || !pintura || !info) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const limitar = (v: number) => Math.min(1, Math.max(0, v));
+    const AIRE = 40; // espacio entre el borde azul y la información
 
+    let ultimoY = -1;
     let pedido = 0;
     const pintar = () => {
       pedido = 0;
       const r = bf.getBoundingClientRect();
       const vh = window.innerHeight;
 
-      /* 0 justo cuando el footer queda fijo arriba, 1 al acabar el
-         recorrido. Se deja un margen al principio para leer el footer
-         en blanco y negro antes de que empiece a subir el azul. */
-      const p = limitar((-r.top / (r.height - vh) - 0.12) / 0.8);
-      const t = (1 - p) * 100;
-      pintura.style.setProperty('--t', `${t}%`);
+      /* 0 cuando el nombre se queda quieto, 1 al acabar el recorrido. */
+      const p = limitar((-r.top / (r.height - vh) - 0.06) / 0.88);
+      const t = (1 - p) * vh; // altura del borde azul en pantalla
 
-      /* El cursor pasa a blanco cuando ya está sobre el azul. */
-      document.documentElement.toggleAttribute('data-sq-claro', p > 0 && ultimoY > (t / 100) * vh);
-    };
+      /* La información va pegada al borde mientras sube y se queda
+         abajo, en su sitio, cuando el azul sigue hacia el nombre. */
+      const finalTop = info.offsetTop;
+      const di = Math.max(0, t + AIRE - finalTop);
 
-    let ultimoY = -1;
-    const alMover = (e: PointerEvent) => {
-      ultimoY = e.clientY;
-      pedir();
+      pintura.style.setProperty('--t', `${t}px`);
+      pintura.style.setProperty('--di', `${di}px`);
+
+      /* El cursor pasa a blanco cuando está sobre el azul. */
+      document.documentElement.toggleAttribute('data-sq-claro', p > 0 && ultimoY > t);
     };
 
     const pedir = () => {
       if (!pedido) pedido = requestAnimationFrame(pintar);
+    };
+    const alMover = (e: PointerEvent) => {
+      ultimoY = e.clientY;
+      pedir();
     };
 
     window.addEventListener('scroll', pedir, { passive: true });
