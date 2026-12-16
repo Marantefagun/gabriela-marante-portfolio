@@ -30,7 +30,7 @@ import FooterContent from './FooterContent.astro';
   .bf {
     --sube: calc(24svh - 4.5rem);
     position: relative;
-    height: 230svh;
+    height: 330svh;
     margin-top: calc(var(--sube) * -1);
     pointer-events: none;
   }
@@ -138,6 +138,7 @@ import FooterContent from './FooterContent.astro';
 
     let ultimoY = -1;
     let pedido = 0;
+    let t: number | null = null; // altura del borde morado en pantalla
     const pintar = () => {
       pedido = 0;
       const r = bf.getBoundingClientRect();
@@ -145,7 +146,14 @@ import FooterContent from './FooterContent.astro';
 
       /* 0 cuando el nombre se queda quieto, 1 al acabar el recorrido. */
       const p = limitar((-r.top / (r.height - vh) - 0.06) / 0.88);
-      const t = (1 - p) * vh; // altura del borde azul en pantalla
+      /* Curva suave en los extremos y, además, el borde no salta a su
+         sitio: lo persigue poco a poco (ver más abajo). */
+      const suave = p * p * (3 - 2 * p);
+      const objetivo = (1 - suave) * vh;
+      if (t === null) t = objetivo;
+      t += (objetivo - t) * 0.09;
+      if (Math.abs(objetivo - t) < 0.5) t = objetivo;
+      else pedir();
 
       /* La información va pegada al borde mientras sube y se queda
          abajo, en su sitio, cuando el azul sigue hacia el nombre. */
