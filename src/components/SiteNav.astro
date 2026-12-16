@@ -76,14 +76,14 @@ const esActual = (href: string) => normaliza(href) === rutaActual;
     list-style: none;
   }
 
-  /* Pestañas en píldora: fondo gris claro que, al pasar por encima, se
+  /* Pestañas cuadradas, como un píxel: fondo gris claro que, al pasar por encima, se
      oscurece un poco y se ensancha. La página actual va en negro. */
   .nav__links a {
     display: inline-flex;
     align-items: center;
     height: 36px;
     padding: 0 14px;
-    border-radius: 99px;
+    border-radius: 0;
     background-color: rgb(228 228 224 / 0.62);
     color: var(--color-ink);
     font-size: 0.9375rem;
