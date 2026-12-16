@@ -59,7 +59,7 @@
   /* --font-plus-jakarta-sans y --font-epilogue las genera Astro
      a partir de la config de `fonts` en astro.config.mjs. */
   --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-epilogue), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans); /* una sola familia en todo el sitio */
 
   /* Pesos en uso */
   --weight-light: 300;      /* Plus Jakarta Sans — párrafo del hero */
@@ -340,8 +340,6 @@
   font-family: var(--font-sans);
   font-size: var(--text-body);
   font-weight: var(--weight-medium);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   opacity: 0;
   visibility: hidden;
   transition:

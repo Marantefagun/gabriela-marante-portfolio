@@ -52,14 +52,13 @@ const previsualizacion = new URL(image ?? '/og/portada.jpg', Astro.site);
     <meta name="twitter:image" content={previsualizacion} />
     <ClientRouter />
     <Font cssVariable="--font-plus-jakarta-sans" preload />
-    <Font cssVariable="--font-epilogue" preload />
   </head>
   <body>
     <slot />
     <ContactOverlay />
 
     <div class="cursor" data-cursor aria-hidden="true">
-      VIEW
+      View
       <svg viewBox="0 0 12 12" fill="none">
         <path
           d="M3 9L9 3M9 3H4.5M9 3V7.5"
