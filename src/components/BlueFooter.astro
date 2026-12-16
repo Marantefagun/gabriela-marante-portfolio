@@ -30,7 +30,7 @@ import FooterContent from './FooterContent.astro';
   .bf {
     --sube: calc(24svh - 4.5rem);
     position: relative;
-    height: 330svh;
+    height: 230svh;
     margin-top: calc(var(--sube) * -1);
     pointer-events: none;
   }
@@ -151,7 +151,7 @@ import FooterContent from './FooterContent.astro';
       const suave = p * p * (3 - 2 * p);
       const objetivo = (1 - suave) * vh;
       if (t === null) t = objetivo;
-      t += (objetivo - t) * 0.09;
+      t += (objetivo - t) * 0.16;
       if (Math.abs(objetivo - t) < 0.5) t = objetivo;
       else pedir();
 
