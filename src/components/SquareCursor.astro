@@ -1,0 +1,157 @@
+---
+/* Cursor de la home: un cuadrado azul de 6px que sigue al ratón. Al
+   pasar por encima de una tarjeta de proyecto se despliega en una
+   etiqueta azul con "View project". Solo con ratón y solo si no se ha
+   pedido reducir el movimiento. */
+---
+
+<div class="sq" data-glass aria-hidden="true">
+  <span class="sq__label">View project</span>
+</div>
+
+<style>
+  .sq {
+    --w: 6px;
+    --h: 6px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    width: var(--w);
+    height: var(--h);
+    overflow: hidden;
+    background-color: var(--color-brand);
+    pointer-events: none;
+    translate: var(--gx, -100px) var(--gy, -100px);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition:
+      width 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease;
+  }
+
+  .sq[data-on] {
+    opacity: 1;
+  }
+
+  .sq[data-mode='project'] {
+    --w: 118px;
+    --h: 34px;
+    border-radius: 2px;
+  }
+
+  .sq__label {
+    color: var(--color-on-dark);
+    font-size: 0.8125rem;
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .sq[data-mode='project'] .sq__label {
+    opacity: 1;
+    transition-delay: 120ms;
+  }
+
+  @media not all and (hover: hover) {
+    .sq {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sq {
+      transition: opacity 200ms ease;
+    }
+  }
+</style>
+
+<script>
+  let parar: (() => void) | null = null;
+
+  const iniciar = () => {
+    parar?.();
+    parar = null;
+
+    const sq = document.querySelector<HTMLElement>('[data-glass]');
+    if (!sq) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let objetivo = { x: -100, y: -100 };
+    let actual = { ...objetivo };
+    let frame = 0;
+    let primera = true;
+    let salida = 0;
+
+    /* Al salir de una tarjeta se espera un instante: si se entra en
+       otra enseguida, la etiqueta no llega a cerrarse. */
+    const modoEn = (x: number, y: number) => {
+      const bajo = document.elementFromPoint(x, y) as HTMLElement | null;
+      if (bajo?.closest?.('[data-cursor-zona]')) {
+        clearTimeout(salida);
+        salida = 0;
+        sq.dataset.mode = 'project';
+      } else if (sq.dataset.mode && !salida) {
+        salida = window.setTimeout(() => {
+          salida = 0;
+          sq.removeAttribute('data-mode');
+        }, 140);
+      }
+    };
+
+    const paso = () => {
+      const k = quieto ? 1 : 0.35;
+      actual.x += (objetivo.x - actual.x) * k;
+      actual.y += (objetivo.y - actual.y) * k;
+      sq.style.setProperty('--gx', `${actual.x}px`);
+      sq.style.setProperty('--gy', `${actual.y}px`);
+      const quieta = Math.abs(objetivo.x - actual.x) < 0.1 && Math.abs(objetivo.y - actual.y) < 0.1;
+      frame = quieta ? 0 : requestAnimationFrame(paso);
+    };
+
+    const alMover = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      objetivo = { x: e.clientX, y: e.clientY };
+      if (primera) {
+        actual = { ...objetivo };
+        primera = false;
+      }
+      sq.dataset.on = '';
+      modoEn(e.clientX, e.clientY);
+      if (!frame) frame = requestAnimationFrame(paso);
+    };
+
+    const alSalir = () => {
+      sq.removeAttribute('data-on');
+      primera = true;
+    };
+
+    const alScroll = () => {
+      if (!primera) modoEn(objetivo.x, objetivo.y);
+    };
+
+    window.addEventListener('pointermove', alMover, { passive: true });
+    document.documentElement.addEventListener('pointerleave', alSalir);
+    window.addEventListener('scroll', alScroll, { passive: true });
+
+    parar = () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(salida);
+      window.removeEventListener('pointermove', alMover);
+      document.documentElement.removeEventListener('pointerleave', alSalir);
+      window.removeEventListener('scroll', alScroll);
+    };
+  };
+
+  document.addEventListener('astro:page-load', iniciar);
+  document.addEventListener('astro:before-swap', () => {
+    parar?.();
+    parar = null;
+  });
+</script>

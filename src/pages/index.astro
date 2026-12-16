@@ -4,7 +4,8 @@ import SiteNav from '../components/SiteNav.astro';
 import Hero from '../components/Hero.astro';
 import ProjectTile from '../components/ProjectTile.astro';
 import Marquee from '../components/Marquee.astro';
-import GlassCursor from '../components/GlassCursor.astro';
+import SquareCursor from '../components/SquareCursor.astro';
+import DotGrid from '../components/DotGrid.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BackToTop from '../components/BackToTop.astro';
 
@@ -17,7 +18,8 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
 ---
 
 <Layout>
-  <GlassCursor />
+  <DotGrid />
+  <SquareCursor />
   <div class="shell" id="top">
     <SiteNav />
 
@@ -25,7 +27,7 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
       lead="Hey! I’m Gaby, a Product Designer passionate about AI interactions and data analytics. With a background in DevOps, I design data-driven products that simplify complex information and help businesses make smarter decisions."
       cta={{ href: 'mailto:marante.g.fagun@gmail.com', label: 'Get in touch' }}
     >
-      <em>Product design</em> for data, strategy &amp; AI product build.
+      <em>Experience design</em> for data, strategy &amp; AI product build.
     </Hero>
 
     <Marquee

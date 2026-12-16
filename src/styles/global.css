@@ -362,7 +362,7 @@
   height: 0.85em;
 }
 
-/* Donde está el cursor de cristal (la home), él hace de etiqueta. */
+/* Donde está el cursor cuadrado (la home), él hace de etiqueta. */
 body:has([data-glass]) .cursor {
   display: none;
 }
