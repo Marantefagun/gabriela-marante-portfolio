@@ -421,20 +421,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- Aura morada con grano ----------
+/* ---------- Aura de color con grano ----------
 
    Fondo para cualquier superficie de color a pantalla completa (footer,
-   ventana de contacto y las que vengan): base morada casi negra, un
-   halo morado claro que sale de abajo a la izquierda y un grano fino
-   por encima. El grano es un SVG de ruido en línea, sin peticiones. */
+   ventana de contacto y las que vengan): base índigo y pinceladas
+   difuminadas de magenta, violeta y lila casi blanco (public/aura.svg),
+   con un grano fino por encima. El grano es un SVG de ruido en línea. */
 .aura {
-  background-color: #190b2e;
+  background-color: #3b2bd9;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(60% 55% at 0% 100%, #f0e8ff 0%, #c2a4f4 22%, rgb(139 74 227 / 0.85) 48%, rgb(139 74 227 / 0) 75%),
-    radial-gradient(55% 45% at 0% 45%, rgb(176 110 255 / 0.9) 0%, rgb(139 74 227 / 0) 70%),
-    radial-gradient(70% 60% at 85% 75%, rgb(106 42 190 / 0.75) 0%, rgb(74 29 120 / 0) 70%),
-    linear-gradient(160deg, #190b2e 0%, #2a1050 40%, #4a1d78 70%, #3a1663 100%);
-  background-blend-mode: soft-light, normal, normal, normal, normal;
-  background-size: 220px 220px, cover, cover, cover, cover;
+    url('/aura.svg');
+  background-blend-mode: soft-light, normal;
+  background-position: 0 0, center;
+  background-size: 220px 220px, 100% 100%;
 }
