@@ -10,10 +10,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Plus Jakarta Sans',
-      cssVariable: '--font-plus-jakarta-sans',
-      // Light (hero), Regular (footer y tags), Medium (nav y titular).
-      // Sin esta lista Astro solo descargaría el peso 400.
+      name: 'DM Mono',
+      cssVariable: '--font-dm-mono',
+      // Light, Regular y Medium: textos, navegación y etiquetas.
       weights: [300, 400, 500],
       styles: ['normal'],
       subsets: ['latin'],
@@ -21,10 +20,10 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: 'Epilogue',
-      cssVariable: '--font-epilogue',
-      // Medium (footer) y SemiBold (títulos de sección).
-      weights: [500, 600],
+      name: 'Antonio',
+      cssVariable: '--font-antonio',
+      // Grotesca condensada para titulares.
+      weights: [400, 500, 600],
       styles: ['normal'],
       subsets: ['latin'],
       display: 'swap',

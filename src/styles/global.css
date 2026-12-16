@@ -58,8 +58,8 @@
 
   /* --font-plus-jakarta-sans y --font-epilogue las genera Astro
      a partir de la config de `fonts` en astro.config.mjs. */
-  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-epilogue), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-antonio), 'Arial Narrow', ui-sans-serif, sans-serif;
 
   /* Pesos en uso */
   --weight-light: 300;      /* Plus Jakarta Sans — párrafo del hero */
@@ -421,4 +421,11 @@ body {
   font-weight: var(--weight-regular);
   line-height: var(--leading-default);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Titulares en la grotesca condensada; el resto del texto, en mono. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
