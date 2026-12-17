@@ -2,8 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
-import BackToTop from '../../components/BackToTop.astro';
+import BlueFooter from '../../components/BlueFooter.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
 import StepTitle from '../../components/project/StepTitle.astro';
 import IntegrationCard from '../../components/project/IntegrationCard.astro';
@@ -304,15 +303,8 @@ const integraciones = [
       <OtherProjects current="data-integration-flows" />
     </main>
 
-    <div class="page__end">
-      <BackToTop />
-      <SiteFooter
-        role="Product Designer"
-        email="marante.g.fagun@gmail.com"
-        location="Based in Madrid, Spain."
-      />
-    </div>
   </div>
+  <BlueFooter />
 </Layout>
 
 <style>
