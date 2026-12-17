@@ -11,9 +11,9 @@ const fotos = [1, 2, 3, 4, 5, 6].map((n) => `/about/foto-${n}.webp`);
 /* Experiencia tal y como aparece en LinkedIn (de más reciente a más
    antigua). */
 const experiencia = [
-  { rol: 'Data Product Designer', empresa: 'Pepper Advantage', fechas: '2025 – Present' },
-  { rol: 'Product Designer', empresa: 'Graphext', fechas: '2023 – 2025' },
-  { rol: 'Digital Product Designer', empresa: 'Accenture España', fechas: '2023' },
+  { rol: 'Data Product Designer', empresa: 'Pepper Advantage', desde: 2025 },
+  { rol: 'Product Designer', empresa: 'Graphext', desde: 2023 },
+  { rol: 'Digital Product Designer', empresa: 'Accenture España', desde: 2023 },
 ];
 ---
 
@@ -43,7 +43,7 @@ const experiencia = [
           <div class="fotos" aria-hidden="true">
             {
               fotos.map((src) => (
-                <img class="fotos__img" src={src} alt="" width="32" height="32" loading="lazy" decoding="async" />
+                <img class="fotos__img" src={src} alt="" width="240" height="320" loading="lazy" decoding="async" />
               ))
             }
           </div>
@@ -56,10 +56,7 @@ const experiencia = [
           {
             experiencia.map((e) => (
               <li class="exp__item">
-                <span>
-                  {e.rol}, {e.empresa}
-                </span>
-                <span class="exp__fechas">{e.fechas}</span>
+                {e.desde} — {e.empresa}, {e.rol}
               </li>
             ))
           }
@@ -139,7 +136,7 @@ const experiencia = [
   }
 
   /* Contenedor de las fotos: ocupa el bloque de texto y deja pasar el
-     ratón. Cada foto es un cuadrado de 32px que se coloca en el cursor. */
+     ratón. Se ve una sola foto a la vez, que sigue al cursor. */
   .prose {
     position: relative;
   }
@@ -154,19 +151,22 @@ const experiencia = [
     position: absolute;
     top: 0;
     left: 0;
-    width: 32px;
-    height: 32px;
+    width: var(--foto-w);
+    height: auto;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
     opacity: 0;
-    transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(0.6);
-    transition:
-      opacity 260ms ease,
-      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate3d(var(--x, 0), var(--y, 0), 0);
+    transition: opacity 220ms ease;
+    will-change: transform;
+  }
+
+  .fotos {
+    --foto-w: clamp(180px, 17vw, 260px);
   }
 
   .fotos__img.is-on {
     opacity: 1;
-    transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(1);
   }
 
   .prose p {
@@ -182,19 +182,8 @@ const experiencia = [
     list-style: none;
   }
 
-  .exp__item {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-3);
-  }
-
   .exp__item + .exp__item {
     margin-top: 0.35em;
-  }
-
-  .exp__fechas {
-    flex-shrink: 0;
-    color: var(--color-muted);
   }
 
   .row__body a {
@@ -213,11 +202,13 @@ const experiencia = [
 </style>
 
 <script>
-  /* Fotos al pasar el ratón por el texto de About: cada vez que el cursor
-     recorre unos píxeles aparece la siguiente, una a una, en su posición.
-     Solo con ratón (no en táctil) y desaparecen todas al salir del texto. */
-  const PASO = 70; // píxeles de recorrido entre una foto y la siguiente
-  const VISIBLES = 4; // cuántas se quedan a la vez
+  /* Fotos al pasar el ratón por el texto de About: se ve una sola foto,
+     que sigue al cursor con suavidad; cada vez que el cursor recorre unos
+     píxeles, cambia a la siguiente. Solo con ratón (no en táctil) y
+     desaparece al salir del texto. */
+  const PASO = 110; // píxeles de recorrido entre una foto y la siguiente
+
+  let rafFotos = 0;
 
   document.addEventListener('astro:page-load', () => {
     const zona = document.querySelector<HTMLElement>('[data-fotos]');
@@ -225,22 +216,33 @@ const experiencia = [
 
     const imgs = Array.from(zona.querySelectorAll<HTMLImageElement>('.fotos__img'));
     imgs.forEach((img) => (img.loading = 'eager'));
-    let siguiente = 0;
-    let ultimo: { x: number; y: number } | null = null;
-    const activas: HTMLImageElement[] = [];
+    const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const mostrar = (x: number, y: number) => {
-      const img = imgs[siguiente];
-      siguiente = (siguiente + 1) % imgs.length;
-      const i = activas.indexOf(img);
-      if (i >= 0) activas.splice(i, 1);
-      img.classList.remove('is-on');
-      img.style.setProperty('--x', `${x - 16}px`);
-      img.style.setProperty('--y', `${y - 16}px`);
-      zona.querySelector('.fotos')!.appendChild(img); // la más nueva, encima
-      requestAnimationFrame(() => img.classList.add('is-on'));
-      activas.push(img);
-      while (activas.length > VISIBLES) activas.shift()!.classList.remove('is-on');
+    let actual = -1;
+    let ultimo: { x: number; y: number } | null = null;
+    const objetivo = { x: 0, y: 0 };
+    const pos = { x: 0, y: 0 };
+
+    const pintar = () => {
+      const k = reducido ? 1 : 0.2;
+      pos.x += (objetivo.x - pos.x) * k;
+      pos.y += (objetivo.y - pos.y) * k;
+      const img = imgs[actual];
+      if (img) {
+        img.style.setProperty('--x', `${pos.x - img.offsetWidth / 2}px`);
+        img.style.setProperty('--y', `${pos.y - img.offsetHeight / 2}px`);
+      }
+      if (Math.abs(objetivo.x - pos.x) > 0.3 || Math.abs(objetivo.y - pos.y) > 0.3) {
+        rafFotos = requestAnimationFrame(pintar);
+      } else {
+        rafFotos = 0;
+      }
+    };
+
+    const cambiar = () => {
+      imgs[actual]?.classList.remove('is-on');
+      actual = (actual + 1) % imgs.length;
+      imgs[actual].classList.add('is-on');
     };
 
     zona.addEventListener('pointermove', (e) => {
@@ -248,15 +250,27 @@ const experiencia = [
       const r = zona.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
+      if (!ultimo) {
+        pos.x = x;
+        pos.y = y;
+      }
+      objetivo.x = x;
+      objetivo.y = y;
       if (!ultimo || Math.hypot(x - ultimo.x, y - ultimo.y) >= PASO) {
         ultimo = { x, y };
-        mostrar(x, y);
+        cambiar();
       }
+      if (!rafFotos) rafFotos = requestAnimationFrame(pintar);
     });
 
     zona.addEventListener('pointerleave', () => {
       ultimo = null;
-      activas.splice(0).forEach((img) => img.classList.remove('is-on'));
+      imgs[actual]?.classList.remove('is-on');
     });
+  });
+
+  document.addEventListener('astro:before-swap', () => {
+    cancelAnimationFrame(rafFotos);
+    rafFotos = 0;
   });
 </script>
