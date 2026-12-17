@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import BlueFooter from '../../components/BlueFooter.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
 import StatCard from '../../components/project/StatCard.astro';
 import OtherProjects from '../../components/project/OtherProjects.astro';
@@ -279,7 +278,6 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
     </main>
 
   </div>
-  <BlueFooter />
 </Layout>
 
 <style>
@@ -421,7 +419,6 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
     list-style: none;
 
     /* Aquí el círculo del número es negro, no azul de marca. */
-    --process-step-bg: rgb(0 0 0 / 0.81);
   }
 
   .value > li:nth-child(1) {
