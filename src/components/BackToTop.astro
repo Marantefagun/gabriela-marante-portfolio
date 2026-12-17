@@ -1,0 +1,66 @@
+---
+/* Botón "subir": un cuadrado gris fijo abajo a la derecha en todas las
+   páginas, con el mismo fondo y hover que las pestañas de la cabecera.
+   Lleva al principio de la página con un desplazamiento suave. */
+---
+
+<a class="to-top" href="#top" aria-label="Back to top" data-to-top>
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+    <path d="M8 13V3M8 3L3.5 7.5M8 3l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"
+    ></path>
+  </svg>
+</a>
+
+<style>
+  .to-top {
+    position: fixed;
+    right: var(--space-page);
+    bottom: var(--space-page);
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 0;
+    background-color: rgb(228 228 224 / 0.78);
+    backdrop-filter: blur(8px);
+    color: var(--color-ink);
+    transition:
+      background-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 200ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .to-top svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 200ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  @media (min-width: 768px) {
+    .to-top {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .to-top:hover {
+      background-color: rgb(214 214 209 / 0.9);
+    }
+
+    .to-top:hover svg {
+      transform: translateY(-2px);
+    }
+  }
+</style>
+
+<script>
+  /* Delegado: vale en todas las páginas tras navegar por cliente. */
+  document.addEventListener('click', (e) => {
+    const boton = (e.target as Element | null)?.closest('[data-to-top]');
+    if (!boton) return;
+    e.preventDefault();
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reducido ? 'auto' : 'smooth' });
+  });
+</script>

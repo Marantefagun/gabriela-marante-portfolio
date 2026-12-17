@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import ContactOverlay from '../components/ContactOverlay.astro';
+import BackToTop from '../components/BackToTop.astro';
 
 interface Props {
   title?: string;
@@ -56,6 +57,7 @@ const previsualizacion = new URL(image ?? '/og/portada.jpg', Astro.site);
   <body>
     <slot />
     <ContactOverlay />
+    <BackToTop />
 
     <div class="cursor" data-cursor aria-hidden="true">
       View
