@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
+import MoreProjects from '../../components/project/MoreProjects.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
 import StatCard from '../../components/project/StatCard.astro';
 
@@ -273,6 +274,8 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
         </div>
       </section>
 
+
+      <MoreProjects current="serina-orb" />
     </main>
 
   </div>

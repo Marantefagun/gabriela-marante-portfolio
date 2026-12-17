@@ -1,0 +1,147 @@
+---
+/* "More case studies" al final de cada proyecto: título y enlace a
+   todos los proyectos en una fila, y debajo los tres proyectos que
+   siguen al actual (dando la vuelta a la lista) con la misma tarjeta
+   y el mismo hover que en la home. */
+import ProjectTile from '../ProjectTile.astro';
+
+import graphext1 from '../../assets/projects/graphext-1.webp';
+import graphext2 from '../../assets/projects/graphext-2.webp';
+import serinaOrb from '../../assets/projects/serina-orb.webp';
+import nuba from '../../assets/projects/nuba.webp';
+import bubblaOppo from '../../assets/projects/bubbla-oppo.webp';
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+
+/* Mismo orden, nombres y textos alternativos que en la home. */
+const todos = [
+  {
+    slug: 'data-integration-flows',
+    title: 'Data Integration Flows',
+    image: graphext1,
+    alt: 'Portátil mostrando un panel de Graphext con flujos de integración de datos.',
+  },
+  {
+    slug: 'ai-for-creating-metrics',
+    title: 'AI for Creating Metrics',
+    image: graphext2,
+    alt: 'Portátil sobre un escritorio con un cuadro de mando de métricas en Graphext.',
+  },
+  {
+    slug: 'serina-orb',
+    title: 'Serina Orb',
+    image: serinaOrb,
+    alt: 'Persona con unas gafas de realidad virtual en un entorno clínico, usando Serina Orb.',
+  },
+  {
+    slug: 'nuba',
+    title: 'Nuba',
+    image: nuba,
+    alt: 'Profesional sanitario sosteniendo una tableta con el panel de Nuba.',
+  },
+  {
+    slug: 'bubbla-x-oppo',
+    title: 'BUBBLA x OPPO',
+    image: bubblaOppo,
+    alt: 'Dos móviles plegables de OPPO mostrando la aplicación Bubbla.',
+  },
+];
+
+const posicion = Math.max(0, todos.findIndex((p) => p.slug === current));
+const siguientes = [1, 2, 3].map((salto) => {
+  const i = (posicion + salto) % todos.length;
+  return { ...todos[i], index: i + 1 };
+});
+---
+
+<section class="more" aria-labelledby="more-title">
+  <div class="more__head">
+    <h2 class="more__title" id="more-title">More case studies</h2>
+    <a class="more__all" href="/#projects">
+      All projects
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path
+          d="M4 12h15m0 0-6-6m6 6-6 6"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+    </a>
+  </div>
+
+  <div class="more__grid">
+    {siguientes.map((p) => <ProjectTile image={p.image} alt={p.alt} title={p.title} slug={p.slug} index={p.index} />)}
+  </div>
+</section>
+
+<style>
+  .more {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: var(--space-band);
+  }
+
+  .more__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  /* Mismo estilo que los títulos de sección de los proyectos. */
+  .more__title {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    font-weight: var(--weight-medium);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .more__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .more__all svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .more__all:hover svg,
+  .more__all:focus-visible svg {
+    transform: translateX(4px);
+  }
+
+  /* Misma separación que la rejilla de la home; tres columnas en
+     escritorio, una en móvil. */
+  .more__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem) 8px;
+  }
+
+  @media (min-width: 900px) {
+    .more__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .more__grid :global(.tile__title) {
+      font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+    }
+  }
+</style>

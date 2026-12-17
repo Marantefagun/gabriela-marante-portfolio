@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
+import MoreProjects from '../../components/project/MoreProjects.astro';
 
 import logoBubbla from '../../assets/projects/bubbla/logo-bubbla.webp';
 import logoOppo from '../../assets/projects/bubbla/logo-oppo.webp';
@@ -70,6 +71,8 @@ const medio = '(min-width: 1200px) 660px, (min-width: 768px) calc(100vw - 80px),
         </div>
       </section>
 
+
+      <MoreProjects current="bubbla-x-oppo" />
     </main>
 
   </div>
