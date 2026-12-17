@@ -5,7 +5,12 @@ import SiteNav from '../components/SiteNav.astro';
 /* About minimal: un titular como el de la home y, debajo, bloques de
    dos columnas (etiqueta pequeña a la izquierda, contenido a la
    derecha). Sin tarjetas ni accesos a proyectos. */
-const empresas = ['El Corte Inglés', 'Meta', 'Factorial', 'Ogilvy', 'Seedtag', 'Freepik'];
+/* Experiencia tal y como aparece en LinkedIn (de más reciente a más
+   antigua). */
+const experiencia = [
+  { rol: 'Product Designer', empresa: 'Graphext', fechas: '2023 – 2025' },
+  { rol: 'Digital Product Designer', empresa: 'Accenture España', fechas: '2023' },
+];
 ---
 
 <Layout
@@ -34,11 +39,19 @@ const empresas = ['El Corte Inglés', 'Meta', 'Factorial', 'Ogilvy', 'Seedtag', 
         </div>
       </section>
 
-      <section class="row" aria-labelledby="a-worked">
-        <h2 class="row__label" id="a-worked">Worked with</h2>
-        <ul class="row__body list">
-          {empresas.map((nombre) => <li>{nombre}</li>)}
-          <li class="list__more">and more</li>
+      <section class="row" aria-labelledby="a-experience">
+        <h2 class="row__label" id="a-experience">Experience</h2>
+        <ul class="row__body list exp">
+          {
+            experiencia.map((e) => (
+              <li class="exp__item">
+                <span>
+                  {e.rol}, {e.empresa}
+                </span>
+                <span class="exp__fechas">{e.fechas}</span>
+              </li>
+            ))
+          }
         </ul>
       </section>
 
@@ -127,7 +140,18 @@ const empresas = ['El Corte Inglés', 'Meta', 'Factorial', 'Ogilvy', 'Seedtag', 
     list-style: none;
   }
 
-  .list__more {
+  .exp__item {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .exp__item + .exp__item {
+    margin-top: 0.35em;
+  }
+
+  .exp__fechas {
+    flex-shrink: 0;
     color: var(--color-muted);
   }
 
