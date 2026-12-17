@@ -5,14 +5,6 @@ import SiteNav from '../components/SiteNav.astro';
 /* About minimal: un titular como el de la home y, debajo, bloques de
    dos columnas (etiqueta pequeña a la izquierda, contenido a la
    derecha). Sin tarjetas ni accesos a proyectos. */
-const enfoque = [
-  'Data visualization',
-  'AI interactions',
-  'Finance and healthcare data',
-  'User experience and research',
-  'Prototyping',
-];
-
 const empresas = ['El Corte Inglés', 'Meta', 'Factorial', 'Ogilvy', 'Seedtag', 'Freepik'];
 ---
 
@@ -30,27 +22,16 @@ const empresas = ['El Corte Inglés', 'Meta', 'Factorial', 'Ogilvy', 'Seedtag', 
         <h2 class="row__label" id="a-about">About</h2>
         <div class="row__body prose">
           <p>
-            I’m Gaby, a Product Designer based in Madrid. I design data-driven products, from
-            analytics tools to AI-assisted workflows, that turn complex information into decisions
-            people can act on.
+            I’m Gaby. I was born in Venezuela, lived in Panama and Boston, and later made Madrid my
+            home.
           </p>
           <p>
-            I started in DevOps, so I’m at home close to the system: I understand how data moves,
-            where it breaks and what engineers need from a design. That lets me shape the logic
-            behind a product, not only its surface.
+            I started in interior design, where I learned to think in space: how people move through
+            a place, what they need from it and how technology can shape it. That spatial knowledge
+            is what led me to my love for digital products.
           </p>
-          <p>
-            Lately my work sits where AI meets data: assistants that let people ask for data in plain
-            language, dashboards that explain themselves, and tools for finance and healthcare teams.
-          </p>
+          <p>I’m bilingual in Spanish and English.</p>
         </div>
-      </section>
-
-      <section class="row" aria-labelledby="a-focus">
-        <h2 class="row__label" id="a-focus">Focus</h2>
-        <ul class="row__body list">
-          {enfoque.map((item) => <li>{item}</li>)}
-        </ul>
       </section>
 
       <section class="row" aria-labelledby="a-worked">
@@ -65,6 +46,8 @@ const empresas = ['El Corte Inglés', 'Meta', 'Factorial', 'Ogilvy', 'Seedtag', 
         <h2 class="row__label" id="a-recognition">Recognition</h2>
         <p class="row__body">
           iF Design Award 2023 “Best of the Year” Grant and Francesco Morelli Grant, for Serina Orb.
+          <br />
+          Best Creative Design, OPPO Find N2 Flip Cover Screen Design Awards, for Bubbla.
         </p>
       </section>
 
