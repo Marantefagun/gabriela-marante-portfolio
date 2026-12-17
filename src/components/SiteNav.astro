@@ -3,6 +3,7 @@
    Con solo dos enlaces cortos caben en cualquier ancho, así que ya no
    hace falta hamburguesa ni menú desplegable. */
 const enlaces = [
+  { href: '/#projects', texto: 'Works', atajo: true },
   { href: '/about', texto: 'About' },
   { href: '/contact', texto: 'Contact', abre: true },
 ];
@@ -27,7 +28,7 @@ const esActual = (href: string) => normaliza(href) === rutaActual;
         <li>
           <a
             href={e.href}
-            aria-current={esActual(e.href) ? 'page' : undefined}
+            aria-current={!e.atajo && esActual(e.href) ? 'page' : undefined}
             data-contact-open={e.abre ? '' : undefined}
           >
             {e.texto}
