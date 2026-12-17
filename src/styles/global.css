@@ -114,10 +114,10 @@
 
   /* ---------- Radios ---------- */
 
-  --radius: 8px;        /* nav, footer, tarjetas e imágenes */
+  --radius: 0;        /* nav, footer, tarjetas e imágenes */
   --radius-tag: 4px;    /* etiquetas de proyecto */
-  --radius-lg: 16px;    /* imágenes y tarjetas de proceso */
-  --radius-xl: 24px;    /* paneles grandes de las páginas de proyecto */
+  --radius-lg: 0;    /* imágenes y tarjetas de proceso */
+  --radius-xl: 0;    /* paneles grandes de las páginas de proyecto */
 
   /* Círculo numerado de los pasos. */
   --size-step: 32px;

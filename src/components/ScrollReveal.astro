@@ -1,0 +1,93 @@
+---
+/* Revelado suave al hacer scroll en las páginas de proyecto: cada
+   bloque (titulares, párrafos, imágenes y tarjetas) sube unos píxeles y
+   aparece cuando entra en pantalla. Solo actúa dentro de
+   main[data-scroll-suave]; lo que ya está a la vista al cargar no se
+   esconde, y con movimiento reducido no hace nada. */
+---
+
+<style is:global>
+  [data-sr='pending'] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+
+  [data-sr='in'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
+      transform 1100ms cubic-bezier(0.19, 1, 0.22, 1) var(--sr-delay, 0ms);
+  }
+</style>
+
+<script>
+  const SELECTOR =
+    'h1, h2, h3, h4, p, ul, ol, img, picture, figure, video, [class*="card"], [class*="panel"]';
+
+  let observador: IntersectionObserver | undefined;
+
+  document.addEventListener('astro:page-load', () => {
+    const main = document.querySelector<HTMLElement>('main[data-scroll-suave]');
+    if (!main || !('IntersectionObserver' in window)) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const candidatos = Array.from(main.querySelectorAll<HTMLElement>(SELECTOR));
+    const elegidos = new Set<HTMLElement>();
+    for (const el of candidatos) {
+      /* Fuera lo que ya tiene su propia animación (tarjetas de "More case
+         studies", diagrama de proceso) y lo que vive dentro de otro
+         bloque elegido, para no animar dos veces lo mismo. */
+      if (el.closest('[data-reveal], [data-proceso], [data-sr-skip]')) continue;
+      let padre = el.parentElement;
+      let dentro = false;
+      while (padre && padre !== main) {
+        if (elegidos.has(padre)) {
+          dentro = true;
+          break;
+        }
+        padre = padre.parentElement;
+      }
+      if (!dentro) elegidos.add(el);
+    }
+
+    const alto = window.innerHeight;
+    const pendientes: HTMLElement[] = [];
+    for (const el of elegidos) {
+      if (el.getBoundingClientRect().top > alto * 0.92) {
+        el.dataset.sr = 'pending';
+        pendientes.push(el);
+      }
+    }
+
+    observador = new IntersectionObserver(
+      (entradas) => {
+        const visibles = entradas
+          .filter((e) => e.isIntersecting)
+          .map((e) => e.target as HTMLElement)
+          .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+        /* Los que entran a la vez aparecen escalonados. */
+        visibles.forEach((el, i) => {
+          el.style.setProperty('--sr-delay', `${Math.min(i, 4) * 90}ms`);
+          el.dataset.sr = 'in';
+          observador?.unobserve(el);
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+    );
+    pendientes.forEach((el) => observador!.observe(el));
+
+    /* Red de seguridad: nada se queda invisible si el observador falla. */
+    setTimeout(() => {
+      main.querySelectorAll<HTMLElement>('[data-sr="pending"]').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < alto) el.dataset.sr = 'in';
+      });
+    }, 4000);
+  });
+
+  document.addEventListener('astro:before-swap', () => {
+    observador?.disconnect();
+    observador = undefined;
+  });
+</script>
