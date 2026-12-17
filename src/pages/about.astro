@@ -5,10 +5,13 @@ import SiteNav from '../components/SiteNav.astro';
 /* About minimal: un titular como el de la home y, debajo, bloques de
    dos columnas (etiqueta pequeña a la izquierda, contenido a la
    derecha). Sin tarjetas ni accesos a proyectos. */
+/* Fotos que aparecen junto al cursor al mover el ratón por el texto. */
+const fotos = [1, 2, 3, 4, 5, 6].map((n) => `/about/foto-${n}.webp`);
+
 /* Experiencia tal y como aparece en LinkedIn (de más reciente a más
    antigua). */
 const experiencia = [
-  { rol: 'Data Product Designer', empresa: 'Pepper Advantage', fechas: '2025 – 2026' },
+  { rol: 'Data Product Designer', empresa: 'Pepper Advantage', fechas: '2025 – Present' },
   { rol: 'Product Designer', empresa: 'Graphext', fechas: '2023 – 2025' },
   { rol: 'Digital Product Designer', empresa: 'Accenture España', fechas: '2023' },
 ];
@@ -26,17 +29,24 @@ const experiencia = [
 
       <section class="row" aria-labelledby="a-about">
         <h2 class="row__label" id="a-about">About</h2>
-        <div class="row__body prose">
+        <div class="row__body prose" data-fotos>
           <p>
-            I’m Gaby. I was born in Venezuela, lived in Panama and Boston, and later made Madrid my
-            home.
+            I’m a Product Designer based in Madrid. I’ve lived in several countries across the
+            Americas and Europe, and I move between English and Spanish without thinking twice.
           </p>
           <p>
             I started in interior design, where I learned to think in space: how people move through
             a place, what they need from it and how technology can shape it. That spatial knowledge
             is what led me to my love for digital products.
           </p>
-          <p>I’m bilingual in Spanish and English.</p>
+          <p>Away from the screen, you’ll usually find me with a coffee and a good book.</p>
+          <div class="fotos" aria-hidden="true">
+            {
+              fotos.map((src) => (
+                <img class="fotos__img" src={src} alt="" width="32" height="32" loading="lazy" decoding="async" />
+              ))
+            }
+          </div>
         </div>
       </section>
 
@@ -128,6 +138,37 @@ const experiencia = [
     letter-spacing: -0.01em;
   }
 
+  /* Contenedor de las fotos: ocupa el bloque de texto y deja pasar el
+     ratón. Cada foto es un cuadrado de 32px que se coloca en el cursor. */
+  .prose {
+    position: relative;
+  }
+
+  .fotos {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .fotos__img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    opacity: 0;
+    transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(0.6);
+    transition:
+      opacity 260ms ease,
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fotos__img.is-on {
+    opacity: 1;
+    transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(1);
+  }
+
   .prose p {
     margin: 0;
   }
@@ -170,3 +211,52 @@ const experiencia = [
     text-decoration-color: currentColor;
   }
 </style>
+
+<script>
+  /* Fotos al pasar el ratón por el texto de About: cada vez que el cursor
+     recorre unos píxeles aparece la siguiente, una a una, en su posición.
+     Solo con ratón (no en táctil) y desaparecen todas al salir del texto. */
+  const PASO = 70; // píxeles de recorrido entre una foto y la siguiente
+  const VISIBLES = 4; // cuántas se quedan a la vez
+
+  document.addEventListener('astro:page-load', () => {
+    const zona = document.querySelector<HTMLElement>('[data-fotos]');
+    if (!zona || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    const imgs = Array.from(zona.querySelectorAll<HTMLImageElement>('.fotos__img'));
+    imgs.forEach((img) => (img.loading = 'eager'));
+    let siguiente = 0;
+    let ultimo: { x: number; y: number } | null = null;
+    const activas: HTMLImageElement[] = [];
+
+    const mostrar = (x: number, y: number) => {
+      const img = imgs[siguiente];
+      siguiente = (siguiente + 1) % imgs.length;
+      const i = activas.indexOf(img);
+      if (i >= 0) activas.splice(i, 1);
+      img.classList.remove('is-on');
+      img.style.setProperty('--x', `${x - 16}px`);
+      img.style.setProperty('--y', `${y - 16}px`);
+      zona.querySelector('.fotos')!.appendChild(img); // la más nueva, encima
+      requestAnimationFrame(() => img.classList.add('is-on'));
+      activas.push(img);
+      while (activas.length > VISIBLES) activas.shift()!.classList.remove('is-on');
+    };
+
+    zona.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = zona.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      if (!ultimo || Math.hypot(x - ultimo.x, y - ultimo.y) >= PASO) {
+        ultimo = { x, y };
+        mostrar(x, y);
+      }
+    });
+
+    zona.addEventListener('pointerleave', () => {
+      ultimo = null;
+      activas.splice(0).forEach((img) => img.classList.remove('is-on'));
+    });
+  });
+</script>
