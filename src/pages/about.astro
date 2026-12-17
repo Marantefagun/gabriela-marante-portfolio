@@ -1,157 +1,164 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
-import Chip from '../components/Chip.astro';
+
+/* About minimal: un titular como el de la home y, debajo, bloques de
+   dos columnas (etiqueta pequeña a la izquierda, contenido a la
+   derecha). Sin tarjetas ni accesos a proyectos. */
+const enfoque = [
+  'Data visualization',
+  'AI interactions',
+  'Finance and healthcare data',
+  'User experience and research',
+  'Prototyping',
+];
 
 const empresas = ['El Corte Inglés', 'Meta', 'Factorial', 'Ogilvy', 'Seedtag', 'Freepik'];
 ---
 
 <Layout
   title="About — Gabriela Marante"
-  description="Product Designer con background en DevOps. Traduzco datos complejos en decisiones claras para equipos de producto."
+  description="Product Designer en Madrid con background en DevOps. Diseño productos de datos e IA que convierten información compleja en decisiones claras."
 >
   <div class="shell" id="top">
     <SiteNav />
 
-    <main class="main">
-      <div class="spot" data-spot>
-        <h1 class="title">About Me...</h1>
-        <p class="title spot__brillo" aria-hidden="true">About Me...</p>
-      </div>
+    <main class="about">
+      <h1 class="about__title">Designing clarity for data-heavy products.</h1>
 
-      <div class="spot" data-spot>
-        <div class="prose">
+      <section class="row" aria-labelledby="a-about">
+        <h2 class="row__label" id="a-about">About</h2>
+        <div class="row__body prose">
           <p>
-            I’m a Product Designer dedicated to translating complex data into clear, actionable
-            insights, and passionate about leveraging AI to design intelligent, user-centered
-            interactions.
+            I’m Gaby, a Product Designer based in Madrid. I design data-driven products, from
+            analytics tools to AI-assisted workflows, that turn complex information into decisions
+            people can act on.
           </p>
           <p>
-            Combining my background in DevOps with expertise in data analytics and visual
-            communication, I develop solutions that align advanced technology with business
-            objectives, enabling organizations to drive efficiency and make data-driven decisions.
-          </p>
-        </div>
-        <div class="prose spot__brillo" aria-hidden="true">
-          <p>
-            I’m a Product Designer dedicated to translating complex data into clear, actionable
-            insights, and passionate about leveraging AI to design intelligent, user-centered
-            interactions.
+            I started in DevOps, so I’m at home close to the system: I understand how data moves,
+            where it breaks and what engineers need from a design. That lets me shape the logic
+            behind a product, not only its surface.
           </p>
           <p>
-            Combining my background in DevOps with expertise in data analytics and visual
-            communication, I develop solutions that align advanced technology with business
-            objectives, enabling organizations to drive efficiency and make data-driven decisions.
+            Lately my work sits where AI meets data: assistants that let people ask for data in plain
+            language, dashboards that explain themselves, and tools for finance and healthcare teams.
           </p>
-        </div>
-      </div>
-
-      <section class="worked">
-        <h2 class="worked__title">Companies I’ve worked with...</h2>
-
-        <div class="companies">
-          <ul class="companies__list">
-            {empresas.map((nombre) => <li><Chip label={nombre} /></li>)}
-          </ul>
-          <p class="companies__more">+ more</p>
         </div>
       </section>
-    </main>
 
+      <section class="row" aria-labelledby="a-focus">
+        <h2 class="row__label" id="a-focus">Focus</h2>
+        <ul class="row__body list">
+          {enfoque.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section class="row" aria-labelledby="a-worked">
+        <h2 class="row__label" id="a-worked">Worked with</h2>
+        <ul class="row__body list">
+          {empresas.map((nombre) => <li>{nombre}</li>)}
+          <li class="list__more">and more</li>
+        </ul>
+      </section>
+
+      <section class="row" aria-labelledby="a-recognition">
+        <h2 class="row__label" id="a-recognition">Recognition</h2>
+        <p class="row__body">
+          iF Design Award 2023 “Best of the Year” Grant and Francesco Morelli Grant, for Serina Orb.
+        </p>
+      </section>
+
+      <section class="row" aria-labelledby="a-contact">
+        <h2 class="row__label" id="a-contact">Contact</h2>
+        <p class="row__body">
+          <a href="mailto:marante.g.fagun@gmail.com">marante.g.fagun@gmail.com</a>
+          <br />
+          <a href="https://www.linkedin.com/in/gabriela-marante/" target="_blank" rel="noopener"
+            >LinkedIn</a
+          >, <a href="https://medium.com/@gabriela_marante" target="_blank" rel="noopener">Medium</a>
+        </p>
+      </section>
+    </main>
   </div>
 </Layout>
 
 <style>
-  /* El cuerpo hereda el mismo ritmo entre bandas que el shell, para que
-     título, texto y bloque de empresas queden a la misma distancia que
-     la nav y el footer. */
-  .main {
+  .about {
     display: flex;
     flex-direction: column;
-    gap: var(--space-band);
+    padding-bottom: var(--space-band);
   }
 
-  .title {
+  /* Mismo estilo que el titular de la home. */
+  .about__title {
+    max-width: 18ch;
+    margin: 0 0 clamp(3rem, 8vw, 7rem);
+    color: var(--color-ink);
+    font-size: clamp(2.25rem, 6vw, 6rem);
+    font-weight: var(--weight-medium);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  /* Cada bloque: línea fina arriba, etiqueta pequeña y contenido. */
+  .row {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-3) clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid rgb(21 21 21 / 0.12);
+  }
+
+  @media (min-width: 900px) {
+    .row {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+  }
+
+  .row__label {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: var(--weight-regular);
+  }
+
+  .row__body {
+    max-width: 38rem;
     margin: 0;
     color: var(--color-ink);
-    font-size: var(--text-display);
-    font-weight: var(--weight-regular);
-    line-height: var(--leading-default);
-  }
-
-  .prose {
-    max-width: var(--prose-max);
-    color: var(--color-ink);
-    font-size: var(--text-lead);
-    line-height: var(--leading-default);
+    font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
   }
 
   .prose p {
     margin: 0;
   }
 
-  /* En Figma los dos párrafos van separados por una línea en blanco.
-     1lh es exactamente eso; el em es el respaldo para navegadores que
-     todavía no entienden la unidad. */
   .prose p + p {
-    margin-top: 1.25em;
-    margin-top: 1lh;
+    margin-top: 1em;
   }
 
-  .worked {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .worked__title {
-    margin: 0;
-    color: var(--color-brand);
-    font-family: var(--font-display);
-    font-size: var(--text-section);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-default);
-  }
-
-  /* En móvil las etiquetas se apilan y "+ more" cae debajo. A partir de
-     tablet comparten fila y "+ more" se alinea con la base. */
-  .companies {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
-  }
-
-  .companies__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1);
-    margin: 0;
+  .list {
     padding: 0;
     list-style: none;
   }
 
-  .companies__more {
-    margin: 0;
+  .list__more {
     color: var(--color-muted);
-    font-size: var(--text-body);
   }
 
-  @media (min-width: 768px) {
-    .companies {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: var(--space-2);
-    }
-
-    .companies__list {
-      gap: 10px;
-    }
+  .row__body a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: rgb(21 21 21 / 0.3);
+    transition: text-decoration-color 200ms ease;
   }
 
-  /* Ver nota en Hero.astro: el color va aquí por especificidad. */
-  .spot__brillo {
-    color: var(--color-spot);
+  .row__body a:hover,
+  .row__body a:focus-visible {
+    text-decoration-color: currentColor;
   }
 </style>
