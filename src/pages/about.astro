@@ -35,9 +35,9 @@ const experiencia = [
     <main class="about">
       <h1 class="about__title">Designing clarity for data-heavy products.</h1>
 
-      <section class="row" aria-labelledby="a-about">
+      <section class="row row--fotos" aria-labelledby="a-about" data-fotos>
         <h2 class="row__label" id="a-about">About</h2>
-        <div class="row__body prose" data-fotos>
+        <div class="row__body prose">
           <p>
             I grew up in the tropics, and after living in four different countries, I’ve picked up
             a second language (I speak both English and Spanish) and a habit of paying close
@@ -50,13 +50,13 @@ const experiencia = [
             make sense for the people using them.
           </p>
           <p>When I’m not working, I’m usually reading or making ceramics.</p>
-          <div class="fotos" aria-hidden="true">
-            {
-              fotos.map((src) => (
-                <img class="fotos__img" src={src} alt="" width="260" height="260" loading="lazy" decoding="async" />
-              ))
-            }
-          </div>
+        </div>
+        <div class="fotos" aria-hidden="true">
+          {
+            fotos.map((src) => (
+              <img class="fotos__img" src={src} alt="" width="260" height="260" loading="lazy" decoding="async" />
+            ))
+          }
         </div>
       </section>
 
@@ -136,9 +136,9 @@ const experiencia = [
     letter-spacing: -0.01em;
   }
 
-  /* Contenedor de las fotos: ocupa el bloque de texto y deja pasar el
-     ratón. Se ve una sola foto a la vez, que sigue al cursor. */
-  .prose {
+  /* Contenedor de las fotos: ocupa toda la fila de About (etiqueta,
+     espacio en blanco y texto) y deja pasar el ratón. Se ve una sola foto a la vez, que sigue al cursor. */
+  .row--fotos {
     position: relative;
   }
 
