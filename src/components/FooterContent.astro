@@ -119,6 +119,18 @@ const anio = new Date().getFullYear();
     width: 3em;
   }
 
+  /* En móvil el texto de [ Open ] ocupa todo el ancho y empieza a la
+     izquierda, sin sangría. */
+  @media (max-width: 767px) {
+    .fc__text {
+      max-width: none;
+    }
+
+    .fc__indent {
+      display: none;
+    }
+  }
+
   .fc__list {
     display: flex;
     flex-direction: column;
