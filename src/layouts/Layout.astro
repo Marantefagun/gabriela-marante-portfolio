@@ -6,6 +6,7 @@ import ContactOverlay from '../components/ContactOverlay.astro';
 import BackToTop from '../components/BackToTop.astro';
 import SquareCursor from '../components/SquareCursor.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
+import PageLoader from '../components/PageLoader.astro';
 
 interface Props {
   title?: string;
@@ -62,6 +63,7 @@ const previsualizacion = new URL(image ?? '/og/portada.jpg', Astro.site);
     <BackToTop />
     <SquareCursor />
     <ScrollReveal />
+    <PageLoader />
 
     <div class="cursor" data-cursor aria-hidden="true">
       View
