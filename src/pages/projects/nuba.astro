@@ -464,7 +464,7 @@ const paraMedico = [
   .benefits li {
     display: flex;
     gap: var(--space-3);
-    align-items: flex-start;
+    align-items: center;
     padding: var(--space-2) var(--space-3);
     border: 1px dashed rgb(62 29 255 / 0.3);
     border-radius: var(--radius-lg);
@@ -662,6 +662,15 @@ const paraMedico = [
 
     .shot {
       width: auto;
+    }
+  }
+
+  /* Todas las cajas de beneficios miden lo mismo en las dos columnas:
+     el alto de dos líneas de texto. El número queda centrado con el
+     texto tenga una línea o dos. */
+  @media (min-width: 768px) {
+    .benefits li {
+      min-height: calc(2lh + 2 * var(--space-2) + 4px);
     }
   }
 </style>
