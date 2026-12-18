@@ -587,4 +587,60 @@ const integraciones = [
       height: 452px;
     }
   }
+  /* ============================================================
+     Rejilla de 12 columnas (desde 900px)
+     Todo se alinea a las mismas líneas que la portada: los textos
+     ocupan siempre 7 columnas, a la izquierda (1–7) o a la derecha
+     (6–12), y las imágenes que no van a todo el ancho también caen en
+     esas 7 columnas. Así todos los bloques de texto miden lo mismo.
+     ============================================================ */
+
+  @media (min-width: 900px) {
+    .section,
+    .flow__block {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-3);
+      row-gap: var(--space-3);
+    }
+
+    /* :global para alcanzar también la raíz de componentes hijos
+       (StepTitle, tarjetas). */
+    .section > :global(*),
+    .flow__block > :global(*) {
+      grid-column: 1 / -1;
+    }
+
+    .section__title,
+    .prose,
+    .wire__heading,
+    .integrations {
+      grid-column: 1 / span 7;
+    }
+
+    .section--end .section__title,
+    .section--end .prose {
+      grid-column: 6 / -1;
+    }
+
+    .section__title--end {
+      text-align: left;
+    }
+
+    .prose--problem,
+    .prose--role,
+    .prose--why,
+    .prose--impact {
+      max-width: none;
+    }
+
+    .integrations {
+      width: auto;
+      height: 452px;
+    }
+
+    .note--end {
+      justify-self: end;
+    }
+  }
 </style>
