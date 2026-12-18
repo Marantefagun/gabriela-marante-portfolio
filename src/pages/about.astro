@@ -115,8 +115,20 @@ const experiencia = [
 
   @media (min-width: 900px) {
     .row {
-      grid-template-columns: 1fr 1fr;
+      /* Columna de contenido más ancha para que cada experiencia y cada
+         premio quepan en una sola línea. */
+      grid-template-columns: 1fr 2fr;
       gap: var(--space-3);
+    }
+
+    .exp {
+      max-width: none;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .exp__item {
+      white-space: nowrap;
     }
   }
 
