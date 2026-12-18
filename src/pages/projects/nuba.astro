@@ -674,19 +674,37 @@ const paraMedico = [
     }
   }
 
-  /* Las tres tarjetas de dato siguen la rejilla de 12 columnas: cuatro
-     columnas cada una, en una sola fila y del mismo alto. */
+  /* Las tarjetas de dato mantienen su composición 2 + 1 (dos arriba y
+     la tercera debajo, a la derecha), pero encajan en las mismas 7
+     columnas de la derecha que el texto de "Why primary care?": la caja
+     empieza donde empieza la columna 6. El texto se ajusta a ese
+     tamaño. */
   @media (min-width: 900px) {
     .stats {
+      --columna: calc((100% - 11 * var(--space-3)) / 12);
+
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: var(--space-3);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin-left: calc(5 * (var(--columna) + var(--space-3)));
     }
 
     .stats > :global(*) {
       flex: none;
-      min-height: 13rem;
-      aspect-ratio: auto;
+      aspect-ratio: 400.412 / 325.026;
+    }
+
+    .stats > :global(:nth-child(3)) {
+      grid-column: 2;
+    }
+
+    .stats :global(.stat .stat__label) {
+      font-size: min(2.47cqw, var(--text-md));
+    }
+
+    .stats :global(.stat .stat__figure) {
+      font-size: min(4.94cqw, 2rem);
+      line-height: 1.15;
     }
   }
 </style>

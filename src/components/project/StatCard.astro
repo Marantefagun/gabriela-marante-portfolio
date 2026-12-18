@@ -128,21 +128,17 @@ const TOTAL = 10;
   }
 
   @media (min-width: 768px) {
-    /* Escalan con el contenedor pero con techo: el dato nunca pasa del
-       tamaño de un título de sección ni la etiqueta del de un texto. */
     .stat {
-      padding: min(1.65cqw, var(--space-3));
-      gap: min(1.65cqw, var(--space-3));
+      padding: 1.65cqw;
+      gap: 1.65cqw;
     }
 
     .stat__label {
-      font-size: min(2.47cqw, var(--text-md));
+      font-size: 2.47cqw;
     }
 
     .stat__figure {
-      font-size: min(4.94cqw, clamp(1.5rem, 2.2vw, 2rem));
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      font-size: 4.94cqw;
     }
 
     .stat__bars {

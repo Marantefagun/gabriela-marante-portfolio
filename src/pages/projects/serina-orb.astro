@@ -622,43 +622,4 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
       max-width: none;
     }
   }
-
-  /* Cascada de tarjetas encajada en la rejilla de 12 columnas: cada una
-     ocupa 5 columnas (la última 4) y comparte una con la siguiente, que
-     es donde se solapan. Bajan escalonadas sin salirse de su caja, así
-     que no invaden el banner. */
-  @media (min-width: 900px) {
-    .stats {
-      aspect-ratio: 1360 / 560;
-      margin-bottom: 0;
-    }
-
-    .stats__item--1,
-    .stats__item--2,
-    .stats__item--3 {
-      top: auto;
-      right: auto;
-      bottom: auto;
-      width: calc(5 * (100% - 11 * var(--space-3)) / 12 + 4 * var(--space-3));
-      height: 56%;
-      transform: none;
-    }
-
-    .stats__item--1 {
-      top: 44%;
-      left: 0;
-    }
-
-    .stats__item--2 {
-      top: 22%;
-      left: calc(4 * ((100% - 11 * var(--space-3)) / 12 + var(--space-3)));
-    }
-
-    .stats__item--3 {
-      top: 0;
-      left: calc(8 * ((100% - 11 * var(--space-3)) / 12 + var(--space-3)));
-      width: auto;
-      right: 0;
-    }
-  }
 </style>
