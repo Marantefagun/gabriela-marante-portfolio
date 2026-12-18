@@ -718,10 +718,23 @@ const paraMedico = [
       filter var(--transition-state);
   }
 
+  /* Degradado más largo que la tarjeta, con bandas de lila, azul y
+     rosa suaves: al desplazarlo se nota el cambio de color, pero los
+     tonos siguen claros para que el texto negro se lea siempre. */
   .stats :global(.stat--gradient) {
-    background-size: 220% 220%;
+    background-image: linear-gradient(
+      -40deg,
+      #fafafa 0%,
+      #cec7fa 22%,
+      #f3e6ff 38%,
+      #b9cdfb 55%,
+      #ead2f7 72%,
+      #cec7fa 86%,
+      #fafafa 100%
+    );
+    background-size: 350% 350%;
     background-position: 0% 0%;
-    animation: respirar-degradado 5s ease-in-out infinite alternate;
+    animation: respirar-degradado 3.2s ease-in-out infinite alternate;
     animation-play-state: paused;
   }
 
