@@ -615,4 +615,53 @@ const paraMedico = [
       width: 735px;
     }
   }
+
+  /* ---------- Rejilla de 12 columnas (escritorio) ----------
+     Igual que en Data Integration Flows: textos y capturas ocupan 7
+     columnas, a la izquierda o, en los bloques --end, a la derecha. */
+  @media (min-width: 900px) {
+    .section,
+    .solution__intro,
+    .flow {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-3);
+      align-items: start;
+    }
+
+    .section > :global(*),
+    .solution__intro > :global(*),
+    .flow > :global(*) {
+      grid-column: 1 / -1;
+    }
+
+    .section__title,
+    .prose,
+    .credits,
+    .shot {
+      grid-column: 1 / span 7;
+    }
+
+    .section--end .section__title,
+    .section--end .prose,
+    .flow--end > :global(*),
+    .flow--end .shot,
+    .flow--end .prose {
+      grid-column: 6 / -1;
+    }
+
+    .prose--why,
+    .prose--care,
+    .section__title--care,
+    .prose--flow,
+    .prose--clip,
+    .prose--storage,
+    .solution__intro {
+      max-width: none;
+    }
+
+    .shot {
+      width: auto;
+    }
+  }
 </style>

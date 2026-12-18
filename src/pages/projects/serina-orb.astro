@@ -579,4 +579,40 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
       grid-template-columns: repeat(4, 1fr);
     }
   }
+
+  /* ---------- Rejilla de 12 columnas (escritorio) ----------
+     Igual que en Data Integration Flows: los textos ocupan siempre 7
+     columnas, a la izquierda o, en las secciones --end, a la derecha. */
+  @media (min-width: 900px) {
+    .section {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-3);
+      align-items: start;
+    }
+
+    .section > :global(*) {
+      grid-column: 1 / -1;
+    }
+
+    .section__title,
+    .prose {
+      grid-column: 1 / span 7;
+    }
+
+    .section--end .section__title,
+    .section--end .prose {
+      grid-column: 6 / -1;
+    }
+
+    .section--overview,
+    .prose--healthcare,
+    .prose--spatial,
+    .prose--vitals,
+    .section__title--narrow,
+    .prose--solution,
+    .prose--monitoring {
+      max-width: none;
+    }
+  }
 </style>

@@ -763,6 +763,44 @@ const anchoCompleto = '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)
       width: 423px;
     }
   }
+
+  /* ---------- Rejilla de 12 columnas (escritorio) ----------
+     Igual que en Data Integration Flows: los textos ocupan siempre 7
+     columnas y el diagrama del proceso se encaja en 8 centradas. */
+  @media (min-width: 900px) {
+    .section,
+    .problem,
+    .solution__intro,
+    .step {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-3);
+    }
+
+    .section > :global(*),
+    .problem > :global(*),
+    .solution__intro > :global(*),
+    .step > :global(*) {
+      grid-column: 1 / -1;
+    }
+
+    .section__title,
+    .prose {
+      grid-column: 1 / span 7;
+    }
+
+    .section--narrow,
+    .problem .prose,
+    .solution__intro .prose {
+      max-width: none;
+    }
+
+    .process {
+      grid-column: 3 / span 8;
+      max-width: none;
+      margin-inline: 0;
+    }
+  }
 </style>
 
 <script>
