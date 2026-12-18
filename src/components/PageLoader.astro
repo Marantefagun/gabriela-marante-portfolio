@@ -1,17 +1,18 @@
 ---
-/* Pantalla de carga: cinco cuadrados en X (el del centro toca a los
-   otros cuatro solo por las esquinas). Cada uno está relleno de franjas
-   horizontales pixeladas con la paleta del footer (lila, rosa, magenta,
-   índigo y gris oscuro) que se desplazan en vertical, a saltos, unos
-   hacia arriba y otros hacia abajo. Aparece al entrar en la web y en cada
-   cambio de página; transition:persist la mantiene viva entre
-   navegaciones para que la animación no se corte. */
+/* Pantalla de carga: un grupo irregular de seis cuadrados, como un
+   puñado de píxeles sueltos: unos se tocan solo por la esquina y otros
+   van de lado. Cada uno está relleno de franjas horizontales pixeladas
+   con la paleta del footer (lila, rosa, magenta, índigo y gris oscuro)
+   que se desplazan en vertical, a saltos, unos hacia arriba y otros
+   hacia abajo. Aparece al entrar en la web y en cada cambio de página;
+   transition:persist la mantiene viva entre navegaciones. */
 const cuadrados = [
   { fila: 1, col: 1, sube: true },
-  { fila: 1, col: 3, sube: false },
-  { fila: 2, col: 2, sube: true },
-  { fila: 3, col: 1, sube: false },
-  { fila: 3, col: 3, sube: true },
+  { fila: 2, col: 2, sube: false },
+  { fila: 2, col: 3, sube: true },
+  { fila: 3, col: 4, sube: false },
+  { fila: 4, col: 3, sube: true },
+  { fila: 4, col: 2, sube: false },
 ];
 ---
 
@@ -52,8 +53,8 @@ const cuadrados = [
   .loader__grid {
     --lado: 26px;
     display: grid;
-    grid-template-columns: repeat(3, var(--lado));
-    grid-template-rows: repeat(3, var(--lado));
+    grid-template-columns: repeat(4, var(--lado));
+    grid-template-rows: repeat(4, var(--lado));
   }
 
   /* Franjas de 4px con cortes duros: el patrón mide 48px (12 franjas) y
