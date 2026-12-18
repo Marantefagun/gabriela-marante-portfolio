@@ -270,34 +270,4 @@ const medio = '(min-width: 1200px) 660px, (min-width: 768px) calc(100vw - 80px),
       object-fit: cover;
     }
   }
-
-  /* ---------- Rejilla de 12 columnas (escritorio) ----------
-     Igual que en el resto de proyectos: el texto ocupa 7 columnas a la
-     izquierda y la imagen las 4 últimas. */
-  @media (min-width: 900px) {
-    .intro,
-    .awards {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--space-3);
-      row-gap: var(--space-3);
-      align-items: start;
-    }
-
-    .awards > :global(*) {
-      grid-column: 1 / -1;
-    }
-
-    .intro__text,
-    .awards__title,
-    .awards__text {
-      grid-column: 1 / span 7;
-      max-width: none;
-      text-align: left;
-    }
-
-    .intro__media {
-      grid-column: 9 / -1;
-    }
-  }
 </style>

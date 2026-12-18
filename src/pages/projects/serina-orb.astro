@@ -90,12 +90,12 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
 
         <div class="stats">
           <div class="stats__item stats__item--1">
-            <StatCard label="Active AR users" figure="1.73 billion by 2025." />
+            <StatCard label="Active AR users" figure="1.14 billion by 2027." />
           </div>
           <div class="stats__item stats__item--2">
             <StatCard
               label="In healthcare alone, market is expected to reach"
-              figure="$10.82 billion by 2025."
+              figure="$9.8 billion by 2027."
               tone="gradient"
             />
           </div>
@@ -519,6 +519,13 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
 
     .stats__item {
       position: absolute;
+    }
+
+    /* La primera tarjeta cuelga un 12.56 % del alto por debajo de la
+       caja (661/1200 del ancho, unos 7 %). Este margen la separa del
+       banner siguiente: solo se solapan las tarjetas entre sí. */
+    .stats {
+      margin-bottom: calc(7% + var(--space-4));
     }
 
     .stats__item--1 {
