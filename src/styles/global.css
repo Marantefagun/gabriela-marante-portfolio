@@ -449,3 +449,31 @@ body {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6svh);
   mask-image: linear-gradient(to bottom, transparent 0, #000 6svh);
 }
+
+
+/* ============================================================
+   Páginas de proyecto: lectura más compacta
+   Misma estructura y jerarquía, pero tipografía unos píxeles más
+   pequeña y menos aire entre imágenes y textos, para que se lea bien
+   al hacer scroll. Solo afecta a las páginas con main[data-scroll-suave].
+   ============================================================ */
+
+.shell:has(main[data-scroll-suave]) {
+  --space-section: 3.5rem;   /* 56px entre bloques (antes 80) */
+  --space-band: 2.5rem;      /* 40px */
+  --space-3: 1.25rem;        /* 20px entre elementos (antes 24) */
+  --space-4: 1.5rem;         /* 24px (antes 32) */
+  --space-5: 2rem;           /* 32px dentro de tarjetas (antes 40) */
+}
+
+@media (min-width: 768px) {
+  .shell:has(main[data-scroll-suave]) {
+    --text-title: 2.5rem;      /* 40px titular del proyecto (antes 50) */
+    --text-section: 1.25rem;   /* 20px títulos de sección (antes 24) */
+    --text-lead: 1.1875rem;    /* 19px párrafos (antes 24) */
+    --text-md: 1.0625rem;      /* 17px (antes 20) */
+    --leading-lead: 1.55;      /* ~29px (antes 40) */
+    --space-band: 4rem;        /* 64px (antes 100) */
+    --size-step: 36px;
+  }
+}
