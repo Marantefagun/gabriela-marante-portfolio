@@ -96,7 +96,8 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
   .work__title {
     margin: 0;
     color: var(--color-ink);
-    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    /* Mismo tamaño que el título de una página de proyecto (40px). */
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
     font-weight: var(--weight-medium);
     line-height: 1;
     letter-spacing: -0.04em;
@@ -149,7 +150,9 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
     );
 
     elementos.forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+      /* Todo lo que asoma en la primera pantalla, aunque sea solo su
+         parte de arriba, se ve desde el principio. */
+      if (el.getBoundingClientRect().top < window.innerHeight) {
         el.dataset.reveal = 'in';
       } else {
         el.dataset.reveal = 'pending';
