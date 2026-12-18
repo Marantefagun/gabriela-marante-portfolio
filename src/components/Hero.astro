@@ -133,16 +133,8 @@ const palabras = lead.split(/\s+/);
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: clamp(3rem, 8vw, 7rem);
-  }
-
-  /* Desde tablet el hero ocupa la mayor parte de la primera pantalla:
-     titular arriba, párrafo abajo y aire de sobra entre ambos. */
-  @media (min-width: 768px) {
-    .hero {
-      justify-content: space-between;
-      min-height: min(60svh, 600px);
-    }
+    /* Más compacto: el párrafo queda cerca del titular. */
+    gap: clamp(1.5rem, 3vw, 2.75rem);
   }
 
   .hero__row {
