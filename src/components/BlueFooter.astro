@@ -27,9 +27,10 @@ const COLUMNAS = 10;
 
 <style>
   .bf {
-    --sube: calc(30svh - 4.5rem);
+    --sube: calc(30svh - 3rem);
     position: relative;
-    height: 230svh;
+    /* Recorrido corto: en móvil apenas una pantalla y media. */
+    height: 140svh;
     margin-top: calc(var(--sube) * -1);
     pointer-events: none;
   }
@@ -111,6 +112,7 @@ const COLUMNAS = 10;
      blanco por arriba y por abajo. */
   @media (min-width: 768px) {
     .bf {
+      height: 160svh;
       --titular: min(48svh, calc(100svh - 27rem));
       --sube: calc(var(--titular) - 3rem);
     }
@@ -169,7 +171,9 @@ const COLUMNAS = 10;
       const r = bf.getBoundingClientRect();
       const vh = window.innerHeight;
       const fin = finales(n);
-      const p = reducido ? 1 : limitar((-r.top / (r.height - vh) - 0.04) / 0.9);
+      /* La ola empieza en cuanto el footer asoma a media pantalla (no
+         cuando llega arriba) y termina justo al final de la página. */
+      const p = reducido ? 1 : limitar((0.5 * vh - r.top) / (r.height - 0.5 * vh));
       const tramo = 1 - (n - 1) * RETRASO;
 
       if (actual.length !== n) actual = fin.map(() => vh);
