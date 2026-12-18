@@ -1,15 +1,30 @@
 ---
-/* Pantalla de carga: una matriz de 5 × 5 cuadrados en el centro que
-   cambian de color en ola diagonal con la paleta de las columnas del
-   footer (lila, rosa, magenta, índigo y gris oscuro). Aparece al entrar
-   en la web y en cada cambio de página. transition:persist la mantiene
-   viva entre navegaciones para que la animación no se corte. */
-const celdas = Array.from({ length: 25 }, (_, i) => ({ fila: Math.floor(i / 5), col: i % 5 }));
+/* Pantalla de carga: cinco cuadrados en X (el del centro toca a los
+   otros cuatro solo por las esquinas). Cada uno está relleno de franjas
+   horizontales pixeladas con la paleta del footer (lila, rosa, magenta,
+   índigo y gris oscuro) que se desplazan en vertical, a saltos, unos
+   hacia arriba y otros hacia abajo. Aparece al entrar en la web y en cada
+   cambio de página; transition:persist la mantiene viva entre
+   navegaciones para que la animación no se corte. */
+const cuadrados = [
+  { fila: 1, col: 1, sube: true },
+  { fila: 1, col: 3, sube: false },
+  { fila: 2, col: 2, sube: true },
+  { fila: 3, col: 1, sube: false },
+  { fila: 3, col: 3, sube: true },
+];
 ---
 
 <div class="loader is-on" data-loader aria-hidden="true" transition:persist>
   <div class="loader__grid">
-    {celdas.map(({ fila, col }) => <span class="loader__sq" style={`--d:${(fila + col) * 90}ms`} />)}
+    {
+      cuadrados.map(({ fila, col, sube }, i) => (
+        <span
+          class:list={['loader__sq', { 'loader__sq--sube': sube }]}
+          style={`grid-area:${fila}/${col};--d:${i * -130}ms`}
+        />
+      ))
+    }
   </div>
 </div>
 
@@ -35,41 +50,59 @@ const celdas = Array.from({ length: 25 }, (_, i) => ({ fila: Math.floor(i / 5), 
   }
 
   .loader__grid {
+    --lado: 26px;
     display: grid;
-    grid-template-columns: repeat(5, 12px);
-    gap: 4px;
+    grid-template-columns: repeat(3, var(--lado));
+    grid-template-rows: repeat(3, var(--lado));
   }
 
+  /* Franjas de 4px con cortes duros: el patrón mide 48px (12 franjas) y
+     se repite; la animación lo mueve una franja cada paso. */
   .loader__sq {
-    width: 12px;
-    height: 12px;
-    background: #efe6ff;
-    animation: loader-ola 1.4s ease-in-out var(--d) infinite;
+    background-image: linear-gradient(
+      to bottom,
+      #efe6ff 0 4px,
+      #f7c6ec 4px 8px,
+      #f2a0d8 8px 12px,
+      #d667d6 12px 16px,
+      #b530d0 16px 20px,
+      #7a2bd6 20px 24px,
+      #3b2bd9 24px 28px,
+      #2a2470 28px 32px,
+      #1d1c22 32px 36px,
+      #3b2bd9 36px 40px,
+      #b530d0 40px 44px,
+      #f2a0d8 44px 48px
+    );
+    background-size: 100% 48px;
+    animation: loader-baja 1.2s steps(12) var(--d) infinite;
   }
 
-  @keyframes loader-ola {
-    0%,
-    100% {
-      background: #efe6ff;
+  .loader__sq--sube {
+    animation-name: loader-sube;
+  }
+
+  @keyframes loader-baja {
+    from {
+      background-position: 0 0;
     }
-    20% {
-      background: #f2a0d8;
+    to {
+      background-position: 0 48px;
     }
-    40% {
-      background: #b530d0;
+  }
+
+  @keyframes loader-sube {
+    from {
+      background-position: 0 0;
     }
-    60% {
-      background: #3b2bd9;
-    }
-    80% {
-      background: #1d1c22;
+    to {
+      background-position: 0 -48px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .loader__sq {
       animation: none;
-      background: #b530d0;
     }
   }
 </style>
