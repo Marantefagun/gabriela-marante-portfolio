@@ -707,4 +707,49 @@ const paraMedico = [
       line-height: 1.15;
     }
   }
+
+  /* Hover de las tarjetas de dato, como en Serina Orb: suben un poco y
+     ganan sombra. La morada además "respira": su degradado se desplaza
+     despacio solo mientras el cursor está encima, y se queda donde
+     estaba al salir, sin saltos. */
+  .stats > :global(*) {
+    transition:
+      translate var(--transition-state),
+      filter var(--transition-state);
+  }
+
+  .stats :global(.stat--gradient) {
+    background-size: 220% 220%;
+    background-position: 0% 0%;
+    animation: respirar-degradado 5s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+
+  @keyframes respirar-degradado {
+    to {
+      background-position: 100% 100%;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .stats > :global(*:hover) {
+      z-index: 1;
+      translate: 0 -4px;
+      filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.12));
+    }
+
+    .stats :global(.stat--gradient:hover) {
+      animation-play-state: running;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stats > :global(*:hover) {
+      translate: none;
+    }
+
+    .stats :global(.stat--gradient) {
+      animation: none;
+    }
+  }
 </style>
