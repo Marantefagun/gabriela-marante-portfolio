@@ -39,8 +39,8 @@ const cuadrados = [
     opacity: 0;
     visibility: hidden;
     transition:
-      opacity 320ms ease,
-      visibility 0s linear 320ms;
+      opacity 220ms ease,
+      visibility 0s linear 220ms;
   }
 
   .loader.is-on {
@@ -106,8 +106,8 @@ const cuadrados = [
 
 <script>
   /* Tiempo mínimo a la vista, para que la ola se vea entera y no parpadee. */
-  const MINIMO_INICIO = 900;
-  const MINIMO_NAVEGACION = 550;
+  const MINIMO_INICIO = 400;
+  const MINIMO_NAVEGACION = 200;
 
   const loader = () => document.querySelector<HTMLElement>('[data-loader]');
   let desde = performance.now();
