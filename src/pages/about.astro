@@ -33,7 +33,6 @@ const experiencia = [
     <SiteNav />
 
     <main class="about">
-      <h1 class="about__title">Designing clarity for data-heavy products.</h1>
 
       <section class="row row--fotos" aria-labelledby="a-about" data-fotos>
         <h2 class="row__label" id="a-about">About</h2>
@@ -91,18 +90,8 @@ const experiencia = [
   .about {
     display: flex;
     flex-direction: column;
+    padding-top: clamp(2.5rem, 6vw, 5rem);
     padding-bottom: var(--space-band);
-  }
-
-  /* Mismo estilo que el titular de la home. */
-  .about__title {
-    max-width: 18ch;
-    margin: 0 0 clamp(3rem, 8vw, 7rem);
-    color: var(--color-ink);
-    font-size: clamp(2.25rem, 6vw, 6rem);
-    font-weight: var(--weight-medium);
-    line-height: 1;
-    letter-spacing: -0.045em;
   }
 
   /* Cada bloque: línea fina arriba, etiqueta pequeña y contenido. */
@@ -113,15 +102,22 @@ const experiencia = [
     border-top: 1px solid rgb(21 21 21 / 0.12);
   }
 
+  /* La primera fila va sin línea encima. */
+  .row:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
   @media (min-width: 900px) {
     .row {
-      /* Columna de contenido más ancha para que cada experiencia y cada
-         premio quepan en una sola línea. */
-      grid-template-columns: 1fr 2fr;
+      /* Columna de contenido algo más ancha que la mitad, hasta el margen
+         derecho, para que cada experiencia y cada premio quepan en una línea. */
+      grid-template-columns: 1fr 1.15fr;
       gap: var(--space-3);
     }
 
-    .exp {
+    /* El texto llega hasta el margen derecho de la página. */
+    .row .row__body {
       max-width: none;
     }
   }
