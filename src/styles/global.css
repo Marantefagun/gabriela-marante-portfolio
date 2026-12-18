@@ -36,8 +36,8 @@
   --color-on-dark: #ffffff;         /* texto sobre superficies oscuras */
 
   /* Marca */
-  --color-brand: #2748ff;           /* nav y etiquetas */
-  --color-brand-pressed: #213dd9;   /* el mismo, al pulsar */
+  --color-brand: #8b4ae3;           /* morado eléctrico: cursor, etiquetas, acentos */
+  --color-brand-pressed: #7438c9;   /* el mismo, al pulsar */
 
   /* Bordes */
   --color-border-subtle: rgba(204, 204, 204, 0.31);  /* etiquetas de proyecto, sobre foto */
@@ -59,7 +59,7 @@
   /* --font-plus-jakarta-sans y --font-epilogue las genera Astro
      a partir de la config de `fonts` en astro.config.mjs. */
   --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-epilogue), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans); /* una sola familia en todo el sitio */
 
   /* Pesos en uso */
   --weight-light: 300;      /* Plus Jakarta Sans — párrafo del hero */
@@ -114,10 +114,10 @@
 
   /* ---------- Radios ---------- */
 
-  --radius: 8px;        /* nav, footer, tarjetas e imágenes */
+  --radius: 0;        /* nav, footer, tarjetas e imágenes */
   --radius-tag: 4px;    /* etiquetas de proyecto */
-  --radius-lg: 16px;    /* imágenes y tarjetas de proceso */
-  --radius-xl: 24px;    /* paneles grandes de las páginas de proyecto */
+  --radius-lg: 0;    /* imágenes y tarjetas de proceso */
+  --radius-xl: 0;    /* paneles grandes de las páginas de proyecto */
 
   /* Círculo numerado de los pasos. */
   --size-step: 32px;
@@ -207,17 +207,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-/* Con el menú móvil abierto, la página de detrás no se desplaza.
-   El bloqueo va acotado al breakpoint móvil a propósito: por encima de
-   768px el menú no existe, y si el estado se quedase abierto (por
-   ejemplo al girar el móvil) la página quedaría sin scroll y sin nada
-   visible que cerrar. Acotándolo, eso no puede pasar. */
-@media (max-width: 767.98px) {
-  body:has(#menu-movil:not([hidden])) {
-    overflow: hidden;
-  }
 }
 
 /* Esqueleto de página. Lo comparten todas las plantillas: de borde a
@@ -351,8 +340,6 @@
   font-family: var(--font-sans);
   font-size: var(--text-body);
   font-weight: var(--weight-medium);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   opacity: 0;
   visibility: hidden;
   transition:
@@ -371,6 +358,11 @@
   display: block;
   width: 0.85em;
   height: 0.85em;
+}
+
+/* Donde está el cursor cuadrado (la home), él hace de etiqueta. */
+body:has([data-glass]) .cursor {
+  display: none;
 }
 
 /* Sin ratón no hay puntero que sustituir. */
@@ -402,7 +394,7 @@
 }
 
 /* Superficies oscuras: el anillo pasa a blanco por herencia. */
-:where(.nav, .menu, .footer) {
+:where(.footer) {
   --focus-ring-color: var(--color-on-dark);
 }
 
@@ -427,4 +419,61 @@ body {
   font-weight: var(--weight-regular);
   line-height: var(--leading-default);
   -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Columnas de degradado con grano ----------
+
+   Base para las superficies de color (footer y ventana de contacto):
+   columnas verticales, más altas que la pantalla, con un degradado de
+   lila a rosa, magenta e índigo que termina en gris muy oscuro (no
+   negro), y un grano fino por encima. La punta se funde con el fondo.
+   Quien las use decide cuántas y a qué altura las sube. */
+.columna {
+  display: block;
+  height: 170svh;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(
+      to bottom,
+      rgb(239 230 255 / 0) 0,
+      #efe6ff 5svh,
+      #f2a0d8 13svh,
+      #b530d0 21svh,
+      #3b2bd9 29svh,
+      #1d1c22 40svh,
+      #1d1c22 100%
+    );
+  background-blend-mode: soft-light, normal;
+  background-size: 220px 220px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6svh);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 6svh);
+}
+
+
+/* ============================================================
+   Páginas de proyecto: lectura más compacta
+   Misma estructura y jerarquía, pero tipografía unos píxeles más
+   pequeña y menos aire entre imágenes y textos, para que se lea bien
+   al hacer scroll. Solo afecta a las páginas con main[data-scroll-suave].
+   ============================================================ */
+
+.shell:has(main[data-scroll-suave]) {
+  --space-section: 3.5rem;   /* 56px entre bloques (antes 80) */
+  --space-band: 2.5rem;      /* 40px */
+  --space-3: 1.25rem;        /* 20px entre elementos (antes 24) */
+  --space-4: 1.5rem;         /* 24px (antes 32) */
+  --space-5: 2rem;           /* 32px dentro de tarjetas (antes 40) */
+}
+
+@media (min-width: 768px) {
+  .shell:has(main[data-scroll-suave]) {
+    --text-title: 2.5rem;      /* 40px titular del proyecto (antes 50) */
+    --text-section: 1.25rem;   /* 20px títulos de sección (antes 24) */
+    --text-lead: 1.1875rem;    /* 19px párrafos (antes 24) */
+    --text-md: 1.0625rem;      /* 17px (antes 20) */
+    --leading-lead: 1.55;      /* ~29px (antes 40) */
+    --space-band: 4rem;        /* 64px (antes 100) */
+    --size-step: 36px;
+  }
 }

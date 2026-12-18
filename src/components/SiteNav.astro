@@ -1,17 +1,12 @@
 ---
-/* Los SVG van en línea para poder teñirlos con los tokens de color.
-   El icono de hamburguesa se repite en la barra cerrada y dentro del
-   menú abierto: en Figma no cambia de forma ni de sitio al abrirse. */
-const menuId = 'menu-movil';
-
+/* Cabecera ligera: el logo de la g a la izquierda y dos pestañas a la
+   derecha.
+   Con solo dos enlaces cortos caben en cualquier ancho, así que ya no
+   hace falta hamburguesa ni menú desplegable. */
 const enlaces = [
-  { href: '/#projects', texto: 'Projects' },
   { href: '/about', texto: 'About' },
-  { href: '/contact', texto: 'Contact' },
+  { href: '/contact', texto: 'Contact', abre: true },
 ];
-
-/* Los enlaces de la barra son los mismos menos "Projects". */
-const enlacesBarra = enlaces.filter((e) => e.texto !== 'Projects');
 
 /* Marca la página en la que estás, para lectores de pantalla y para el
    subrayado. Ambos lados pasan por la misma normalización: si solo se
@@ -22,254 +17,150 @@ const esActual = (href: string) => normaliza(href) === rutaActual;
 ---
 
 <nav class="nav" aria-label="Principal">
-  <a
-    class="nav__logo"
-    href="/"
-    aria-label="Gabriela Marante — inicio"
-    aria-current={esActual('/') ? 'page' : undefined}
-  >
-    <svg viewBox="0 0 13.9973 22.2394" fill="none" aria-hidden="true" focusable="false">
-      <path
-        d="M0 7.06804C0 3.17248 3.20717 0 6.99867 0H13.9973V2.17191H11.9962C13.2022 3.37793 13.9973 5.17095 13.9973 7.06804C13.9973 11.137 10.7902 14.3095 6.99867 14.3095C3.20717 14.3095 0 11.137 0 7.06804ZM0 15.0673H2.17191C2.17191 17.8609 4.3785 20.0675 6.99867 20.0675C9.61883 20.0675 11.8254 17.8609 11.8254 15.0673H13.9973C13.9973 19.0669 10.7902 22.2394 6.99867 22.2394C3.20717 22.2394 0 19.0669 0 15.0673ZM11.8281 7.06804C11.8281 4.3785 9.58681 2.17191 7.00133 2.17191C4.41586 2.17191 2.17191 4.3785 2.17191 7.06804C2.17191 9.93101 4.3785 12.1376 6.99867 12.1376C9.61883 12.1376 11.8254 9.93101 11.8254 7.06804H11.8281Z"
-        fill="currentColor"></path>
+  <a class="nav__brand" href="/" aria-current={esActual('/') ? 'page' : undefined}>
+    <svg class="nav__logo" viewBox="12 10 44 44" aria-hidden="true">
+      <defs>
+        <linearGradient id="nav-logo-degradado" x1="0" y1="0" x2="0" y2="22.24" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#f2a0d8" />
+          <stop offset="0.3" stop-color="#b530d0" />
+          <stop offset="0.62" stop-color="#3b2bd9" />
+          <stop offset="1" stop-color="#1d1c22" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(21.301 15) scale(1.52883)">
+    <path d="M0 7.06804C0 3.17248 3.20717 0 6.99867 0H13.9973V2.17191H11.9962C13.2022 3.37793 13.9973 5.17095 13.9973 7.06804C13.9973 11.137 10.7902 14.3095 6.99867 14.3095C3.20717 14.3095 0 11.137 0 7.06804ZM0 15.0673H2.17191C2.17191 17.8609 4.3785 20.0675 6.99867 20.0675C9.61883 20.0675 11.8254 17.8609 11.8254 15.0673H13.9973C13.9973 19.0669 10.7902 22.2394 6.99867 22.2394C3.20717 22.2394 0 19.0669 0 15.0673ZM11.8281 7.06804C11.8281 4.3785 9.58681 2.17191 7.00133 2.17191C4.41586 2.17191 2.17191 4.3785 2.17191 7.06804C2.17191 9.93101 4.3785 12.1376 6.99867 12.1376C9.61883 12.1376 11.8254 9.93101 11.8254 7.06804H11.8281Z" fill="currentColor" />
+      </g>
+      <g class="nav__logo-color" transform="translate(21.301 15) scale(1.52883)">
+    <path d="M0 7.06804C0 3.17248 3.20717 0 6.99867 0H13.9973V2.17191H11.9962C13.2022 3.37793 13.9973 5.17095 13.9973 7.06804C13.9973 11.137 10.7902 14.3095 6.99867 14.3095C3.20717 14.3095 0 11.137 0 7.06804ZM0 15.0673H2.17191C2.17191 17.8609 4.3785 20.0675 6.99867 20.0675C9.61883 20.0675 11.8254 17.8609 11.8254 15.0673H13.9973C13.9973 19.0669 10.7902 22.2394 6.99867 22.2394C3.20717 22.2394 0 19.0669 0 15.0673ZM11.8281 7.06804C11.8281 4.3785 9.58681 2.17191 7.00133 2.17191C4.41586 2.17191 2.17191 4.3785 2.17191 7.06804C2.17191 9.93101 4.3785 12.1376 6.99867 12.1376C9.61883 12.1376 11.8254 9.93101 11.8254 7.06804H11.8281Z" fill="url(#nav-logo-degradado)" />
+      </g>
     </svg>
+    <span class="visually-hidden">Gabriela Marante, Product Designer</span>
   </a>
 
   <ul class="nav__links">
     {
-      enlacesBarra.map((e) => (
-        <li>
-          <a href={e.href} aria-current={esActual(e.href) ? 'page' : undefined}>
-            {e.texto}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-
-  <button
-    class="nav__menu"
-    type="button"
-    aria-label="Abrir menú"
-    aria-expanded="false"
-    aria-controls={menuId}
-    data-menu-open
-  >
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-      <path d="M14.25 12H1.75" stroke="currentColor" stroke-linecap="round"></path>
-      <path d="M14.25 8H1.75" stroke="currentColor" stroke-linecap="round"></path>
-      <path d="M14.25 4H1.75" stroke="currentColor" stroke-linecap="round"></path>
-    </svg>
-  </button>
-</nav>
-
-<div class="menu" id={menuId} hidden>
-  <div class="menu__bar">
-    <button class="menu__close" type="button" aria-label="Cerrar menú" data-menu-close>
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-        <path d="M14.25 12H1.75" stroke="currentColor" stroke-linecap="round"></path>
-        <path d="M14.25 8H1.75" stroke="currentColor" stroke-linecap="round"></path>
-        <path d="M14.25 4H1.75" stroke="currentColor" stroke-linecap="round"></path>
-      </svg>
-    </button>
-  </div>
-
-  <ul class="menu__list">
-    {
       enlaces.map((e) => (
         <li>
-          <a href={e.href} aria-current={esActual(e.href) ? 'page' : undefined}>
+          <a
+            href={e.href}
+            aria-current={esActual(e.href) ? 'page' : undefined}
+            data-contact-open={e.abre ? '' : undefined}
+          >
             {e.texto}
           </a>
         </li>
       ))
     }
   </ul>
-</div>
+</nav>
 
 <style>
   .nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--radius);
-    background-color: var(--color-brand);
-    color: var(--color-on-dark);
+    gap: var(--space-3);
+    color: var(--color-ink);
+  }
+
+  /* Logo: la g en un cuadrado del mismo alto que las pestañas. Al pasar
+     por encima, el trazo de la g se llena con el degradado de las
+     columnas del footer (rosa, magenta, índigo y gris oscuro). Solo en
+     hover: es una segunda copia de la g, con el degradado, que aparece
+     encima de la negra. */
+  .nav__brand {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--color-ink);
+    text-decoration: none;
   }
 
   .nav__logo {
-    display: block;
-    color: inherit;
+    width: 100%;
+    height: 100%;
   }
 
-  .nav__logo svg {
-    display: block;
-    width: 14px;
-    height: 22.239px;
+  .nav__logo-color {
+    opacity: 0;
+    transition: opacity 320ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav__brand:hover .nav__logo-color {
+      opacity: 1;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .nav__brand {
+      width: 44px;
+      height: 44px;
+    }
   }
 
   .nav__links {
-    display: none;
-    gap: var(--space-4);
-    align-items: center;
+    display: flex;
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* Pestañas cuadradas, como un píxel: fondo gris claro que, al pasar por encima, se
+     oscurece un poco y se ensancha. La página actual va en negro. */
   .nav__links a {
-    color: inherit;
-    font-size: var(--text-body);
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 0;
+    background-color: rgb(228 228 224 / 0.62);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
     font-weight: var(--weight-medium);
     text-decoration: none;
     white-space: nowrap;
+    transition:
+      background-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      padding 200ms cubic-bezier(0.19, 1, 0.22, 1);
   }
 
-  .nav__links a:hover,
-  .nav__links a:focus-visible,
-  .nav__links a[aria-current='page'],
-  .menu__list a[aria-current='page'] {
-    text-decoration: underline;
-  }
-
-  .nav__menu,
-  .menu__close {
-    display: inline-flex;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-  }
-
-  .nav__menu svg,
-  .menu__close svg {
-    display: block;
-    width: 16px;
-    height: 16px;
-  }
-
-  /* Los botones de icono no tenían estado: sin esto no hay forma de
-     saber que responden ni de ver dónde está el foco del teclado. */
-  .nav__menu,
-  .menu__close {
-    border-radius: 2px;
-    opacity: 1;
-    transition: opacity var(--transition-state);
-  }
-
-  .nav__menu:hover,
-  .menu__close:hover {
-    opacity: 0.7;
-  }
-
-  /* Menú desplegable: ocupa la pantalla entera en azul de marca.
-     El padding de 16px replica el del frame de Figma, de forma que la
-     hamburguesa cae exactamente donde estaba con el menú cerrado. */
-  .menu {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    padding: var(--space-2);
-    background-color: var(--color-brand);
+  .nav__links a[aria-current='page'] {
+    background-color: rgb(21 21 21 / 0.9);
     color: var(--color-on-dark);
   }
 
-  .menu[hidden] {
-    display: none;
+  @media (hover: hover) and (pointer: fine) {
+    .nav__links a:hover {
+      padding: 0 18px;
+      background-color: rgb(214 214 209 / 0.8);
+    }
+
+    .nav__links a[aria-current='page']:hover {
+      background-color: var(--color-ink);
+    }
   }
 
-  .menu__bar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding: var(--space-1) var(--space-2);
-  }
-
-  .menu__list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    margin: 0;
-    padding: 60px var(--space-2);
-    list-style: none;
-  }
-
-  .menu__list a {
-    display: block;
-    color: inherit;
-    font-size: var(--text-lg);
-    font-weight: var(--weight-regular);
-    line-height: 24px;
-    text-decoration: none;
-  }
-
-  .menu__list a:hover,
-  .menu__list a:focus-visible {
-    text-decoration: underline;
-  }
-
-  /* A partir de tablet se ven los enlaces, y ni la hamburguesa ni el
-     desplegable tienen sentido. */
+  /* Desde tablet, a tamaño completo (44px de alto). */
   @media (min-width: 768px) {
-    .nav__links {
-      display: flex;
+    .nav__links a {
+      height: 44px;
+      padding: 0 18px;
+      font-size: var(--text-body);
     }
+  }
 
-    .nav__menu,
-    .menu {
-      display: none;
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    .nav__links a:hover {
+      padding: 0 22px;
     }
+  }
+
+  .nav__links a:focus-visible {
+    background-color: rgb(214 214 209 / 0.8);
   }
 </style>
-
-<script>
-  /* Con navegación por cliente los scripts de módulo se ejecutan una
-     sola vez, así que nada puede quedarse guardando referencias a
-     elementos concretos: al cambiar de página serían nodos muertos.
-     Todo se resuelve por delegación, consultando el DOM al vuelo. */
-  const partes = () => ({
-    abrir: document.querySelector<HTMLButtonElement>('[data-menu-open]'),
-    cerrar: document.querySelector<HTMLButtonElement>('[data-menu-close]'),
-    menu: document.getElementById('menu-movil'),
-  });
-
-  const alternar = (abierto: boolean) => {
-    const { abrir, cerrar, menu } = partes();
-    if (!abrir || !cerrar || !menu) return;
-
-    menu.hidden = !abierto;
-    abrir.setAttribute('aria-expanded', String(abierto));
-    (abierto ? cerrar : abrir).focus();
-  };
-
-  document.addEventListener('click', (evento) => {
-    const destino = evento.target as HTMLElement | null;
-    if (!destino?.closest) return;
-
-    if (destino.closest('[data-menu-open]')) alternar(true);
-    else if (destino.closest('[data-menu-close]')) alternar(false);
-    /* Los enlaces del menú llevan a anclas o a otras páginas: en ambos
-       casos el desplegable sobra una vez pulsado. */
-    else if (destino.closest('#menu-movil a')) alternar(false);
-  });
-
-  document.addEventListener('keydown', (evento) => {
-    const { menu } = partes();
-    if (evento.key === 'Escape' && menu && !menu.hidden) alternar(false);
-  });
-
-  /* Si la ventana crece hasta tablet con el menú abierto, se cierra:
-     ahí los enlaces ya están en la barra. */
-  const escritorio = window.matchMedia('(min-width: 768px)');
-  const sincronizar = () => {
-    const { menu } = partes();
-    if (escritorio.matches && menu && !menu.hidden) alternar(false);
-  };
-
-  escritorio.addEventListener('change', sincronizar);
-  window.addEventListener('resize', sincronizar, { passive: true });
-</script>

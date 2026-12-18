@@ -2,9 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
-import BackToTop from '../../components/BackToTop.astro';
-import OtherProjects from '../../components/project/OtherProjects.astro';
+import MoreProjects from '../../components/project/MoreProjects.astro';
 
 import logoBubbla from '../../assets/projects/bubbla/logo-bubbla.webp';
 import logoOppo from '../../assets/projects/bubbla/logo-oppo.webp';
@@ -22,7 +20,7 @@ const medio = '(min-width: 1200px) 660px, (min-width: 768px) calc(100vw - 80px),
   <div class="shell" id="top">
     <SiteNav />
 
-    <main class="main">
+    <main class="main" data-scroll-suave>
       {/* El título es un lockup de dos logotipos, no texto. El h1 va
           oculto para que la página tenga encabezado real. */}
       <h1 class="visually-hidden">BUBBLA × OPPO</h1>
@@ -73,17 +71,10 @@ const medio = '(min-width: 1200px) 660px, (min-width: 768px) calc(100vw - 80px),
         </div>
       </section>
 
-      <OtherProjects current="bubbla-x-oppo" />
+
+      <MoreProjects current="bubbla-x-oppo" />
     </main>
 
-    <div class="page__end">
-      <BackToTop />
-      <SiteFooter
-        role="Product Designer"
-        email="marante.g.fagun@gmail.com"
-        location="Based in Madrid, Spain."
-      />
-    </div>
   </div>
 </Layout>
 
@@ -192,13 +183,12 @@ const medio = '(min-width: 1200px) 660px, (min-width: 768px) calc(100vw - 80px),
   .awards__title {
     margin: 0;
     width: 100%;
-    color: var(--color-brand);
-    font-family: var(--font-display);
-    font-size: var(--text-section);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-default);
+    color: var(--color-ink);
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+    font-weight: var(--weight-medium);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     text-align: center;
-    text-transform: uppercase;
   }
 
   .awards__text {

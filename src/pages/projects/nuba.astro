@@ -2,11 +2,9 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
-import BackToTop from '../../components/BackToTop.astro';
+import MoreProjects from '../../components/project/MoreProjects.astro';
 import StatCard from '../../components/project/StatCard.astro';
 import StepTitle from '../../components/project/StepTitle.astro';
-import OtherProjects from '../../components/project/OtherProjects.astro';
 
 import hero from '../../assets/projects/nuba/hero.png';
 import research from '../../assets/projects/nuba/research.webp';
@@ -45,7 +43,7 @@ const paraMedico = [
   <div class="shell" id="top">
     <SiteNav />
 
-    <main class="main">
+    <main class="main" data-scroll-suave>
       <header class="intro">
         <div class="intro__heading">
           <h1 class="intro__title">Nuba</h1>
@@ -276,17 +274,10 @@ const paraMedico = [
 
       <p class="credits">*Credits to Nuria Berruezo for being my partner in this project.</p>
 
-      <OtherProjects current="nuba" />
+
+      <MoreProjects current="nuba" />
     </main>
 
-    <div class="page__end">
-      <BackToTop />
-      <SiteFooter
-        role="Product Designer"
-        email="marante.g.fagun@gmail.com"
-        location="Based in Madrid, Spain."
-      />
-    </div>
   </div>
 </Layout>
 
@@ -315,8 +306,9 @@ const paraMedico = [
     margin: 0;
     color: var(--color-ink);
     font-size: var(--text-title);
-    font-weight: var(--weight-regular);
-    line-height: 1.2;
+    font-weight: var(--weight-medium);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
   }
 
   .intro__subtitle {
@@ -341,12 +333,11 @@ const paraMedico = [
 
   .section__title {
     margin: 0;
-    color: var(--color-brand);
-    font-family: var(--font-display);
-    font-size: var(--text-section);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-default);
-    text-transform: uppercase;
+    color: var(--color-ink);
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+    font-weight: var(--weight-medium);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
   .prose {
@@ -473,7 +464,7 @@ const paraMedico = [
   .benefits li {
     display: flex;
     gap: var(--space-3);
-    align-items: flex-start;
+    align-items: center;
     padding: var(--space-2) var(--space-3);
     border: 1px dashed rgb(62 29 255 / 0.3);
     border-radius: var(--radius-lg);
@@ -622,6 +613,183 @@ const paraMedico = [
 
     .shot {
       width: 735px;
+    }
+  }
+
+  /* ---------- Rejilla de 12 columnas (escritorio) ----------
+     Igual que en Data Integration Flows: textos y capturas ocupan 7
+     columnas, a la izquierda o, en los bloques --end, a la derecha. */
+  @media (min-width: 900px) {
+    .section,
+    .solution__intro,
+    .flow {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-3);
+      align-items: start;
+    }
+
+    .section > :global(*),
+    .solution__intro > :global(*),
+    .flow > :global(*) {
+      grid-column: 1 / -1;
+    }
+
+    .section__title,
+    .prose,
+    .credits,
+    .shot {
+      grid-column: 1 / span 7;
+    }
+
+    .section--end .section__title,
+    .section--end .prose,
+    .flow--end > :global(*),
+    .flow--end .shot,
+    .flow--end .prose {
+      grid-column: 6 / -1;
+    }
+
+    .prose--why,
+    .prose--care,
+    .section__title--care,
+    .prose--flow,
+    .prose--clip,
+    .prose--storage,
+    .solution__intro {
+      max-width: none;
+    }
+
+    .shot {
+      width: auto;
+    }
+  }
+
+  /* Todas las cajas de beneficios miden lo mismo en las dos columnas:
+     el alto de dos líneas de texto. El número queda centrado con el
+     texto tenga una línea o dos. */
+  @media (min-width: 768px) {
+    .benefits li {
+      min-height: calc(2lh + 2 * var(--space-2) + 4px);
+    }
+  }
+
+  /* Las tarjetas de dato mantienen su composición 2 + 1 (dos arriba y
+     la tercera debajo, a la derecha), pero encajan en las mismas 7
+     columnas de la derecha que el texto de "Why primary care?": la caja
+     empieza donde empieza la columna 6. El texto se ajusta a ese
+     tamaño. */
+  @media (min-width: 900px) {
+    .stats {
+      --columna: calc((100% - 11 * var(--space-3)) / 12);
+
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin-left: calc(5 * (var(--columna) + var(--space-3)));
+    }
+
+    .stats > :global(*) {
+      flex: none;
+      aspect-ratio: 400.412 / 325.026;
+    }
+
+    .stats > :global(:nth-child(3)) {
+      grid-column: 2;
+    }
+
+    .stats :global(.stat .stat__label) {
+      font-size: min(2.47cqw, var(--text-md));
+    }
+
+    .stats :global(.stat .stat__figure) {
+      font-size: min(4.94cqw, 2rem);
+      line-height: 1.15;
+    }
+  }
+
+  /* Hover de las tarjetas de dato, como en Serina Orb: suben un poco y
+     ganan sombra. La morada además "respira": su degradado se desplaza
+     despacio solo mientras el cursor está encima, y se queda donde
+     estaba al salir, sin saltos. */
+  .stats > :global(*) {
+    transition:
+      translate var(--transition-state),
+      filter var(--transition-state);
+  }
+
+  /* Ola de color: cuatro manchas suaves (lila, azul, rosa y lila claro)
+     sobre un fondo casi blanco. Cada una recorre su propia curva, con
+     desfases distintos, así que los colores se mezclan y ondulan en vez
+     de desplazarse en diagonal. Los tonos son claros para que el texto
+     negro se lea siempre. */
+  .stats :global(.stat--gradient) {
+    background-color: #f4f1fd;
+    background-image:
+      radial-gradient(closest-side, #c2b6ff, transparent 60%),
+      radial-gradient(closest-side, #a8c3ff, transparent 60%),
+      radial-gradient(closest-side, #f4bfe9, transparent 60%),
+      radial-gradient(closest-side, #ded6ff, transparent 65%);
+    background-repeat: no-repeat;
+    background-size:
+      200% 200%,
+      180% 190%,
+      170% 180%,
+      220% 220%;
+    background-position:
+      0% 0%,
+      100% 0%,
+      100% 100%,
+      0% 100%;
+    animation: ola-degradado 7s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+
+  @keyframes ola-degradado {
+    25% {
+      background-position:
+        60% 20%,
+        70% 80%,
+        20% 90%,
+        10% 30%;
+    }
+
+    50% {
+      background-position:
+        100% 70%,
+        10% 100%,
+        0% 30%,
+        60% 0%;
+    }
+
+    75% {
+      background-position:
+        40% 100%,
+        0% 20%,
+        70% 0%,
+        100% 60%;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .stats > :global(*:hover) {
+      z-index: 1;
+      translate: 0 -4px;
+      filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.12));
+    }
+
+    .stats :global(.stat--gradient:hover) {
+      animation-play-state: running;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stats > :global(*:hover) {
+      translate: none;
+    }
+
+    .stats :global(.stat--gradient) {
+      animation: none;
     }
   }
 </style>

@@ -2,6 +2,11 @@
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
+import ContactOverlay from '../components/ContactOverlay.astro';
+import BackToTop from '../components/BackToTop.astro';
+import SquareCursor from '../components/SquareCursor.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
+import PageLoader from '../components/PageLoader.astro';
 
 interface Props {
   title?: string;
@@ -51,13 +56,17 @@ const previsualizacion = new URL(image ?? '/og/portada.jpg', Astro.site);
     <meta name="twitter:image" content={previsualizacion} />
     <ClientRouter />
     <Font cssVariable="--font-plus-jakarta-sans" preload />
-    <Font cssVariable="--font-epilogue" preload />
   </head>
   <body>
     <slot />
+    <ContactOverlay />
+    <BackToTop />
+    <SquareCursor />
+    <ScrollReveal />
+    <PageLoader />
 
     <div class="cursor" data-cursor aria-hidden="true">
-      VIEW
+      View
       <svg viewBox="0 0 12 12" fill="none">
         <path
           d="M3 9L9 3M9 3H4.5M9 3V7.5"

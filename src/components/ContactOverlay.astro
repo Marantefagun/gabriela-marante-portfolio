@@ -1,0 +1,206 @@
+---
+/* Ventana de contacto: la pestaña Contact abre el footer a pantalla
+   completa con un clic. Las mismas columnas de degradado suben en ola
+   de izquierda a derecha y luego aparece el texto. Es un <dialog>, así
+   que Escape lo cierra y el foco queda dentro. Sin JS el enlace sigue llevando a la
+   página /contact. */
+import FooterContent from './FooterContent.astro';
+---
+
+<dialog class="co" data-co aria-label="Contact">
+  <div class="co__cols" aria-hidden="true">
+    {Array.from({ length: 10 }, (_, i) => <span class="columna co__col" style={`--i:${i}`} />)}
+  </div>
+  <button class="co__close" type="button" data-co-close>
+    Close
+    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+      <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+      ></path>
+    </svg>
+  </button>
+  <FooterContent />
+</dialog>
+
+<style>
+  .co {
+    width: 100vw;
+    max-width: none;
+    height: 100svh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--color-bg);
+    color: #fff;
+    overflow: hidden auto;
+  }
+
+  .co__cols {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Altura final de cada columna: una ola suave entre -20% y 0%. */
+  .co__col {
+    flex: 1;
+    transform: translateY(calc(-20svh + 20svh * (0.5 + 0.5 * sin(var(--i) * 0.56rad + 0.6rad))));
+  }
+
+  .co__col + .co__col {
+    margin-left: -1px;
+  }
+
+  .co :global(.fc) {
+    position: relative;
+    min-height: 100%;
+    padding-top: 34svh;
+  }
+
+  @media (max-width: 767px) {
+    .co__col:nth-child(n + 7) {
+      display: none;
+    }
+  }
+
+  .co::backdrop {
+    background: transparent;
+  }
+
+  .co__close {
+    position: absolute;
+    z-index: 2;
+    top: var(--space-page);
+    right: var(--space-page);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 0;
+    background-color: rgb(255 255 255 / 0.16);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    transition: background-color 200ms ease;
+  }
+
+  .co__close svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .co__close:hover {
+    background-color: rgb(255 255 255 / 0.28);
+  }
+
+  @media (min-width: 768px) {
+    .co__close {
+      height: 44px;
+      padding: 0 18px;
+    }
+  }
+</style>
+
+<script>
+  const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const abrir = (dlg: HTMLDialogElement) => {
+    dlg.showModal();
+    document.documentElement.setAttribute('data-sq-claro', '');
+    if (reducido()) return;
+    /* Las columnas suben en ola, de izquierda a derecha. */
+    dlg.querySelectorAll<HTMLElement>('.co__col').forEach((col, i) => {
+      col.animate([{ translate: '0 100svh' }, { translate: '0 0' }], {
+        duration: 900,
+        delay: i * 45,
+        easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+        fill: 'backwards',
+      });
+    });
+    const contenido = dlg.querySelector<HTMLElement>('.fc');
+    contenido?.animate(
+      [
+        { opacity: 0, transform: 'translateY(40px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 600, delay: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
+    );
+  };
+
+  const cerrar = (dlg: HTMLDialogElement) => {
+    const fin = () => {
+      dlg.close();
+    };
+    if (reducido()) return fin();
+    const cols = Array.from(dlg.querySelectorAll<HTMLElement>('.co__col'));
+    dlg.querySelector<HTMLElement>('.fc')?.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 200,
+      fill: 'forwards',
+    });
+    const anims = cols.map((col, i) =>
+      col.animate([{ translate: '0 0' }, { translate: '0 100svh' }], {
+        duration: 600,
+        delay: (cols.length - 1 - i) * 30,
+        easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+        fill: 'forwards',
+      }),
+    );
+    const fade = dlg.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 200,
+      delay: 600 + cols.length * 30,
+      fill: 'forwards',
+    });
+    const a = fade;
+    a.onfinish = () => {
+      fin();
+      dlg.getAnimations({ subtree: true }).forEach((x) => x.cancel());
+      anims.length = 0;
+    };
+  };
+
+  /* Escuchadores delegados: se registran una sola vez y valen para
+     cualquier página tras navegar por cliente. */
+  document.addEventListener(
+    'click',
+    (e) => {
+      const objetivo = e.target as Element | null;
+      const dlg = document.querySelector<HTMLDialogElement>('[data-co]');
+      if (!dlg || !objetivo) return;
+
+      const enlace = objetivo.closest('a[data-contact-open]');
+      if (enlace) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e as MouseEvent).button !== 0) return;
+        e.preventDefault();
+        abrir(dlg);
+        return;
+      }
+
+      if (objetivo.closest('[data-co-close]')) cerrar(dlg);
+    },
+    true,
+  );
+
+  /* Escape: se anima igual que el botón de cerrar. */
+  document.addEventListener('cancel', (e) => {
+    const dlg = e.target as HTMLDialogElement;
+    if (!dlg.matches?.('[data-co]')) return;
+    e.preventDefault();
+    cerrar(dlg);
+  }, true);
+
+  document.addEventListener(
+    'close',
+    (e) => {
+      if ((e.target as Element).matches?.('[data-co]') && !document.querySelector('[data-bf]'))
+        document.documentElement.removeAttribute('data-sq-claro');
+      else if ((e.target as Element).matches?.('[data-co]'))
+        window.dispatchEvent(new Event('scroll'));
+    },
+    true,
+  );
+</script>

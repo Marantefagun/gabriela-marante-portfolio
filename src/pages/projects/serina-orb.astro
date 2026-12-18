@@ -2,11 +2,9 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
-import BackToTop from '../../components/BackToTop.astro';
+import MoreProjects from '../../components/project/MoreProjects.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
 import StatCard from '../../components/project/StatCard.astro';
-import OtherProjects from '../../components/project/OtherProjects.astro';
 
 import heroVr from '../../assets/projects/serina-orb/hero-vr.webp';
 import heroSpace from '../../assets/projects/serina-orb/hero-space.webp';
@@ -34,7 +32,7 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
   <div class="shell" id="top">
     <SiteNav />
 
-    <main class="main">
+    <main class="main" data-scroll-suave>
       <header class="intro">
         <div class="intro__heading">
           <h1 class="intro__title">Serina Orb</h1>
@@ -92,12 +90,12 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
 
         <div class="stats">
           <div class="stats__item stats__item--1">
-            <StatCard label="Active AR users" figure="1.73 billion by 2025." />
+            <StatCard label="Active AR users" figure="1.14 billion by 2027." />
           </div>
           <div class="stats__item stats__item--2">
             <StatCard
               label="In healthcare alone, market is expected to reach"
-              figure="$10.82 billion by 2025."
+              figure="$9.8 billion by 2027."
               tone="gradient"
             />
           </div>
@@ -276,17 +274,10 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
         </div>
       </section>
 
-      <OtherProjects current="serina-orb" />
+
+      <MoreProjects current="serina-orb" />
     </main>
 
-    <div class="page__end">
-      <BackToTop />
-      <SiteFooter
-        role="Product Designer"
-        email="marante.g.fagun@gmail.com"
-        location="Based in Madrid, Spain."
-      />
-    </div>
   </div>
 </Layout>
 
@@ -315,8 +306,9 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
     margin: 0;
     color: var(--color-ink);
     font-size: var(--text-title);
-    font-weight: var(--weight-regular);
-    line-height: 1.2;
+    font-weight: var(--weight-medium);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
   }
 
   .intro__subtitle {
@@ -342,12 +334,11 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
 
   .section__title {
     margin: 0;
-    color: var(--color-brand);
-    font-family: var(--font-display);
-    font-size: var(--text-section);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-default);
-    text-transform: uppercase;
+    color: var(--color-ink);
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+    font-weight: var(--weight-medium);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
   .prose {
@@ -429,7 +420,6 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
     list-style: none;
 
     /* Aquí el círculo del número es negro, no azul de marca. */
-    --process-step-bg: rgb(0 0 0 / 0.81);
   }
 
   .value > li:nth-child(1) {
@@ -531,6 +521,13 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
       position: absolute;
     }
 
+    /* La primera tarjeta cuelga un 12.56 % del alto por debajo de la
+       caja (661/1200 del ancho, unos 7 %). Este margen la separa del
+       banner siguiente: solo se solapan las tarjetas entre sí. */
+    .stats {
+      margin-bottom: calc(7% + var(--space-4));
+    }
+
     .stats__item--1 {
       bottom: -12.56%;
       left: 6%;
@@ -587,6 +584,42 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
 
     .value {
       grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* ---------- Rejilla de 12 columnas (escritorio) ----------
+     Igual que en Data Integration Flows: los textos ocupan siempre 7
+     columnas, a la izquierda o, en las secciones --end, a la derecha. */
+  @media (min-width: 900px) {
+    .section {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-3);
+      align-items: start;
+    }
+
+    .section > :global(*) {
+      grid-column: 1 / -1;
+    }
+
+    .section__title,
+    .prose {
+      grid-column: 1 / span 7;
+    }
+
+    .section--end .section__title,
+    .section--end .prose {
+      grid-column: 6 / -1;
+    }
+
+    .section--overview,
+    .prose--healthcare,
+    .prose--spatial,
+    .prose--vitals,
+    .section__title--narrow,
+    .prose--solution,
+    .prose--monitoring {
+      max-width: none;
     }
   }
 </style>

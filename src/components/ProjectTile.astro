@@ -1,0 +1,210 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../data/projects';
+
+/* Tarjeta de proyecto de la home: panel oscuro con la imagen dentro y,
+   debajo, el nombre a la izquierda y las etiquetas apiladas a la
+   derecha. Toda la tarjeta es el enlace. */
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  title: string;
+  slug: string;
+  /* Posición en la lista, se pinta como "01", "02"... */
+  index: number;
+  /* La destacada ocupa las dos columnas en escritorio. */
+  feature?: boolean;
+  badge?: ImageMetadata;
+  badgeAlt?: string;
+}
+
+const { image, alt, title, slug, index, feature = false, badge, badgeAlt = '' } = Astro.props;
+
+const proyecto = projects.find((p) => p.slug === slug);
+const href = proyecto?.published ? `/projects/${proyecto.slug}` : undefined;
+const Tag = href ? 'a' : 'div';
+const numero = String(index).padStart(2, '0');
+
+const sizes = feature
+  ? '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)'
+  : '(min-width: 1200px) calc((100vw - 88px) / 2), (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)';
+---
+
+<Tag
+  class:list={['tile', feature && 'tile--feature']}
+  href={href}
+  data-reveal
+  style={`--reveal-delay:${index % 2 === 0 ? 120 : 0}ms`}
+>
+  <div class="tile__media" data-cursor-zona={href ? '' : undefined}>
+    <Image
+      class="tile__image"
+      src={image}
+      alt={alt}
+      widths={[400, 800, 1200, 1600, 2400]}
+      sizes={sizes}
+    />
+    {
+      badge && (
+        <div class="tile__badge">
+          <Image class="tile__badge-image" src={badge} alt={badgeAlt} width={171} height={171} />
+        </div>
+      )
+    }
+  </div>
+
+  <div class="tile__info">
+    <span class="tile__number" aria-hidden="true">{numero}</span>
+    <h3 class="tile__title">{title}</h3>
+    {
+      href && (
+        <svg class="tile__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path
+            d="M4 12h15m0 0-6-6m6 6-6 6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      )
+    }
+  </div>
+</Tag>
+
+<style>
+  /* Tarjeta limpia: la imagen sola y, debajo, número, nombre y flecha. */
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .tile--feature {
+    grid-column: 1 / -1;
+  }
+
+  .tile__media {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .tile--feature .tile__media {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  .tile__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Entrada al hacer scroll: la tarjeta sube y la imagen se destapa
+     de abajo arriba. El estado "pending" solo lo pone el script, y
+     solo a lo que aún no se ve, así que sin JS no se oculta nada. */
+  .tile[data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .tile[data-reveal='pending'] .tile__media {
+    clip-path: inset(18% 0 0 0);
+  }
+
+  .tile[data-reveal='in'] {
+    transition:
+      opacity 900ms ease var(--reveal-delay, 0ms),
+      transform 1100ms cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms);
+  }
+
+  .tile[data-reveal='in'] .tile__media {
+    transition: clip-path 1200ms cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms);
+  }
+
+  a.tile:hover .tile__image,
+  a.tile:focus-visible .tile__image {
+    transform: scale(1.03);
+  }
+
+  /* Sobre la imagen sigue el cursor VIEW; en el pie, el puntero normal. */
+  @media (hover: hover) {
+    a.tile .tile__media {
+      cursor: none;
+    }
+  }
+
+  /* Sello del premio: recorte exacto del original cuadrado. */
+  .tile__badge {
+    position: relative;
+    width: 148px;
+    height: 74px;
+    margin: var(--space-3);
+    background-color: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .tile__badge-image {
+    position: absolute;
+    top: -64.84%;
+    left: -7.46%;
+    width: 115.24%;
+    height: 230.07%;
+    max-width: none;
+  }
+
+  .tile__info {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .tile__number {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tile__title {
+    margin: 0;
+    font-size: clamp(1.375rem, 2.2vw, 2rem);
+    font-weight: var(--weight-regular);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    transition: color var(--transition-state);
+  }
+
+  /* La flecha aparece al pasar por encima, deslizándose desde la izquierda. */
+  .tile__arrow {
+    align-self: center;
+    width: clamp(1.25rem, 2vw, 1.75rem);
+    height: auto;
+    color: var(--color-muted);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      opacity var(--transition-state),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  a.tile:hover .tile__arrow,
+  a.tile:focus-visible .tile__arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* En táctil no hay hover: la flecha se queda visible. */
+  @media not all and (hover: hover) {
+    .tile__arrow {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

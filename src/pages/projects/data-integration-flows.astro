@@ -2,12 +2,10 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
-import BackToTop from '../../components/BackToTop.astro';
+import MoreProjects from '../../components/project/MoreProjects.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
 import StepTitle from '../../components/project/StepTitle.astro';
 import IntegrationCard from '../../components/project/IntegrationCard.astro';
-import OtherProjects from '../../components/project/OtherProjects.astro';
 
 import hero from '../../assets/projects/data-integration/hero.webp';
 import desired from '../../assets/projects/data-integration/desired.webp';
@@ -44,7 +42,7 @@ const integraciones = [
   <div class="shell" id="top">
     <SiteNav />
 
-    <main class="main">
+    <main class="main" data-scroll-suave>
       <header class="intro">
         <div class="intro__heading">
           <h1 class="intro__title">Data Integration Flows</h1>
@@ -273,7 +271,7 @@ const integraciones = [
           class="figure"
           src={wireframes}
           alt="Muestra de los componentes de interfaz diseñados para el nuevo flujo de integraciones."
-          widths={[400, 800, 1216]}
+          widths={[400, 800, 1216, 1800, 2432]}
           sizes={ancho}
         />
       </section>
@@ -301,17 +299,10 @@ const integraciones = [
         </ul>
       </section>
 
-      <OtherProjects current="data-integration-flows" />
+
+      <MoreProjects current="data-integration-flows" />
     </main>
 
-    <div class="page__end">
-      <BackToTop />
-      <SiteFooter
-        role="Product Designer"
-        email="marante.g.fagun@gmail.com"
-        location="Based in Madrid, Spain."
-      />
-    </div>
   </div>
 </Layout>
 
@@ -340,8 +331,9 @@ const integraciones = [
     margin: 0;
     color: var(--color-ink);
     font-size: var(--text-title);
-    font-weight: var(--weight-regular);
-    line-height: 1.2;
+    font-weight: var(--weight-medium);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
   }
 
   .intro__subtitle {
@@ -374,12 +366,11 @@ const integraciones = [
 
   .section__title {
     margin: 0;
-    color: var(--color-brand);
-    font-family: var(--font-display);
-    font-size: var(--text-section);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-default);
-    text-transform: uppercase;
+    color: var(--color-ink);
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+    font-weight: var(--weight-medium);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
   .prose {
@@ -594,6 +585,62 @@ const integraciones = [
     .integrations {
       width: 642px;
       height: 452px;
+    }
+  }
+  /* ============================================================
+     Rejilla de 12 columnas (desde 900px)
+     Todo se alinea a las mismas líneas que la portada: los textos
+     ocupan siempre 7 columnas, a la izquierda (1–7) o a la derecha
+     (6–12), y las imágenes que no van a todo el ancho también caen en
+     esas 7 columnas. Así todos los bloques de texto miden lo mismo.
+     ============================================================ */
+
+  @media (min-width: 900px) {
+    .section,
+    .flow__block {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-3);
+      row-gap: var(--space-3);
+    }
+
+    /* :global para alcanzar también la raíz de componentes hijos
+       (StepTitle, tarjetas). */
+    .section > :global(*),
+    .flow__block > :global(*) {
+      grid-column: 1 / -1;
+    }
+
+    .section__title,
+    .prose,
+    .wire__heading,
+    .integrations {
+      grid-column: 1 / span 7;
+    }
+
+    .section--end .section__title,
+    .section--end .prose {
+      grid-column: 6 / -1;
+    }
+
+    .section__title--end {
+      text-align: left;
+    }
+
+    .prose--problem,
+    .prose--role,
+    .prose--why,
+    .prose--impact {
+      max-width: none;
+    }
+
+    .integrations {
+      width: auto;
+      height: 452px;
+    }
+
+    .note--end {
+      justify-self: end;
     }
   }
 </style>

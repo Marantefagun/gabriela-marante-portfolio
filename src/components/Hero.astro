@@ -1,54 +1,209 @@
 ---
+/* Hero de la home: titular grande alineado a la izquierda. El titular
+   llega por el slot para poder marcar en azul de marca las palabras
+   clave con <em>. Debajo, el párrafo de presentación a la izquierda y
+   el enlace de contacto a la derecha. */
 interface Props {
-  headline: string;
   lead: string;
+  cta?: { href: string; label: string };
 }
 
-const { headline, lead } = Astro.props;
+const { lead, cta } = Astro.props;
+
+/* El titular se parte en palabras para que entren una a una. Se hace
+   aquí, en el servidor, para no tener parpadeos: las etiquetas (<em>)
+   se respetan y solo se trocea el texto que hay entre ellas. */
+const titular = await Astro.slots.render('default');
+let n = 0;
+const titularPartido = titular
+  .split(/(<[^>]+>)/)
+  .map((trozo) =>
+    trozo.startsWith('<')
+      ? trozo
+      : trozo.replace(/[^\s]+/g, (palabra) => {
+          const i = n++;
+          return `<span class="w"><span class="w__i" style="--i:${i}">${palabra}</span></span>`;
+        }),
+  )
+  .join('');
+
+/* El párrafo también va por palabras: se van entintando al hacer
+   scroll. --p es la posición relativa de cada una (0 a 1). */
+const palabras = lead.split(/\s+/);
 ---
 
 <header class="hero">
-  <div class="spot" data-spot>
-    <h1 class="hero__headline">{headline}</h1>
-    <p class="hero__headline spot__brillo" aria-hidden="true">{headline}</p>
-  </div>
 
-  <div class="spot" data-spot>
-    <p class="hero__lead">{lead}</p>
-    <p class="hero__lead spot__brillo" aria-hidden="true">{lead}</p>
+  <h1 class="hero__headline" set:html={titularPartido} />
+
+  <div class="hero__row hero__foot">
+    <p class="hero__lead">
+      {
+        palabras.map((p, i) => (
+          <>
+            <span class="lw" style={`--p:${(i / palabras.length).toFixed(3)}`}>{p}</span>{' '}
+          </>
+        ))
+      }
+    </p>
+    {
+      cta && (
+        <a class="hero__cta" href={cta.href}>
+          {cta.label}
+          <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false">
+            <path
+              d="M3 9L9 3M9 3H4.5M9 3V7.5"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      )
+    }
   </div>
 </header>
 
 <style>
   .hero {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-hero);
-    min-height: var(--hero-min);
+    gap: clamp(3rem, 8vw, 7rem);
+  }
+
+  /* Desde tablet el hero ocupa la mayor parte de la primera pantalla:
+     titular arriba, párrafo abajo y aire de sobra entre ambos. */
+  @media (min-width: 768px) {
+    .hero {
+      justify-content: space-between;
+      min-height: min(60svh, 600px);
+    }
+  }
+
+  .hero__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
   }
 
   .hero__headline {
     margin: 0;
+    max-width: 20ch;
     color: var(--color-ink);
-    max-width: var(--hero-headline-max);
-    font-size: var(--text-display);
+    font-size: clamp(2.25rem, 6vw, 6rem);
     font-weight: var(--weight-medium);
-    line-height: var(--leading-default);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  /* Las palabras clave van en el mismo azul que la marca. */
+  .hero__headline :global(em) {
+    color: var(--color-brand);
+    font-style: normal;
   }
 
   .hero__lead {
     margin: 0;
-    color: var(--color-muted);
-    max-width: var(--hero-lead-max);
-    font-size: var(--text-lead);
-    font-weight: var(--weight-light);
-    line-height: var(--leading-lead);
+    max-width: 44rem;
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: var(--weight-regular);
+    line-height: 1.5;
   }
 
-  /* El color del brillo se fija aquí, no en la utilidad global: los
-     estilos con ámbito del componente tienen el mismo peso y van
-     después, así que ganarían. */
-  .spot__brillo {
-    color: var(--color-spot);
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--transition-state);
+  }
+
+  .hero__cta svg {
+    width: 0.85em;
+    height: 0.85em;
+  }
+
+  .hero__cta:hover,
+  .hero__cta:focus-visible {
+    color: var(--color-brand);
+  }
+
+  @media (min-width: 768px) {
+    .hero__lead {
+      font-size: 1.125rem;
+    }
+  }
+
+  /* ---------- Entrada del titular ----------
+     Cada palabra sube desde detrás de una máscara, con un pequeño
+     escalonado. El relleno inferior evita que se corten los rabos de
+     letras como la g o la y. */
+  .hero__headline :global(.w) {
+    display: inline-block;
+    overflow: hidden;
+    /* Holgura alrededor de cada palabra: sin ella la máscara corta los
+       rabos de la g y la y, y el final de palabras con tracking
+       negativo. El margen negativo la compensa en el maquetado. */
+    padding: 0 0.12em 0.24em;
+    margin: 0 -0.12em -0.24em;
+    vertical-align: top;
+  }
+
+  .hero__headline :global(.w__i) {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: sube 1000ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    animation-delay: calc(120ms + var(--i) * 70ms);
+  }
+
+  @keyframes sube {
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  /* ---------- Párrafo que se entinta al hacer scroll ----------
+     Solo donde hay animaciones ligadas al scroll; en el resto el texto
+     se queda en su color normal desde el principio. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__lead {
+        view-timeline-name: --entradilla;
+      }
+
+      .lw {
+        color: #a0a0a0;
+        /* Longhands a propósito: el minificador junta el atajo
+           "animation" con la línea de tiempo y el resultado no es válido. */
+        animation-name: entinta;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --entradilla;
+        animation-range: cover calc(16% + var(--p) * 32%) cover calc(22% + var(--p) * 32%);
+      }
+    }
+  }
+
+  @keyframes entinta {
+    to {
+      color: var(--color-ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__headline :global(.w__i) {
+      transform: none;
+      animation: none;
+    }
   }
 </style>
+

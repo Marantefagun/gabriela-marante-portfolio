@@ -2,11 +2,9 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
-import BackToTop from '../../components/BackToTop.astro';
+import MoreProjects from '../../components/project/MoreProjects.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
 import StepTitle from '../../components/project/StepTitle.astro';
-import OtherProjects from '../../components/project/OtherProjects.astro';
 
 import hero from '../../assets/projects/ai-metrics/hero.webp';
 import problem from '../../assets/projects/ai-metrics/problem.webp';
@@ -26,7 +24,7 @@ const anchoCompleto = '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)
   <div class="shell" id="top">
     <SiteNav />
 
-    <main class="main">
+    <main class="main" data-scroll-suave>
       <header class="intro">
         <h1 class="intro__title">AI for Creating Metrics</h1>
         <Image
@@ -269,17 +267,10 @@ const anchoCompleto = '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)
         </p>
       </section>
 
-      <OtherProjects current="ai-for-creating-metrics" />
+
+      <MoreProjects current="ai-for-creating-metrics" />
     </main>
 
-    <div class="page__end">
-      <BackToTop />
-      <SiteFooter
-        role="Product Designer"
-        email="marante.g.fagun@gmail.com"
-        location="Based in Madrid, Spain."
-      />
-    </div>
   </div>
 </Layout>
 
@@ -302,8 +293,9 @@ const anchoCompleto = '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)
     margin: 0;
     color: var(--color-ink);
     font-size: var(--text-title);
-    font-weight: var(--weight-regular);
-    line-height: 1.2;
+    font-weight: var(--weight-medium);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
   }
 
   .intro__image {
@@ -322,12 +314,11 @@ const anchoCompleto = '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)
 
   .section__title {
     margin: 0;
-    color: var(--color-brand);
-    font-family: var(--font-display);
-    font-size: var(--text-section);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-default);
-    text-transform: uppercase;
+    color: var(--color-ink);
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+    font-weight: var(--weight-medium);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
   .prose {
@@ -770,6 +761,44 @@ const anchoCompleto = '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)
 
     .access__panel {
       width: 423px;
+    }
+  }
+
+  /* ---------- Rejilla de 12 columnas (escritorio) ----------
+     Igual que en Data Integration Flows: los textos ocupan siempre 7
+     columnas y el diagrama del proceso se encaja en 8 centradas. */
+  @media (min-width: 900px) {
+    .section,
+    .problem,
+    .solution__intro,
+    .step {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-3);
+    }
+
+    .section > :global(*),
+    .problem > :global(*),
+    .solution__intro > :global(*),
+    .step > :global(*) {
+      grid-column: 1 / -1;
+    }
+
+    .section__title,
+    .prose {
+      grid-column: 1 / span 7;
+    }
+
+    .section--narrow,
+    .problem .prose,
+    .solution__intro .prose {
+      max-width: none;
+    }
+
+    .process {
+      grid-column: 3 / span 8;
+      max-width: none;
+      margin-inline: 0;
     }
   }
 </style>

@@ -1,0 +1,134 @@
+---
+/* Pantalla de carga: un grupo irregular de seis cuadrados, como un
+   puñado de píxeles sueltos: unos se tocan solo por la esquina y otros
+   van de lado. Cada uno lleva el degradado del footer (lila, rosa,
+   magenta, índigo y gris oscuro), que se desliza suave en vertical, unos
+   hacia arriba y otros hacia abajo. Aparece al entrar en la web y en cada cambio de página;
+   transition:persist la mantiene viva entre navegaciones. */
+const cuadrados = [
+  { fila: 1, col: 1, sube: true },
+  { fila: 2, col: 2, sube: false },
+  { fila: 2, col: 3, sube: true },
+  { fila: 3, col: 4, sube: false },
+  { fila: 4, col: 3, sube: true },
+  { fila: 4, col: 2, sube: false },
+];
+---
+
+<div class="loader is-on" data-loader aria-hidden="true" transition:persist>
+  <div class="loader__grid">
+    {
+      cuadrados.map(({ fila, col, sube }, i) => (
+        <span
+          class:list={['loader__sq', { 'loader__sq--sube': sube }]}
+          style={`grid-area:${fila}/${col};--d:${i * -400}ms`}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    background: var(--color-bg, #fff);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 220ms ease,
+      visibility 0s linear 220ms;
+  }
+
+  .loader.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 200ms ease;
+  }
+
+  .loader__grid {
+    --lado: 26px;
+    display: grid;
+    grid-template-columns: repeat(4, var(--lado));
+    grid-template-rows: repeat(4, var(--lado));
+  }
+
+  /* Degradado continuo, como las columnas del footer, que se repite cada
+     96px; la animación lo desliza sin saltos, con la misma suavidad que
+     el barrido del footer. */
+  .loader__sq {
+    background-image: linear-gradient(
+      to bottom,
+      #efe6ff 0,
+      #f2a0d8 16%,
+      #b530d0 34%,
+      #3b2bd9 52%,
+      #1d1c22 68%,
+      #3b2bd9 80%,
+      #b530d0 90%,
+      #efe6ff 100%
+    );
+    background-size: 100% 96px;
+    animation: loader-baja 2.4s linear var(--d) infinite;
+  }
+
+  .loader__sq--sube {
+    animation-name: loader-sube;
+  }
+
+  @keyframes loader-baja {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 0 96px;
+    }
+  }
+
+  @keyframes loader-sube {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 0 -96px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loader__sq {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  /* Tiempo mínimo a la vista, para que la ola se vea entera y no parpadee. */
+  const MINIMO_INICIO = 600;
+  const MINIMO_NAVEGACION = 600;
+
+  const loader = () => document.querySelector<HTMLElement>('[data-loader]');
+  let desde = performance.now();
+  let primera = true;
+
+  document.addEventListener('astro:before-preparation', () => {
+    desde = performance.now();
+    loader()?.classList.add('is-on');
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    const minimo = primera ? MINIMO_INICIO : MINIMO_NAVEGACION;
+    const ocultar = () => {
+      const resta = Math.max(0, minimo - (performance.now() - desde));
+      setTimeout(() => loader()?.classList.remove('is-on'), resta);
+    };
+    if (primera && document.readyState !== 'complete') {
+      window.addEventListener('load', ocultar, { once: true });
+    } else {
+      ocultar();
+    }
+    primera = false;
+  });
+</script>
