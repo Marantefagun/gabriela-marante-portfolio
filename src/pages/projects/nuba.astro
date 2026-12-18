@@ -718,29 +718,56 @@ const paraMedico = [
       filter var(--transition-state);
   }
 
-  /* Degradado más largo que la tarjeta, con bandas de lila, azul y
-     rosa suaves: al desplazarlo se nota el cambio de color, pero los
-     tonos siguen claros para que el texto negro se lea siempre. */
+  /* Ola de color: cuatro manchas suaves (lila, azul, rosa y lila claro)
+     sobre un fondo casi blanco. Cada una recorre su propia curva, con
+     desfases distintos, así que los colores se mezclan y ondulan en vez
+     de desplazarse en diagonal. Los tonos son claros para que el texto
+     negro se lea siempre. */
   .stats :global(.stat--gradient) {
-    background-image: linear-gradient(
-      -40deg,
-      #fafafa 0%,
-      #cec7fa 22%,
-      #f3e6ff 38%,
-      #b9cdfb 55%,
-      #ead2f7 72%,
-      #cec7fa 86%,
-      #fafafa 100%
-    );
-    background-size: 350% 350%;
-    background-position: 0% 0%;
-    animation: respirar-degradado 3.2s ease-in-out infinite alternate;
+    background-color: #f4f1fd;
+    background-image:
+      radial-gradient(closest-side, #c2b6ff, transparent 60%),
+      radial-gradient(closest-side, #a8c3ff, transparent 60%),
+      radial-gradient(closest-side, #f4bfe9, transparent 60%),
+      radial-gradient(closest-side, #ded6ff, transparent 65%);
+    background-repeat: no-repeat;
+    background-size:
+      200% 200%,
+      180% 190%,
+      170% 180%,
+      220% 220%;
+    background-position:
+      0% 0%,
+      100% 0%,
+      100% 100%,
+      0% 100%;
+    animation: ola-degradado 7s ease-in-out infinite;
     animation-play-state: paused;
   }
 
-  @keyframes respirar-degradado {
-    to {
-      background-position: 100% 100%;
+  @keyframes ola-degradado {
+    25% {
+      background-position:
+        60% 20%,
+        70% 80%,
+        20% 90%,
+        10% 30%;
+    }
+
+    50% {
+      background-position:
+        100% 70%,
+        10% 100%,
+        0% 30%,
+        60% 0%;
+    }
+
+    75% {
+      background-position:
+        40% 100%,
+        0% 20%,
+        70% 0%,
+        100% 60%;
     }
   }
 
