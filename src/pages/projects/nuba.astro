@@ -673,4 +673,20 @@ const paraMedico = [
       min-height: calc(2lh + 2 * var(--space-2) + 4px);
     }
   }
+
+  /* Las tres tarjetas de dato siguen la rejilla de 12 columnas: cuatro
+     columnas cada una, en una sola fila y del mismo alto. */
+  @media (min-width: 900px) {
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--space-3);
+    }
+
+    .stats > :global(*) {
+      flex: none;
+      min-height: 13rem;
+      aspect-ratio: auto;
+    }
+  }
 </style>
