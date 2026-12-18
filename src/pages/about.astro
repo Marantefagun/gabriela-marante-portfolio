@@ -8,6 +8,14 @@ import SiteNav from '../components/SiteNav.astro';
 /* Fotos que aparecen junto al cursor al mover el ratón por el texto. */
 const fotos = [1, 2, 3, 4, 5, 6].map((n) => `/about/foto-${n}.webp`);
 
+/* Premios, uno por línea: "Premio, nivel año — Proyecto". */
+const premios = [
+  'iF Design Award, Best of the Year Grant 2023 — Serina Orb',
+  'Metaverse Architecture and Design (MAD) Awards, Finalist 2023 — Serina Orb',
+  'Francesco Morelli Dissertation Development Grant, Winner — Serina Orb',
+  'OPPO Best Creative Design, Winner — Concept demo “Bubbla”',
+];
+
 /* Experiencia tal y como aparece en LinkedIn (de más reciente a más
    antigua). */
 const experiencia = [
@@ -19,7 +27,7 @@ const experiencia = [
 
 <Layout
   title="About — Gabriela Marante"
-  description="Product Designer en Madrid con background en DevOps. Diseño productos de datos e IA que convierten información compleja en decisiones claras."
+  description="Gabriela Marante, Product Designer en Madrid. Del diseño espacial al diseño de producto digital."
 >
   <div class="shell" id="top">
     <SiteNav />
@@ -31,15 +39,17 @@ const experiencia = [
         <h2 class="row__label" id="a-about">About</h2>
         <div class="row__body prose" data-fotos>
           <p>
-            I’m a Product Designer based in Madrid. I’ve lived in several countries across the
-            Americas and Europe, and I move between English and Spanish without thinking twice.
+            I grew up in the tropics, and after living in four different countries, I’ve picked up
+            a second language (I speak both English and Spanish) and a habit of paying close
+            attention to how people navigate new environments.
           </p>
           <p>
-            I started in interior design, where I learned to think in space: how people move through
-            a place, what they need from it and how technology can shape it. That spatial knowledge
-            is what led me to my love for digital products.
+            I actually started out in spatial design, looking at how technology changes physical
+            spaces and the way people move through them. Moving into digital product design was a
+            natural next step: the medium changed, but I’m still just trying to build things that
+            make sense for the people using them.
           </p>
-          <p>Away from the screen, you’ll usually find me with a coffee and a good book.</p>
+          <p>When I’m not working, I’m usually reading or making ceramics.</p>
           <div class="fotos" aria-hidden="true">
             {
               fotos.map((src) => (
@@ -65,22 +75,13 @@ const experiencia = [
 
       <section class="row" aria-labelledby="a-recognition">
         <h2 class="row__label" id="a-recognition">Recognition</h2>
-        <p class="row__body">
-          iF Design Award 2023 “Best of the Year” Grant and Francesco Morelli Grant, for Serina Orb.
-          <br />
-          Best Creative Design, OPPO Find N2 Flip Cover Screen Design Awards, for Bubbla.
-        </p>
-      </section>
-
-      <section class="row" aria-labelledby="a-contact">
-        <h2 class="row__label" id="a-contact">Contact</h2>
-        <p class="row__body">
-          <a href="mailto:marante.g.fagun@gmail.com">marante.g.fagun@gmail.com</a>
-          <br />
-          <a href="https://www.linkedin.com/in/gabriela-marante/" target="_blank" rel="noopener"
-            >LinkedIn</a
-          >, <a href="https://medium.com/@gabriela_marante" target="_blank" rel="noopener">Medium</a>
-        </p>
+        <ul class="row__body list exp">
+          {
+            premios.map((premio) => (
+              <li class="exp__item">{premio}</li>
+            ))
+          }
+        </ul>
       </section>
     </main>
   </div>
