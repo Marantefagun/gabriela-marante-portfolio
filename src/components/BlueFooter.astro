@@ -105,13 +105,18 @@ const COLUMNAS = 10;
     }
   }
 
+  /* "Let's meet." baja hasta quedar a unos 4rem de los datos de
+     contacto (sin pasar del 48 % en pantallas altas) y el footer sube
+     lo mismo, así queda cerca del último proyecto: menos aire en
+     blanco por arriba y por abajo. */
   @media (min-width: 768px) {
     .bf {
-      --sube: calc(38svh - 7rem);
+      --titular: min(48svh, calc(100svh - 27rem));
+      --sube: calc(var(--titular) - 3rem);
     }
 
     .bf :global(.fc__big) {
-      top: 38%;
+      top: var(--titular);
     }
   }
 

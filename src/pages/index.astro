@@ -20,8 +20,9 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
     <Hero
       lead="Hey! I’m Gaby, a Product Designer passionate about AI interactions and data analytics. With a background in DevOps, I design data-driven products that simplify complex information and help businesses make smarter decisions."
       cta={{ href: 'mailto:marante.g.fagun@gmail.com', label: 'Get in touch' }}
+      rota={['data', 'strategy', 'AI']}
     >
-      UX design for data, strategy &amp; AI product build.
+      UX design for [rota]<br />products.
     </Hero>
 
 
@@ -74,17 +75,29 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
 </Layout>
 
 <style>
+  /* La home va más apretada: menos aire entre el hero y Selected works. */
+  .shell {
+    --space-band: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      --space-band: 4.5rem;
+    }
+  }
+
   .work {
     scroll-margin-top: clamp(1.5rem, 4vw, 3rem); /* aire al llegar desde la pestaña Works */
     display: flex;
     flex-direction: column;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
   }
 
   .work__title {
     margin: 0;
     color: var(--color-ink);
-    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    /* Mismo tamaño que el título de una página de proyecto (40px). */
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
     font-weight: var(--weight-medium);
     line-height: 1;
     letter-spacing: -0.04em;
@@ -137,7 +150,9 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
     );
 
     elementos.forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+      /* Todo lo que asoma en la primera pantalla, aunque sea solo su
+         parte de arriba, se ve desde el principio. */
+      if (el.getBoundingClientRect().top < window.innerHeight) {
         el.dataset.reveal = 'in';
       } else {
         el.dataset.reveal = 'pending';

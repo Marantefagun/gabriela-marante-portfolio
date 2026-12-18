@@ -6,9 +6,12 @@
 interface Props {
   lead: string;
   cta?: { href: string; label: string };
+  /* Palabras que se turnan en el titular, en bucle y con un desliz
+     vertical. Su sitio en el texto se marca con [rota]. */
+  rota?: string[];
 }
 
-const { lead, cta } = Astro.props;
+const { lead, cta, rota = [] } = Astro.props;
 
 /* El titular se parte en palabras para que entren una a una. Se hace
    aquí, en el servidor, para no tener parpadeos: las etiquetas (<em>)
@@ -27,6 +30,18 @@ const titularPartido = titular
   )
   .join('');
 
+/* La palabra que rota: una pila vertical dentro de una ventana de una
+   línea. La primera se repite al final para que el bucle no salte. Los
+   lectores de pantalla leen las tres seguidas, una sola vez. */
+const rotaHtml = rota.length
+  ? `<span class="rota" data-rota aria-hidden="true"><span class="rota__pila">${[...rota, rota[0]]
+      .map((p) => `<span class="rota__p">${p}</span>`)
+      .join('')}</span></span><span class="visually-hidden">${rota
+      .slice(0, -1)
+      .join(', ')} and ${rota[rota.length - 1]}</span>`
+  : '';
+const titularFinal = titularPartido.replace('[rota]', rotaHtml);
+
 /* El párrafo también va por palabras: se van entintando al hacer
    scroll. --p es la posición relativa de cada una (0 a 1). */
 const palabras = lead.split(/\s+/);
@@ -34,7 +49,7 @@ const palabras = lead.split(/\s+/);
 
 <header class="hero">
 
-  <h1 class="hero__headline" set:html={titularPartido} />
+  <h1 class="hero__headline" set:html={titularFinal} />
 
   <div class="hero__row hero__foot">
     <p class="hero__lead">
@@ -64,21 +79,62 @@ const palabras = lead.split(/\s+/);
   </div>
 </header>
 
+<script>
+  /* Turna la palabra del titular: sube una cada 1,3 s y, al llegar a la
+     copia de la primera, vuelve al principio sin transición. Empieza
+     cuando ya ha terminado la entrada del titular. */
+  let temporizador: number | undefined;
+  let arranque: number | undefined;
+
+  function iniciar() {
+    const rota = document.querySelector<HTMLElement>('[data-rota]');
+    if (!rota) return;
+    const pila = rota.firstElementChild as HTMLElement;
+    const palabras = [...pila.children] as HTMLElement[];
+    const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0;
+
+    const ancho = (n: number) => {
+      rota.style.width = `${palabras[n].getBoundingClientRect().width}px`;
+    };
+    ancho(0);
+    if (reducido) return;
+
+    const paso = () => {
+      i += 1;
+      pila.style.transition = '';
+      pila.style.transform = `translateY(${-i * palabras[0].offsetHeight}px)`;
+      ancho(i);
+      if (i === palabras.length - 1) {
+        setTimeout(() => {
+          pila.style.transition = 'none';
+          pila.style.transform = 'translateY(0)';
+          i = 0;
+        }, 480);
+      }
+    };
+
+    arranque = window.setTimeout(() => {
+      temporizador = window.setInterval(paso, 1300);
+    }, 900);
+
+    addEventListener('resize', () => ancho(i), { passive: true });
+  }
+
+  document.addEventListener('astro:page-load', iniciar);
+  document.addEventListener('astro:before-swap', () => {
+    clearTimeout(arranque);
+    clearInterval(temporizador);
+  });
+</script>
+
 <style>
   .hero {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: clamp(3rem, 8vw, 7rem);
-  }
-
-  /* Desde tablet el hero ocupa la mayor parte de la primera pantalla:
-     titular arriba, párrafo abajo y aire de sobra entre ambos. */
-  @media (min-width: 768px) {
-    .hero {
-      justify-content: space-between;
-      min-height: min(60svh, 600px);
-    }
+    /* Más compacto: el párrafo queda cerca del titular. */
+    gap: clamp(1.5rem, 3vw, 2.75rem);
   }
 
   .hero__row {
@@ -168,6 +224,38 @@ const palabras = lead.split(/\s+/);
     to {
       transform: translateY(0);
     }
+  }
+
+  /* ---------- Palabra que rota ----------
+     Ventana de una línea con holgura para los rabos (como .w). Cada
+     palabra lleva un degradado suave de la paleta: morado, magenta e
+     índigo. El ancho se anima desde JS para que el resto del titular
+     se acomode sin saltos. */
+  .hero__headline :global(.rota) {
+    display: inline-block;
+    height: 1.22em;
+    margin-bottom: -0.24em;
+    overflow: hidden;
+    vertical-align: top;
+    transition: width 400ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .hero__headline :global(.rota__pila) {
+    display: flex;
+    flex-direction: column;
+    transition: transform 450ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .hero__headline :global(.rota__p) {
+    display: block;
+    width: max-content;
+    height: 1.22em;
+    padding-bottom: 0.24em;
+    padding-right: 0.06em;
+    background-image: linear-gradient(100deg, #8b4ae3 0%, #b530d0 45%, #3b2bd9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   /* ---------- Párrafo que se entinta al hacer scroll ----------
