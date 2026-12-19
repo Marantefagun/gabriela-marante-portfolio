@@ -19,9 +19,9 @@ const premios = [
 /* Experiencia tal y como aparece en LinkedIn (de más reciente a más
    antigua). */
 const experiencia = [
-  { rol: 'Data Product Designer', empresa: 'Pepper Advantage', desde: 2025 },
-  { rol: 'Product Designer', empresa: 'Graphext', desde: 2023 },
-  { rol: 'Digital Product Designer', empresa: 'Accenture España', desde: 2023 },
+  { rol: 'Data Product Designer', empresa: 'Pepper Advantage', periodo: '2025 – currently' },
+  { rol: 'Product Designer', empresa: 'Graphext', periodo: '2023 – 2025' },
+  { rol: 'Digital Product Designer', empresa: 'Accenture España', periodo: '2023' },
 ];
 ---
 
@@ -65,7 +65,7 @@ const experiencia = [
           {
             experiencia.map((e) => (
               <li class="exp__item">
-                {e.desde} — {e.empresa}, {e.rol}
+                {e.periodo} — {e.empresa}, {e.rol}
               </li>
             ))
           }
