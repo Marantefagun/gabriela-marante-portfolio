@@ -169,7 +169,7 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
             </p>
             <div class="drawings">
               <Image
-                class="figure"
+                class="figure figure--alzado"
                 src={alzado}
                 alt="Collage del alzado del espacio, con formas orgánicas superpuestas."
                 widths={[400, 800, 1600, 2400]}
@@ -201,7 +201,7 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
               mind, and breath — promoting relaxation, emotional balance, and overall well-being.
             </p>
             <Image
-              class="figure"
+              class="figure figure--programa"
               src={plantaPrograma}
               alt="Planta del recorrido con el programa de cada área y sus constantes vitales."
               widths={[400, 800, 1600, 2400]}
@@ -473,6 +473,22 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
   }
 
   /* ---------- Dibujos ---------- */
+
+  /* Las dos imágenes traen mucho blanco (o transparente) arriba, que
+     se sumaba al hueco entre el párrafo y el dibujo. Se recorta por
+     CSS, sin tocar el archivo: el alzado pierde el 28% de arriba y la
+     planta del programa el 11%. */
+  .figure--alzado {
+    aspect-ratio: 2400 / 944;
+    object-fit: cover;
+    object-position: bottom;
+  }
+
+  .figure--programa {
+    aspect-ratio: 2400 / 1510;
+    object-fit: cover;
+    object-position: bottom;
+  }
 
   .drawings {
     display: flex;
