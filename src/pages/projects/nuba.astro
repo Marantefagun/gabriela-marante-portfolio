@@ -83,7 +83,7 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
             </p>
           </section>
 
-          <section class="section section--end" id="why-primary-care">
+          <section class="section" id="why-primary-care">
             <h2 class="section__title section__title--care">Why primary care?</h2>
             <p class="prose prose--care">
               <span
@@ -186,7 +186,7 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
               </div>
             </div>
 
-            <div class="flow flow--end">
+            <div class="flow">
               <StepTitle step={2} title="Recording ongoing, click to stop & save." />
               <div class="shot">
                 <Image
@@ -221,7 +221,7 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
               </div>
             </div>
 
-            <div class="flow flow--end">
+            <div class="flow">
               <StepTitle step={4} title="Summary information." />
               <div class="shot">
                 <Image
@@ -632,7 +632,7 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
 
   /* ---------- Rejilla de 12 columnas (escritorio) ----------
      Igual que en Data Integration Flows: textos y capturas ocupan 7
-     columnas, a la izquierda o, en los bloques --end, a la derecha. */
+     columnas, siempre a la izquierda (junto al índice lateral). */
   @media (min-width: 900px) {
     .section,
     .solution__intro,
@@ -689,10 +689,9 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
   }
 
   /* Las tarjetas de dato mantienen su composición 2 + 1 (dos arriba y
-     la tercera debajo, a la derecha), pero encajan en las mismas 7
-     columnas de la derecha que el texto de "Why primary care?": la caja
-     empieza donde empieza la columna 6. El texto se ajusta a ese
-     tamaño. */
+     la tercera debajo, a la derecha), en las mismas 7 primeras columnas
+     que el texto: con el índice lateral todo arranca a la izquierda. El
+     texto se ajusta a ese tamaño. */
   @media (min-width: 900px) {
     .stats {
       --columna: calc((100% - 11 * var(--space-3)) / 12);
@@ -700,7 +699,7 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-3);
-      margin-left: calc(5 * (var(--columna) + var(--space-3)));
+      margin-right: calc(5 * (var(--columna) + var(--space-3)));
     }
 
     .stats > :global(*) {
