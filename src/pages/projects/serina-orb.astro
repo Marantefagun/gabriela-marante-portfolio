@@ -272,20 +272,38 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
               (2023).
             </p>
             <div class="awards">
-              <Image
-                class="awards__image"
-                src={award1}
-                alt="Diploma del iF Design Award “Best of the Year”."
-                widths={[400, 800, 1200]}
-                sizes={medio}
-              />
-              <Image
-                class="awards__image"
-                src={award2}
-                alt="Diploma de la beca Francesco Morelli."
-                widths={[400, 800, 1200]}
-                sizes={medio}
-              />
+              <a
+                class="awards__link"
+                href="https://www.designboom.com/design/nine-if-design-student-award-2023-winners-07-03-2023/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor-zona="Open press review"
+                aria-label="Read the designboom article on the iF Design Student Award 2023 winners (opens in a new tab)"
+              >
+                <Image
+                  class="awards__image"
+                  src={award1}
+                  alt="Artículo de designboom sobre los ganadores del iF Design Student Award 2023."
+                  widths={[400, 800, 1200]}
+                  sizes={medio}
+                />
+              </a>
+              <a
+                class="awards__link"
+                href="https://ifdesign.com/en/winner-ranking/project/serinaorb/597403"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor-zona="Open press review"
+                aria-label="See SerinaORB on the iF Design winner ranking (opens in a new tab)"
+              >
+                <Image
+                  class="awards__image"
+                  src={award2}
+                  alt="Página de SerinaORB en el ranking de ganadores de iF Design."
+                  widths={[400, 800, 1200]}
+                  sizes={medio}
+                />
+              </a>
             </div>
           </section>
         </div>
@@ -472,6 +490,34 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+    /* Más aire entre el párrafo y las imágenes. */
+    margin-top: var(--space-3);
+  }
+
+  /* Cada imagen es un enlace a la nota de prensa, con el mismo hover
+     que las portadas: la imagen crece un poco dentro de su marco y el
+     cursor pasa a "Open press review". */
+  .awards__link {
+    display: block;
+    overflow: hidden;
+    border: 1px solid #d0d0d0;
+    box-shadow: 8px 9px 28.5px 5px rgb(0 0 0 / 0.15);
+  }
+
+  .awards__link:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 4px;
+  }
+
+  .awards__link:hover .awards__image,
+  .awards__link:focus-visible .awards__image {
+    transform: scale(1.03);
+  }
+
+  @media (hover: hover) {
+    .awards__link {
+      cursor: none;
+    }
   }
 
   /* Las dos capturas tienen proporciones distintas (0,94 y 0,81): las
@@ -484,8 +530,7 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
     aspect-ratio: 1678 / 1786;
     object-fit: cover;
     object-position: top;
-    border: 1px solid #d0d0d0;
-    box-shadow: 8px 9px 28.5px 5px rgb(0 0 0 / 0.15);
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* ============================================================
