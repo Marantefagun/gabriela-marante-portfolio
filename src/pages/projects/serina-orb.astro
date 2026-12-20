@@ -22,6 +22,9 @@ import award2 from '../../assets/projects/serina-orb/award-2.webp';
 
 const ancho = '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)';
 const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)';
+
+import ProjectIndex from '../../components/project/ProjectIndex.astro';
+const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "label": "Overview"}, {"id": "healthcare-vr", "label": "Healthcare & VR"}]}, {"num": "02", "label": "Concept", "items": [{"id": "value", "label": "Value proposition"}, {"id": "spatial", "label": "Spatial drawings"}, {"id": "vital-signs", "label": "Vital signs by area"}]}, {"num": "03", "label": "Solution", "items": [{"id": "experience", "label": "Solution experience"}, {"id": "monitoring", "label": "Data monitoring"}]}, {"num": "04", "label": "Outcomes", "items": [{"id": "award", "label": "Award & grant"}]}];
 ---
 
 <Layout
@@ -57,223 +60,236 @@ const medio = '(min-width: 1200px) 600px, (min-width: 768px) calc(100vw - 80px),
         />
       </header>
 
-      <section class="section section--overview">
-        <h2 class="section__title">Overview</h2>
-        <div class="prose">
-          <p>
-            This project proposes an experiential virtual space that redefines the experience of
-            death, aiming to create a more compassionate, supportive, and meaningful environment
-            beyond the clinical setting.
-          </p>
-          <p class="prose__soft">
-            In Western culture, death is often viewed as a distressing and unwelcome event — an
-            outlook intensified by the pandemic. Hospitals and clinics, designed for efficiency,
-            rarely address the emotional needs of those facing the end of life.
-          </p>
-        </div>
-      </section>
+      <div class="case">
+        <ProjectIndex groups={indice} />
 
-      <section class="section">
-        <h2 class="section__title">Healthcare &amp; Virtual Reality</h2>
-        <div class="prose prose--healthcare">
-          <p>
-            <span
-              >Inspired by Superstudio’s 1960s vision of technology-linked futures, this project
-              reimagines pre-death rituals through virtual reality (VR).</span
-            >{' '}<span class="prose__soft"
-              >Modern neuroscience reveals VR’s ability to activate the hippocampus — critical for
-              memory and emotion — offering a pathway to reshape end-of-life experiences.</span
-            >
-          </p>
-          <p>With AR/VR adoption accelerating worldwide...</p>
-        </div>
+        <div class="case__content">
+          <p class="group__label"><span class="group__num">01</span> Context</p>
 
-        <div class="stats">
-          <div class="stats__item stats__item--1">
-            <StatCard label="Active AR users" figure="1.14 billion by 2027." />
-          </div>
-          <div class="stats__item stats__item--2">
-            <StatCard
-              label="In healthcare alone, market is expected to reach"
-              figure="$9.8 billion by 2027."
-              tone="gradient"
-            />
-          </div>
-          <div class="stats__item stats__item--3">
-            <StatCard
-              label="Population that has experienced AR is now up to"
-              figure="75% worldwide."
-              bars={0.75}
-            />
-          </div>
-        </div>
-      </section>
+          <section class="section section--overview" id="overview">
+            <h2 class="section__title">Overview</h2>
+            <div class="prose">
+              <p>
+                This project proposes an experiential virtual space that redefines the experience of
+                death, aiming to create a more compassionate, supportive, and meaningful environment
+                beyond the clinical setting.
+              </p>
+              <p class="prose__soft">
+                In Western culture, death is often viewed as a distressing and unwelcome event — an
+                outlook intensified by the pandemic. Hospitals and clinics, designed for efficiency,
+                rarely address the emotional needs of those facing the end of life.
+              </p>
+            </div>
+          </section>
 
-      <Image
-        class="figure figure--round"
-        src={banner}
-        alt="Fotograma del recorrido inmersivo de Serina Orb."
-        widths={[400, 800, 1600, 2400]}
-        sizes={ancho}
-      />
+          <section class="section" id="healthcare-vr">
+            <h2 class="section__title">Healthcare &amp; Virtual Reality</h2>
+            <div class="prose prose--healthcare">
+              <p>
+                <span
+                  >Inspired by Superstudio’s 1960s vision of technology-linked futures, this project
+                  reimagines pre-death rituals through virtual reality (VR).</span
+                >{' '}<span class="prose__soft"
+                  >Modern neuroscience reveals VR’s ability to activate the hippocampus — critical for
+                  memory and emotion — offering a pathway to reshape end-of-life experiences.</span
+                >
+              </p>
+              <p>With AR/VR adoption accelerating worldwide...</p>
+            </div>
 
-      <section class="section section--end">
-        <h2 class="section__title">Value proposition</h2>
-        <ol class="value">
-          <li>
-            <ProcessCard step={1} title="Enhances patient comfort and mental well-being" />
-          </li>
-          <li>
-            <ProcessCard
-              step={2}
-              title="Builds a supportive community for patients, families, and caregivers"
-            />
-          </li>
-          <li>
-            <ProcessCard
-              step={3}
-              title="Optimizes data collection with real-time, multi-dimensional insights never achieved before"
-            />
-          </li>
-          <li>
-            <ProcessCard step={4} title="Always accessible — usable anytime, day or night" />
-          </li>
-        </ol>
-      </section>
+            <div class="stats">
+              <div class="stats__item stats__item--1">
+                <StatCard label="Active AR users" figure="1.14 billion by 2027." />
+              </div>
+              <div class="stats__item stats__item--2">
+                <StatCard
+                  label="In healthcare alone, market is expected to reach"
+                  figure="$9.8 billion by 2027."
+                  tone="gradient"
+                />
+              </div>
+              <div class="stats__item stats__item--3">
+                <StatCard
+                  label="Population that has experienced AR is now up to"
+                  figure="75% worldwide."
+                  bars={0.75}
+                />
+              </div>
+            </div>
+          </section>
 
-      <section class="section">
-        <h2 class="section__title">Spatial drawings — concept</h2>
-        <p class="prose prose--spatial">
-          The floor plan is designed as an experiential journey, using organic architectural forms to
-          create creative and captivating spaces within virtual reality.
-        </p>
-        <p class="prose prose--spatial">
-          <span
-            >By playing with shapes, textures, and sensations, the design immerses users while
-            prioritizing their well-being.</span
-          >{' '}<span class="prose__soft"
-            >This architecture invites reflection on the natural process of life and the
-            transcendence of death.</span
-          >
-        </p>
-        <div class="drawings">
           <Image
-            class="figure"
-            src={alzado}
-            alt="Collage del alzado del espacio, con formas orgánicas superpuestas."
+            class="figure figure--round"
+            src={banner}
+            alt="Fotograma del recorrido inmersivo de Serina Orb."
             widths={[400, 800, 1600, 2400]}
             sizes={ancho}
           />
-          <div class="drawings__pair">
+
+          <p class="group__label"><span class="group__num">02</span> Concept</p>
+
+          <section class="section section--end" id="value">
+            <h2 class="section__title">Value proposition</h2>
+            <ol class="value">
+              <li>
+                <ProcessCard step={1} title="Enhances patient comfort and mental well-being" />
+              </li>
+              <li>
+                <ProcessCard
+                  step={2}
+                  title="Builds a supportive community for patients, families, and caregivers"
+                />
+              </li>
+              <li>
+                <ProcessCard
+                  step={3}
+                  title="Optimizes data collection with real-time, multi-dimensional insights never achieved before"
+                />
+              </li>
+              <li>
+                <ProcessCard step={4} title="Always accessible — usable anytime, day or night" />
+              </li>
+            </ol>
+          </section>
+
+          <section class="section" id="spatial">
+            <h2 class="section__title">Spatial drawings — concept</h2>
+            <p class="prose prose--spatial">
+              The floor plan is designed as an experiential journey, using organic architectural forms to
+              create creative and captivating spaces within virtual reality.
+            </p>
+            <p class="prose prose--spatial">
+              <span
+                >By playing with shapes, textures, and sensations, the design immerses users while
+                prioritizing their well-being.</span
+              >{' '}<span class="prose__soft"
+                >This architecture invites reflection on the natural process of life and the
+                transcendence of death.</span
+              >
+            </p>
+            <div class="drawings">
+              <Image
+                class="figure"
+                src={alzado}
+                alt="Collage del alzado del espacio, con formas orgánicas superpuestas."
+                widths={[400, 800, 1600, 2400]}
+                sizes={ancho}
+              />
+              <div class="drawings__pair">
+                <Image
+                  class="figure"
+                  src={planta1}
+                  alt="Collage de la planta 1.0 del recorrido."
+                  widths={[400, 800, 1200]}
+                  sizes={medio}
+                />
+                <Image
+                  class="figure"
+                  src={planta4}
+                  alt="Collage de la planta 4.0 del recorrido."
+                  widths={[400, 800, 1200]}
+                  sizes={medio}
+                />
+              </div>
+            </div>
+          </section>
+
+          <section class="section section--end" id="vital-signs">
+            <h2 class="section__title section__title--narrow">Vital signs monitoring by area</h2>
+            <p class="prose prose--vitals">
+              Each area of the Serina Orb journey is designed to support different vital signs — heart,
+              mind, and breath — promoting relaxation, emotional balance, and overall well-being.
+            </p>
             <Image
               class="figure"
-              src={planta1}
-              alt="Collage de la planta 1.0 del recorrido."
-              widths={[400, 800, 1200]}
-              sizes={medio}
+              src={plantaPrograma}
+              alt="Planta del recorrido con el programa de cada área y sus constantes vitales."
+              widths={[400, 800, 1600, 2400]}
+              sizes={ancho}
+            />
+          </section>
+
+          <p class="group__label"><span class="group__num">03</span> Solution</p>
+
+          <section class="section" id="experience">
+            <h2 class="section__title">The Solution experience</h2>
+            <p class="prose prose--solution">
+              Serina Orb is an immersion program based on an experiential system of virtual therapy and
+              meditation, to work on the emotionality of hospital patients on their deathbed.
+            </p>
+            <Image
+              class="figure figure--round"
+              src={patient}
+              alt="Paciente durante una sesión de meditación con el visor puesto."
+              widths={[400, 800, 1600, 2400]}
+              sizes={ancho}
             />
             <Image
-              class="figure"
-              src={planta4}
-              alt="Collage de la planta 4.0 del recorrido."
-              widths={[400, 800, 1200]}
-              sizes={medio}
+              class="figure figure--round"
+              src={session}
+              alt="Interior del entorno virtual durante una sesión."
+              widths={[400, 800, 1600, 2400]}
+              sizes={ancho}
             />
-          </div>
+            <Image
+              class="figure figure--round"
+              src={metrics}
+              alt="Panel con las métricas recogidas durante la sesión."
+              widths={[400, 800, 1600, 2400]}
+              sizes={ancho}
+            />
+          </section>
+
+          <section class="section" id="monitoring">
+            <h2 class="section__title">Data monitoring</h2>
+            <div class="prose prose--monitoring">
+              <p>
+                Through Serina Orb, users create a personal account to access unlimited meditation
+                sessions, with their progress and performance data securely stored and available for both
+                users and healthcare professionals.
+              </p>
+              <p class="prose__soft">
+                This system not only personalizes the meditation experience but also builds a global
+                network of shared insights, supporting real-time interaction and advancing future
+                research and treatments.
+              </p>
+            </div>
+            <Image
+              class="figure figure--round"
+              src={monitoring}
+              alt="Pantallas de seguimiento de datos de las sesiones."
+              widths={[400, 800, 1600, 2400]}
+              sizes={ancho}
+            />
+          </section>
+
+          <p class="group__label"><span class="group__num">04</span> Outcomes</p>
+
+          <section class="section section--tight" id="award">
+            <h2 class="section__title">Award &amp; grant winner</h2>
+            <p class="prose">
+              Winner of the iF Design Award “Best of the Year” Grant &amp; the Francesco Morelli Grant
+              (2023).
+            </p>
+            <div class="awards">
+              <Image
+                class="awards__image"
+                src={award1}
+                alt="Diploma del iF Design Award “Best of the Year”."
+                widths={[400, 800, 1200]}
+                sizes={medio}
+              />
+              <Image
+                class="awards__image"
+                src={award2}
+                alt="Diploma de la beca Francesco Morelli."
+                widths={[400, 800, 1200]}
+                sizes={medio}
+              />
+            </div>
+          </section>
         </div>
-      </section>
-
-      <section class="section section--end">
-        <h2 class="section__title section__title--narrow">Vital signs monitoring by area</h2>
-        <p class="prose prose--vitals">
-          Each area of the Serina Orb journey is designed to support different vital signs — heart,
-          mind, and breath — promoting relaxation, emotional balance, and overall well-being.
-        </p>
-        <Image
-          class="figure"
-          src={plantaPrograma}
-          alt="Planta del recorrido con el programa de cada área y sus constantes vitales."
-          widths={[400, 800, 1600, 2400]}
-          sizes={ancho}
-        />
-      </section>
-
-      <section class="section">
-        <h2 class="section__title">The Solution experience</h2>
-        <p class="prose prose--solution">
-          Serina Orb is an immersion program based on an experiential system of virtual therapy and
-          meditation, to work on the emotionality of hospital patients on their deathbed.
-        </p>
-        <Image
-          class="figure figure--round"
-          src={patient}
-          alt="Paciente durante una sesión de meditación con el visor puesto."
-          widths={[400, 800, 1600, 2400]}
-          sizes={ancho}
-        />
-        <Image
-          class="figure figure--round"
-          src={session}
-          alt="Interior del entorno virtual durante una sesión."
-          widths={[400, 800, 1600, 2400]}
-          sizes={ancho}
-        />
-        <Image
-          class="figure figure--round"
-          src={metrics}
-          alt="Panel con las métricas recogidas durante la sesión."
-          widths={[400, 800, 1600, 2400]}
-          sizes={ancho}
-        />
-      </section>
-
-      <section class="section">
-        <h2 class="section__title">Data monitoring</h2>
-        <div class="prose prose--monitoring">
-          <p>
-            Through Serina Orb, users create a personal account to access unlimited meditation
-            sessions, with their progress and performance data securely stored and available for both
-            users and healthcare professionals.
-          </p>
-          <p class="prose__soft">
-            This system not only personalizes the meditation experience but also builds a global
-            network of shared insights, supporting real-time interaction and advancing future
-            research and treatments.
-          </p>
-        </div>
-        <Image
-          class="figure figure--round"
-          src={monitoring}
-          alt="Pantallas de seguimiento de datos de las sesiones."
-          widths={[400, 800, 1600, 2400]}
-          sizes={ancho}
-        />
-      </section>
-
-      <section class="section section--tight">
-        <h2 class="section__title">Award &amp; grant winner</h2>
-        <p class="prose">
-          Winner of the iF Design Award “Best of the Year” Grant &amp; the Francesco Morelli Grant
-          (2023).
-        </p>
-        <div class="awards">
-          <Image
-            class="awards__image"
-            src={award1}
-            alt="Diploma del iF Design Award “Best of the Year”."
-            widths={[400, 800, 1200]}
-            sizes={medio}
-          />
-          <Image
-            class="awards__image"
-            src={award2}
-            alt="Diploma de la beca Francesco Morelli."
-            widths={[400, 800, 1200]}
-            sizes={medio}
-          />
-        </div>
-      </section>
-
+      </div>
 
       <MoreProjects current="serina-orb" />
     </main>

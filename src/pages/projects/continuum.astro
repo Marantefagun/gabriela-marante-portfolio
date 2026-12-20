@@ -7,6 +7,22 @@ import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import MoreProjects from '../../components/project/MoreProjects.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
+import ProjectIndex from '../../components/project/ProjectIndex.astro';
+
+const indice = [
+  { num: '01', label: 'Context', items: [{ id: 'problem', label: 'The Problem' }, { id: 'role', label: 'My Role' }] },
+  { num: '02', label: 'Process', items: [{ id: 'process', label: 'How I solved it' }] },
+  {
+    num: '03',
+    label: 'Decisions',
+    items: [
+      { id: 'why-tokens', label: 'Semantic tokens' },
+      { id: 'why-type', label: 'Two typefaces' },
+      { id: 'why-accessibility', label: 'Accessibility' },
+    ],
+  },
+  { num: '04', label: 'Outcomes', items: [{ id: 'solution', label: 'Solution' }, { id: 'impact', label: 'Impact' }] },
+];
 ---
 
 <Layout
@@ -30,38 +46,7 @@ import ProcessCard from '../../components/project/ProcessCard.astro';
       </header>
 
       <div class="case">
-        <nav class="case__index" aria-label="Project index" data-indice data-sr-skip>
-          <ol class="index">
-            <li class="index__group">
-              <a class="index__head" href="#context"><span class="index__num">01</span> Context</a>
-              <ul class="index__items">
-                <li><a class="index__link" href="#problem">The Problem</a></li>
-                <li><a class="index__link" href="#role">My Role</a></li>
-              </ul>
-            </li>
-            <li class="index__group">
-              <a class="index__head" href="#process-group"><span class="index__num">02</span> Process</a>
-              <ul class="index__items">
-                <li><a class="index__link" href="#process">How I solved it</a></li>
-              </ul>
-            </li>
-            <li class="index__group">
-              <a class="index__head" href="#decisions"><span class="index__num">03</span> Decisions</a>
-              <ul class="index__items">
-                <li><a class="index__link" href="#why-tokens">Semantic tokens</a></li>
-                <li><a class="index__link" href="#why-type">Two typefaces</a></li>
-                <li><a class="index__link" href="#why-accessibility">Accessibility</a></li>
-              </ul>
-            </li>
-            <li class="index__group">
-              <a class="index__head" href="#outcomes"><span class="index__num">04</span> Outcomes</a>
-              <ul class="index__items">
-                <li><a class="index__link" href="#solution">Solution</a></li>
-                <li><a class="index__link" href="#impact">Impact</a></li>
-              </ul>
-            </li>
-          </ol>
-        </nav>
+        <ProjectIndex groups={indice} />
 
         <div class="case__content">
           <div class="group" id="context">
@@ -412,169 +397,7 @@ import ProcessCard from '../../components/project/ProcessCard.astro';
     font-weight: var(--weight-regular);
   }
 
-  /* ---------- Cuerpo con índice ---------- */
-
-  .case {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .case__content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-band);
-    min-width: 0;
-  }
-
-  /* Cada grupo del índice (01 Context, 02 Process...) */
-  .group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-band);
-  }
-
-  .group__label {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: var(--text-body);
-    font-weight: var(--weight-medium);
-  }
-
-  /* El rótulo va pegado al primer título del grupo, no a una banda. */
-  .group__label + .section {
-    margin-top: calc(var(--space-2) - var(--space-band));
-  }
-
-  .group__num {
-    margin-right: 0.35em;
-    color: var(--color-brand);
-  }
-
-  /* Al saltar desde el índice, el título no queda pegado al borde. */
-  .group,
-  .section {
-    scroll-margin-top: var(--space-band);
-  }
-
-  /* El índice solo aparece en escritorio, donde hay sitio a la izquierda. */
-  .case__index {
-    display: none;
-  }
-
-  /* Jerarquía del índice:
-     · grupo (01 Context): 16px, medio, siempre en negro. El número se
-       vuelve morado en el grupo que se está leyendo.
-     · apartado: 14px, gris, colgando de una línea vertical alineada con
-       el texto del grupo. El activo pasa a negro y su tramo de línea a
-       morado. Hover: el fondo gris claro de los botones de la web. */
-  .index,
-  .index__items {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .index {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .index__head {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 10px;
-    color: var(--color-ink);
-    font-size: var(--text-body);
-    font-weight: var(--weight-medium);
-    line-height: 1.2;
-    text-decoration: none;
-  }
-
-  .index__num {
-    width: 1.5em;
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
-    transition: color 200ms ease;
-  }
-
-  .index__group[data-activo] .index__num {
-    color: var(--color-brand);
-  }
-
-  .index__items {
-    display: flex;
-    flex-direction: column;
-    margin-top: 12px;
-    /* La línea arranca bajo el texto del grupo, no bajo el número. */
-    margin-left: calc(1.5em * 0.875 + 10px);
-    border-left: 1px solid var(--color-border);
-  }
-
-  .index__link {
-    display: block;
-    margin-left: -1px;
-    padding: 6px 12px;
-    border-left: 2px solid transparent;
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    line-height: 1.3;
-    text-decoration: none;
-    transition:
-      color 200ms ease,
-      background-color 200ms ease,
-      border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .index__link[aria-current='true'] {
-    border-left-color: var(--color-brand);
-    color: var(--color-ink);
-    font-weight: var(--weight-medium);
-  }
-
-  .index__head:focus-visible,
-  .index__link:focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 2px;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .index__link:hover {
-      background-color: var(--color-surface-subtle-strong);
-      color: var(--color-ink);
-    }
-
-    .index__head:hover {
-      color: var(--color-brand);
-    }
-  }
-
-  /* ============================================================
-     Escritorio: índice fijo en las 3 primeras columnas de una rejilla
-     de 12 y el contenido en las 9 restantes. Los textos miden como
-     mucho 7 de esas columnas, igual que en el resto de proyectos.
-     ============================================================ */
-
   @media (min-width: 1200px) {
-    .case {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--space-3);
-      align-items: start;
-    }
-
-    .case__index {
-      display: block;
-      position: sticky;
-      top: var(--space-band);
-      grid-column: 1 / span 3;
-    }
-
-    .case__content {
-      grid-column: 4 / -1;
-    }
-
     .section__title,
     .prose {
       max-width: 46rem;
@@ -592,63 +415,3 @@ import ProcessCard from '../../components/project/ProcessCard.astro';
   }
 </style>
 
-<script>
-  /* Índice lateral: marca el apartado que se está leyendo y su grupo.
-     El activo es el último apartado cuyo título ya ha pasado el primer
-     cuarto de la pantalla. */
-  document.addEventListener('astro:page-load', () => {
-    const indice = document.querySelector<HTMLElement>('[data-indice]');
-    if (!indice) return;
-
-    const enlaces = Array.from(indice.querySelectorAll<HTMLAnchorElement>('.index__link'));
-    const apartados = enlaces
-      .map((a) => document.getElementById(a.hash.slice(1)))
-      .filter((el): el is HTMLElement => el !== null);
-
-    let pendiente = false;
-    const actualizar = () => {
-      pendiente = false;
-      const linea = window.innerHeight / 4;
-      let activo = 0;
-      apartados.forEach((el, i) => {
-        if (el.getBoundingClientRect().top <= linea) activo = i;
-      });
-      /* Al final de la página, el último apartado aunque no llegue. */
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-        activo = apartados.length - 1;
-      }
-      enlaces.forEach((a, i) => {
-        if (i === activo) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
-      indice.querySelectorAll('.index__group').forEach((g) => {
-        g.toggleAttribute('data-activo', g.contains(enlaces[activo]));
-      });
-    };
-
-    const pedir = () => {
-      if (pendiente) return;
-      pendiente = true;
-      requestAnimationFrame(actualizar);
-    };
-
-    /* Salto suave al pulsar, salvo con movimiento reducido. */
-    indice.addEventListener('click', (e) => {
-      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
-      const destino = a && document.getElementById(a.hash.slice(1));
-      if (!destino) return;
-      e.preventDefault();
-      const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      destino.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
-      history.replaceState(null, '', a.hash);
-    });
-
-    window.addEventListener('scroll', pedir, { passive: true });
-    window.addEventListener('resize', pedir);
-    document.addEventListener('astro:before-swap', () => {
-      window.removeEventListener('scroll', pedir);
-      window.removeEventListener('resize', pedir);
-    }, { once: true });
-    actualizar();
-  });
-</script>
