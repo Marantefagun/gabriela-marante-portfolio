@@ -15,4 +15,5 @@ export const projects: Project[] = [
   { slug: 'serina-orb', label: 'Serina Orb', published: true },
   { slug: 'nuba', label: 'Nuba', published: true },
   { slug: 'bubbla-x-oppo', label: 'BUBBLA', published: true },
+  { slug: 'continuum', label: 'Continuum', published: true },
 ];
