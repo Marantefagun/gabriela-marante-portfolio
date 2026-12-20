@@ -22,186 +22,241 @@ import ProcessCard from '../../components/project/ProcessCard.astro';
           <h1 class="intro__title">Continuum</h1>
           <p class="intro__subtitle">One design system for the Pepper Advantage rebrand</p>
         </div>
+        {/* Hueco de la imagen principal, a la misma proporción que las
+            portadas de los otros proyectos (3:2, 2400 × 1600). */}
+        <div class="intro__frame" role="img" aria-label="Espacio reservado para la imagen principal.">
+          <span class="intro__frame-label">Main image · 2400 × 1600 px (3:2)</span>
+        </div>
       </header>
 
-      <section class="section">
-        <h2 class="section__title">The Problem</h2>
-        <div class="prose prose--problem">
-          <p>
-            <span
-              >Pepper Advantage was rebranding, but its products had grown one by one, each with its
-              own colours, type and components.</span
-            >{' '}<span class="prose__soft"
-              >Portal, Insights, Catalyst, Allocate, Originate, Collateral and Citadel looked and
-              behaved like seven different companies. This made it nearly impossible to:</span
-            >
-          </p>
-          <ul>
-            <li>
-              Roll out the new brand consistently,{' '}<span class="prose__soft"
-                >without redesigning every product screen by screen.</span
-              >
+      <div class="case">
+        <nav class="case__index" aria-label="Project index" data-indice data-sr-skip>
+          <ol class="index">
+            <li class="index__group">
+              <a class="index__head" href="#context"><span class="index__num">01</span> Context</a>
+              <ul class="index__items">
+                <li><a class="index__link" href="#problem">The Problem</a></li>
+                <li><a class="index__link" href="#role">My Role</a></li>
+              </ul>
             </li>
-            <li>
-              Ship features fast,{' '}<span class="prose__soft"
-                >because designers and engineers kept rebuilding the same buttons, inputs and
-                tables, each with slightly different states.</span
-              >
+            <li class="index__group">
+              <a class="index__head" href="#process-group"><span class="index__num">02</span> Process</a>
+              <ul class="index__items">
+                <li><a class="index__link" href="#process">How I solved it</a></li>
+              </ul>
             </li>
-            <li>
-              Guarantee accessible, readable financial data,{' '}<span class="prose__soft"
-                >since contrast, figures and states were never checked the same way across
-                products. [Confirm: was accessibility a known issue before?]</span
-              >
+            <li class="index__group">
+              <a class="index__head" href="#decisions"><span class="index__num">03</span> Decisions</a>
+              <ul class="index__items">
+                <li><a class="index__link" href="#why-tokens">Semantic tokens</a></li>
+                <li><a class="index__link" href="#why-type">Two typefaces</a></li>
+                <li><a class="index__link" href="#why-accessibility">Accessibility</a></li>
+              </ul>
             </li>
-          </ul>
+            <li class="index__group">
+              <a class="index__head" href="#outcomes"><span class="index__num">04</span> Outcomes</a>
+              <ul class="index__items">
+                <li><a class="index__link" href="#solution">Solution</a></li>
+                <li><a class="index__link" href="#impact">Impact</a></li>
+              </ul>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="case__content">
+          <div class="group" id="context">
+            <p class="group__label"><span class="group__num">01</span> Context</p>
+
+          <section class="section" id="problem">
+            <h2 class="section__title">The Problem</h2>
+            <div class="prose prose--problem">
+              <p>
+                <span
+                  >Pepper Advantage was rebranding, but its products had grown one by one, each with its
+                  own colours, type and components.</span
+                >{' '}<span class="prose__soft"
+                  >Portal, Insights, Catalyst, Allocate, Originate, Collateral and Citadel looked and
+                  behaved like seven different companies. This made it nearly impossible to:</span
+                >
+              </p>
+              <ul>
+                <li>
+                  Roll out the new brand consistently,{' '}<span class="prose__soft"
+                    >without redesigning every product screen by screen.</span
+                  >
+                </li>
+                <li>
+                  Ship features fast,{' '}<span class="prose__soft"
+                    >because designers and engineers kept rebuilding the same buttons, inputs and
+                    tables, each with slightly different states.</span
+                  >
+                </li>
+                <li>
+                  Guarantee accessible, readable financial data,{' '}<span class="prose__soft"
+                    >since contrast, figures and states were never checked the same way across
+                    products. [Confirm: was accessibility a known issue before?]</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="section" id="role">
+            <h2 class="section__title">My Role</h2>
+            <p class="prose prose--role">
+              <span
+                >As Data Product Designer at Pepper Advantage, I created Continuum, the design system
+                behind the rebrand.</span
+              >{' '}<span class="prose__soft"
+                >I defined its foundations, semantic tokens and component library in Figma, and set the
+                rules for how every product screen is built. [Confirm: team size, who you worked with,
+                timeline.]</span
+              >
+            </p>
+          </section>
+          </div>
+
+          <div class="group" id="process-group">
+            <p class="group__label"><span class="group__num">02</span> Process</p>
+
+          <section class="section" id="process">
+            <h2 class="section__title">How I solved it</h2>
+            <ol class="cards">
+              <li>
+                <ProcessCard step={1} title="Audit" tone="warm">
+                  <p>
+                    [Confirm: an audit of the existing products revealed N button styles, N greys and N
+                    type sizes in use.] Instead of restyling each product, I set out to build one system
+                    every product could adopt.
+                  </p>
+                </ProcessCard>
+              </li>
+              <li>
+                <ProcessCard step={2} title="Foundations" tone="dark">
+                  <p>
+                    I translated the new brand into a teal-blue ramp, with #004353 as the primary action
+                    colour, plus nine-step colour ramps, ten type styles in DM Sans and Inter, one
+                    outlined icon set (Lineicons, 20px) and fixed size and radius scales.
+                  </p>
+                </ProcessCard>
+              </li>
+              <li>
+                <ProcessCard step={3} title="Tokens" tone="cool">
+                  <p>
+                    Primitive colours sit underneath and semantic tokens per component (buttons, inputs,
+                    cards, tables, tabs, snackbars and more) sit on top. Colour and sizing tokens live in
+                    separate collections.
+                  </p>
+                </ProcessCard>
+              </li>
+              <li>
+                <ProcessCard step={4} title="States & Accessibility" tone="muted">
+                  <p>
+                    Every interactive component ships with default, hover, selected, disabled and error
+                    states, and every pair of colours was checked against WCAG AA.
+                  </p>
+                </ProcessCard>
+              </li>
+            </ol>
+          </section>
+          </div>
+
+          <div class="group" id="decisions">
+            <p class="group__label"><span class="group__num">03</span> Decisions</p>
+
+          <section class="section" id="why-tokens">
+            <h2 class="section__title">Why semantic tokens on top of primitives?</h2>
+            <div class="prose prose--why">
+              <p>
+                A rebrand is the moment a company learns how expensive hard-coded colours are. I
+                separated what a colour is from what it does. This allowed us to:
+              </p>
+              <ul>
+                <li>
+                  Change the brand once and see it everywhere,{' '}<span class="prose__soft"
+                    >without hunting hex values across seven products.</span
+                  >
+                </li>
+                <li>
+                  Give designers and engineers one shared language,{' '}<span class="prose__soft"
+                    >so “button primary hover” means the same thing in Figma and in code.</span
+                  >
+                </li>
+                <li>
+                  Keep every state predictable,{' '}<span class="prose__soft"
+                    >because each component has its own tokens for hover, selected, disabled and
+                    error.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="section" id="why-type">
+            <h2 class="section__title">Why two typefaces?</h2>
+            <p class="prose prose--why">
+              <span
+                >DM Sans gives titles the character of the new brand, while Inter stays legible at the
+                small sizes financial screens need.</span
+              >{' '}<span class="prose__soft"
+                >Inter also has same-width (tabular) figures, so balances and amounts line up in tables
+                and are easy to compare at a glance.</span
+              >
+            </p>
+          </section>
+
+          <section class="section" id="why-accessibility">
+            <h2 class="section__title">Why accessibility as a rule, not a review?</h2>
+            <div class="prose prose--why">
+              <p>
+                Pepper Advantage products are used by customers checking their loans and by teams making
+                credit decisions. [Confirm: regulatory context, e.g. UK Consumer Duty.]
+              </p>
+              <p class="prose__soft">
+                I checked every token pair against WCAG AA (4.5:1 for text, 3:1 for controls and chart
+                marks) and documented the known misses. For example, the bright brand blue #009cb0
+                reaches only 3.29:1 on white, so data lines and points use the darker #006172 instead.
+              </p>
+            </div>
+          </section>
+          </div>
+
+          <div class="group" id="outcomes">
+            <p class="group__label"><span class="group__num">04</span> Outcomes</p>
+
+          <section class="section" id="solution">
+            <h2 class="section__title">Solution</h2>
+            <ul class="prose prose--solution">
+              <li>One brand applied across [seven] products through a single Figma library.</li>
+              <li>A two-layer token system: primitive colours and semantic tokens per component.</li>
+              <li>Ten type styles with clear rules for when to use each.</li>
+              <li>One icon set, size scale and radius scale.</li>
+              <li>Components with every state designed and tested for WCAG AA.</li>
+            </ul>
+          </section>
+
+          <section class="section" id="impact">
+            <h2 class="section__title">Impact</h2>
+            <ul class="prose prose--impact">
+              <li>
+                Business: [The rebrand reached N products in N months.] Teams could restyle the whole
+                suite by changing tokens instead of redesigning screens.{' '}<span class="prose__soft"
+                  >[Add any figure: design time saved, fewer UI tickets, faster handoff.]</span
+                >
+              </li>
+              <li>
+                Internal team: Designers and engineers now build from the same components and names.{' '}<span
+                  class="prose__soft"
+                  >[Confirm: engineering adopted the tokens in code.] This made new work faster to
+                  design, review and ship.</span
+                >
+              </li>
+            </ul>
+          </section>
+          </div>
+
         </div>
-      </section>
-
-      <section class="section section--end">
-        <h2 class="section__title">My Role</h2>
-        <p class="prose prose--role">
-          <span
-            >As Data Product Designer at Pepper Advantage, I created Continuum, the design system
-            behind the rebrand.</span
-          >{' '}<span class="prose__soft"
-            >I defined its foundations, semantic tokens and component library in Figma, and set the
-            rules for how every product screen is built. [Confirm: team size, who you worked with,
-            timeline.]</span
-          >
-        </p>
-      </section>
-
-      <section class="section">
-        <h2 class="section__title">How I solved it</h2>
-        <ol class="cards">
-          <li>
-            <ProcessCard step={1} title="Audit" tone="warm">
-              <p>
-                [Confirm: an audit of the existing products revealed N button styles, N greys and N
-                type sizes in use.] Instead of restyling each product, I set out to build one system
-                every product could adopt.
-              </p>
-            </ProcessCard>
-          </li>
-          <li>
-            <ProcessCard step={2} title="Foundations" tone="dark">
-              <p>
-                I translated the new brand into a teal-blue ramp, with #004353 as the primary action
-                colour, plus nine-step colour ramps, ten type styles in DM Sans and Inter, one
-                outlined icon set (Lineicons, 20px) and fixed size and radius scales.
-              </p>
-            </ProcessCard>
-          </li>
-          <li>
-            <ProcessCard step={3} title="Tokens" tone="cool">
-              <p>
-                Primitive colours sit underneath and semantic tokens per component (buttons, inputs,
-                cards, tables, tabs, snackbars and more) sit on top. Colour and sizing tokens live in
-                separate collections.
-              </p>
-            </ProcessCard>
-          </li>
-          <li>
-            <ProcessCard step={4} title="States & Accessibility" tone="muted">
-              <p>
-                Every interactive component ships with default, hover, selected, disabled and error
-                states, and every pair of colours was checked against WCAG AA.
-              </p>
-            </ProcessCard>
-          </li>
-        </ol>
-      </section>
-
-      <section class="section section--end">
-        <h2 class="section__title section__title--end">
-          Why semantic tokens on top of primitives?
-        </h2>
-        <div class="prose prose--why">
-          <p>
-            A rebrand is the moment a company learns how expensive hard-coded colours are. I
-            separated what a colour is from what it does. This allowed us to:
-          </p>
-          <ul>
-            <li>
-              Change the brand once and see it everywhere,{' '}<span class="prose__soft"
-                >without hunting hex values across seven products.</span
-              >
-            </li>
-            <li>
-              Give designers and engineers one shared language,{' '}<span class="prose__soft"
-                >so “button primary hover” means the same thing in Figma and in code.</span
-              >
-            </li>
-            <li>
-              Keep every state predictable,{' '}<span class="prose__soft"
-                >because each component has its own tokens for hover, selected, disabled and
-                error.</span
-              >
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section__title">Why two typefaces?</h2>
-        <p class="prose prose--why">
-          <span
-            >DM Sans gives titles the character of the new brand, while Inter stays legible at the
-            small sizes financial screens need.</span
-          >{' '}<span class="prose__soft"
-            >Inter also has same-width (tabular) figures, so balances and amounts line up in tables
-            and are easy to compare at a glance.</span
-          >
-        </p>
-      </section>
-
-      <section class="section section--end">
-        <h2 class="section__title section__title--end">
-          Why accessibility as a rule, not a review?
-        </h2>
-        <div class="prose prose--why">
-          <p>
-            Pepper Advantage products are used by customers checking their loans and by teams making
-            credit decisions. [Confirm: regulatory context, e.g. UK Consumer Duty.]
-          </p>
-          <p class="prose__soft">
-            I checked every token pair against WCAG AA (4.5:1 for text, 3:1 for controls and chart
-            marks) and documented the known misses. For example, the bright brand blue #009cb0
-            reaches only 3.29:1 on white, so data lines and points use the darker #006172 instead.
-          </p>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section__title">Solution</h2>
-        <ul class="prose prose--solution">
-          <li>One brand applied across [seven] products through a single Figma library.</li>
-          <li>A two-layer token system: primitive colours and semantic tokens per component.</li>
-          <li>Ten type styles with clear rules for when to use each.</li>
-          <li>One icon set, size scale and radius scale.</li>
-          <li>Components with every state designed and tested for WCAG AA.</li>
-        </ul>
-      </section>
-
-      <section class="section">
-        <h2 class="section__title">Impact</h2>
-        <ul class="prose prose--impact">
-          <li>
-            Business: [The rebrand reached N products in N months.] Teams could restyle the whole
-            suite by changing tokens instead of redesigning screens.{' '}<span class="prose__soft"
-              >[Add any figure: design time saved, fewer UI tickets, faster handoff.]</span
-            >
-          </li>
-          <li>
-            Internal team: Designers and engineers now build from the same components and names.{' '}<span
-              class="prose__soft"
-              >[Confirm: engineering adopted the tokens in code.] This made new work faster to
-              design, review and ship.</span
-            >
-          </li>
-        </ul>
-      </section>
+      </div>
 
       <MoreProjects current="continuum" />
     </main>
@@ -254,10 +309,6 @@ import ProcessCard from '../../components/project/ProcessCard.astro';
     gap: var(--space-2);
   }
 
-  /* Dos secciones se alinean a la derecha en el diseño. */
-  .section--end {
-    align-items: flex-end;
-  }
 
   .section__title {
     margin: 0;
@@ -344,71 +395,248 @@ import ProcessCard from '../../components/project/ProcessCard.astro';
      Escritorio
      ============================================================ */
 
-  @media (min-width: 1200px) {
-    /* Medidas de línea del frame de escritorio. */
-    .prose--problem {
-      max-width: 702px;
-    }
+  /* ---------- Hueco de la imagen principal ---------- */
 
-    .prose--role {
-      max-width: 735px;
-    }
+  .intro__frame {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border: 1px dashed #cfcfcf;
+    background-color: #f2f2f2;
+  }
 
-    .prose--why {
-      max-width: 920px;
-    }
+  .intro__frame-label {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: var(--weight-regular);
+  }
 
-    .prose--impact {
-      max-width: 889px;
-    }
+  /* ---------- Cuerpo con índice ---------- */
 
-    .section__title--end {
-      text-align: right;
-    }
+  .case {
+    display: flex;
+    flex-direction: column;
+  }
 
-    .cards {
-      grid-template-columns: repeat(4, 1fr);
+  .case__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-band);
+    min-width: 0;
+  }
+
+  /* Cada grupo del índice (01 Context, 02 Process...) */
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-band);
+  }
+
+  .group__label {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: var(--text-body);
+    font-weight: var(--weight-medium);
+  }
+
+  /* El rótulo va pegado al primer título del grupo, no a una banda. */
+  .group__label + .section {
+    margin-top: calc(var(--space-2) - var(--space-band));
+  }
+
+  .group__num {
+    margin-right: 0.35em;
+    color: var(--color-brand);
+  }
+
+  /* Al saltar desde el índice, el título no queda pegado al borde. */
+  .group,
+  .section {
+    scroll-margin-top: var(--space-band);
+  }
+
+  /* El índice solo aparece en escritorio, donde hay sitio a la izquierda. */
+  .case__index {
+    display: none;
+  }
+
+  .index,
+  .index__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .index {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .index__items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .index__head,
+  .index__link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+
+  .index__head {
+    font-weight: var(--weight-medium);
+  }
+
+  .index__num {
+    margin-right: 0.5em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* El punto activo es un cuadrado morado, como el cursor: entra desde
+     la izquierda y empuja el texto. */
+  .index__link::before {
+    content: '';
+    flex-shrink: 0;
+    width: 0;
+    height: 6px;
+    margin-right: 0;
+    background-color: var(--color-brand);
+    transition:
+      width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin-right 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .index__link[aria-current='true']::before {
+    width: 6px;
+    margin-right: 8px;
+  }
+
+  .index__link[aria-current='true'],
+  .index__group[data-activo] .index__head {
+    color: var(--color-ink);
+  }
+
+  .index__head:focus-visible,
+  .index__link:focus-visible {
+    color: var(--color-ink);
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .index__head:hover,
+    .index__link:hover {
+      color: var(--color-ink);
     }
   }
+
   /* ============================================================
-     Rejilla de 12 columnas (desde 900px)
-     Todo se alinea a las mismas líneas que la portada: los textos
-     ocupan siempre 7 columnas, a la izquierda (1–7) o a la derecha
-     (6–12), y las imágenes que no van a todo el ancho también caen en
-     esas 7 columnas. Así todos los bloques de texto miden lo mismo.
+     Escritorio: índice fijo en las 3 primeras columnas de una rejilla
+     de 12 y el contenido en las 9 restantes. Los textos miden como
+     mucho 7 de esas columnas, igual que en el resto de proyectos.
      ============================================================ */
 
-  @media (min-width: 900px) {
-    .section {
+  @media (min-width: 1200px) {
+    .case {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       column-gap: var(--space-3);
-      row-gap: var(--space-3);
+      align-items: start;
     }
 
-    .section > :global(*) {
-      grid-column: 1 / -1;
+    .case__index {
+      display: block;
+      position: sticky;
+      top: var(--space-band);
+      grid-column: 1 / span 3;
+    }
+
+    .case__content {
+      grid-column: 4 / -1;
     }
 
     .section__title,
     .prose {
-      grid-column: 1 / span 7;
+      max-width: 46rem;
     }
 
-    .section--end .section__title,
-    .section--end .prose {
-      grid-column: 6 / -1;
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
     }
+  }
 
-    .section__title--end {
-      text-align: left;
-    }
-
-    .prose--problem,
-    .prose--role,
-    .prose--why,
-    .prose--impact {
-      max-width: none;
+  @media (min-width: 1600px) {
+    .cards {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
 </style>
+
+<script>
+  /* Índice lateral: marca el apartado que se está leyendo y su grupo.
+     El activo es el último apartado cuyo título ya ha pasado el primer
+     cuarto de la pantalla. */
+  document.addEventListener('astro:page-load', () => {
+    const indice = document.querySelector<HTMLElement>('[data-indice]');
+    if (!indice) return;
+
+    const enlaces = Array.from(indice.querySelectorAll<HTMLAnchorElement>('.index__link'));
+    const apartados = enlaces
+      .map((a) => document.getElementById(a.hash.slice(1)))
+      .filter((el): el is HTMLElement => el !== null);
+
+    let pendiente = false;
+    const actualizar = () => {
+      pendiente = false;
+      const linea = window.innerHeight / 4;
+      let activo = 0;
+      apartados.forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= linea) activo = i;
+      });
+      /* Al final de la página, el último apartado aunque no llegue. */
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        activo = apartados.length - 1;
+      }
+      enlaces.forEach((a, i) => {
+        if (i === activo) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      indice.querySelectorAll('.index__group').forEach((g) => {
+        g.toggleAttribute('data-activo', g.contains(enlaces[activo]));
+      });
+    };
+
+    const pedir = () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(actualizar);
+    };
+
+    /* Salto suave al pulsar, salvo con movimiento reducido. */
+    indice.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      const destino = a && document.getElementById(a.hash.slice(1));
+      if (!destino) return;
+      e.preventDefault();
+      const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      destino.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
+      history.replaceState(null, '', a.hash);
+    });
+
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    document.addEventListener('astro:before-swap', () => {
+      window.removeEventListener('scroll', pedir);
+      window.removeEventListener('resize', pedir);
+    }, { once: true });
+    actualizar();
+  });
+</script>
