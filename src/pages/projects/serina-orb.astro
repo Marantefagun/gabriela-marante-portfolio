@@ -128,7 +128,7 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
 
           <p class="group__label"><span class="group__num">02</span> Concept</p>
 
-          <section class="section section--end" id="value">
+          <section class="section" id="value">
             <h2 class="section__title">Value proposition</h2>
             <ol class="value">
               <li>
@@ -194,7 +194,7 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
             </div>
           </section>
 
-          <section class="section section--end" id="vital-signs">
+          <section class="section" id="vital-signs">
             <h2 class="section__title section__title--narrow">Vital signs monitoring by area</h2>
             <p class="prose prose--vitals">
               Each area of the Serina Orb journey is designed to support different vital signs — heart,
@@ -343,10 +343,6 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
     gap: var(--space-2);
   }
 
-  /* Dos secciones alinean su contenido a la derecha en el diseño. */
-  .section--end {
-    align-items: flex-end;
-  }
 
   .section__title {
     margin: 0;
@@ -604,8 +600,8 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
   }
 
   /* ---------- Rejilla de 12 columnas (escritorio) ----------
-     Igual que en Data Integration Flows: los textos ocupan siempre 7
-     columnas, a la izquierda o, en las secciones --end, a la derecha. */
+     Con el índice lateral, todo arranca a la izquierda: los textos
+     ocupan siempre las 7 primeras columnas del contenido. */
   @media (min-width: 900px) {
     .section {
     display: grid;
@@ -623,10 +619,6 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
       grid-column: 1 / span 7;
     }
 
-    .section--end .section__title,
-    .section--end .prose {
-      grid-column: 6 / -1;
-    }
 
     .section--overview,
     .prose--healthcare,
