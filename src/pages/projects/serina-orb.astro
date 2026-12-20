@@ -474,9 +474,16 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
     gap: var(--space-3);
   }
 
+  /* Las dos capturas tienen proporciones distintas (0,94 y 0,81): las
+     dos usan el marco de la más ancha y la más alta se recorta por
+     abajo, así no se corta texto por los lados. */
   .awards__image {
+    display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 1678 / 1786;
+    object-fit: cover;
+    object-position: top;
     border: 1px solid #d0d0d0;
     box-shadow: 8px 9px 28.5px 5px rgb(0 0 0 / 0.15);
   }
@@ -509,16 +516,11 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "overview", "
       min-width: 0;
     }
 
+    /* Uno al lado del otro, a partes iguales y hasta el margen derecho
+       de la página. */
     .awards {
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      padding: 19px 81px;
-    }
-
-    .awards__image {
-      width: auto;
-      max-width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     /* Las tres tarjetas se solapan en cascada. Las proporciones salen
