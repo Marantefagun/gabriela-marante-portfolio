@@ -5,6 +5,7 @@
    y el mismo hover que en la home. */
 import ProjectTile from '../ProjectTile.astro';
 
+import continuum from '../../assets/projects/continuum.webp';
 import graphext1 from '../../assets/projects/graphext-1.webp';
 import graphext2 from '../../assets/projects/graphext-2.webp';
 import serinaOrb from '../../assets/projects/serina-orb.webp';
@@ -19,6 +20,12 @@ const { current } = Astro.props;
 
 /* Mismo orden, nombres y textos alternativos que en la home. */
 const todos = [
+  {
+    slug: 'continuum',
+    title: 'Continuum',
+    image: continuum,
+    alt: 'Portada de Continuum Technologies, Product Design System, sobre un degradado de blanco a azul eléctrico y negro.',
+  },
   {
     slug: 'data-integration-flows',
     title: 'Data Integration Flows',
