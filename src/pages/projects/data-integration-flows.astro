@@ -222,7 +222,8 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "problem", "l
                 class="figure figure--bordered"
                 src={connections1}
                 alt="Formulario de creación de una conexión en Graphext."
-                widths={[400, 800, 1600]}
+                widths={[800, 1200, 1600, 2400]}
+                quality={90}
                 sizes={ancho}
               />
               <p class="note">*Fill form information and save the connection.</p>
@@ -233,7 +234,8 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "problem", "l
                 class="figure figure--bordered"
                 src={connections2}
                 alt="Generación de SQL con IA a partir de una petición en lenguaje natural."
-                widths={[400, 800, 1600]}
+                widths={[800, 1200, 1600, 2400]}
+                quality={90}
                 sizes={ancho}
               />
               <p class="note">*Select “Generate SQL with AI” and write request.</p>
@@ -630,8 +632,10 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "problem", "l
     .section__title,
     .prose,
     .wire__heading,
+    /* "Connect your data" va a todo el ancho del contenido, como las
+       capturas que lo siguen. */
     .integrations {
-      grid-column: 1 / span 7;
+      grid-column: 1 / -1;
     }
 
     .section--end .section__title,

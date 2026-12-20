@@ -14,7 +14,7 @@ const { name, description, logo } = Astro.props;
 ---
 
 <div class="integration">
-  <Image class="integration__logo" src={logo} alt="" width={58} height={58} loading="eager" />
+  <Image class="integration__logo" src={logo} alt="" width={58} height={58} densities={[1, 2, 3]} loading="eager" />
   <div class="integration__text">
     <p class="integration__name">{name}</p>
     <p class="integration__description">{description}</p>

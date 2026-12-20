@@ -180,8 +180,9 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
                   class="shot__image"
                   src={step1}
                   alt="Pantalla de inicio de Nuba con el botón de grabar."
-                  widths={[400, 800, 1600]}
-                  sizes={medio}
+                  widths={[800, 1200, 1728]}
+                  quality={90}
+                  sizes={ancho}
                 />
               </div>
             </div>
@@ -193,8 +194,9 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
                   class="shot__image"
                   src={step2}
                   alt="Grabación en curso, con el botón para detener y guardar."
-                  widths={[400, 800, 1600]}
-                  sizes={medio}
+                  widths={[800, 1200, 1728]}
+                  quality={90}
+                  sizes={ancho}
                 />
               </div>
               <p class="prose prose--flow">
@@ -215,8 +217,9 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
                   class="shot__image"
                   src={step3}
                   alt="Grabación y transcripción guardadas, con el botón de continuar."
-                  widths={[400, 800, 1600]}
-                  sizes={medio}
+                  widths={[800, 1200, 1728]}
+                  quality={90}
+                  sizes={ancho}
                 />
               </div>
             </div>
@@ -228,8 +231,9 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
                   class="shot__image"
                   src={step4}
                   alt="Informe resumen de la consulta generado por Nuba."
-                  widths={[400, 800, 1600]}
-                  sizes={medio}
+                  widths={[800, 1200, 1728]}
+                  quality={90}
+                  sizes={ancho}
                 />
               </div>
               <ul class="prose prose--flow prose__soft summary">
@@ -652,8 +656,9 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
     .section__title,
     .prose,
     .credits,
+    /* Las capturas de los pasos van a todo el ancho del contenido. */
     .shot {
-      grid-column: 1 / span 7;
+      grid-column: 1 / -1;
     }
 
     .section--end .section__title,
