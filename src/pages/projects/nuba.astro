@@ -688,27 +688,19 @@ const indice = [{"num": "01", "label": "Context", "items": [{"id": "why-ux", "la
     }
   }
 
-  /* Las tarjetas de dato mantienen su composición 2 + 1 (dos arriba y
-     la tercera debajo, a la derecha), en las mismas 7 primeras columnas
-     que el texto: con el índice lateral todo arranca a la izquierda. El
-     texto se ajusta a ese tamaño. */
+  /* Las tres tarjetas de dato van en una sola fila, a todo el ancho del
+     contenido (junto al índice lateral). El texto se ajusta a ese
+     tamaño. */
   @media (min-width: 900px) {
     .stats {
-      --columna: calc((100% - 11 * var(--space-3)) / 12);
-
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-3);
-      margin-right: calc(5 * (var(--columna) + var(--space-3)));
     }
 
     .stats > :global(*) {
       flex: none;
       aspect-ratio: 400.412 / 325.026;
-    }
-
-    .stats > :global(:nth-child(3)) {
-      grid-column: 2;
     }
 
     .stats :global(.stat .stat__label) {
