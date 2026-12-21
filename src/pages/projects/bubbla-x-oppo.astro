@@ -54,6 +54,22 @@ const medio = '(min-width: 1200px) 660px, (min-width: 768px) calc(100vw - 80px),
         </div>
       </section>
 
+      <section class="reel">
+        <video
+          class="reel__video"
+          src="/videos/bubbla-oppo.mp4"
+          poster="/videos/bubbla-oppo-poster.jpg"
+          width="1280"
+          height="720"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Vídeo de presentación de Bubbla: cómo usa tu ubicación para mostrar tres patrones de datos ambientales en la pantalla exterior del OPPO Find N2 Flip."
+        ></video>
+      </section>
+
       <section class="awards">
         <h2 class="awards__title">Award winner</h2>
         <p class="awards__text">
@@ -169,6 +185,22 @@ const medio = '(min-width: 1200px) 660px, (min-width: 768px) calc(100vw - 80px),
     height: 100%;
     max-width: none;
     object-fit: cover;
+  }
+
+  /* ---------- Vídeo, entre los móviles y el premio ---------- */
+
+  .reel {
+    display: flex;
+    justify-content: center;
+  }
+
+  .reel__video {
+    display: block;
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background-color: #fff;
   }
 
   /* ---------- Premio ---------- */
