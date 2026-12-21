@@ -8,6 +8,7 @@ import Layout from '../../layouts/Layout.astro';
 import hero from '../../assets/projects/continuum/hero.png';
 import semanticTokens from '../../assets/projects/continuum/semantic-tokens.png';
 import typography from '../../assets/projects/continuum/typography.png';
+import accessibility from '../../assets/projects/continuum/accessibility.png';
 import SiteNav from '../../components/SiteNav.astro';
 import MoreProjects from '../../components/project/MoreProjects.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
@@ -227,6 +228,14 @@ const indice = [
                 reaches only 3.29:1 on white, so data lines and points use the darker #006172 instead.
               </p>
             </div>
+            <Image
+              class="figure figure--tokens"
+              src={accessibility}
+              alt="Página Buttons del design system en Figma con las variantes primaria, secundaria y terciaria en modo claro y oscuro, y el plugin Stark comprobando el botón primario: contraste 14,9:1, que pasa AA y AAA."
+              widths={[800, 1200, 1600, 2520]}
+              sizes="(min-width: 1200px) 60vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+              quality={90}
+            />
           </section>
           </div>
 
