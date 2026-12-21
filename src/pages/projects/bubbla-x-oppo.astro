@@ -52,8 +52,11 @@ const medio = '(min-width: 1200px) 660px, (min-width: 768px) calc(100vw - 80px),
             sizes={medio}
           />
         </div>
+      </section>
+
+      <section class="reel">
         <video
-          class="intro__video"
+          class="reel__video"
           src="/videos/bubbla-oppo.mp4"
           poster="/videos/bubbla-oppo-poster.jpg"
           width="1280"
@@ -184,9 +187,17 @@ const medio = '(min-width: 1200px) 660px, (min-width: 768px) calc(100vw - 80px),
     object-fit: cover;
   }
 
-  .intro__video {
+  /* ---------- Vídeo, entre los móviles y el premio ---------- */
+
+  .reel {
+    display: flex;
+    justify-content: center;
+  }
+
+  .reel__video {
     display: block;
     width: 100%;
+    max-width: 880px;
     height: auto;
     aspect-ratio: 16 / 9;
     background-color: #fff;
