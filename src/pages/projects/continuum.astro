@@ -40,8 +40,8 @@ const indice = [
     <main class="main" data-scroll-suave>
       <header class="intro">
         <div class="intro__heading">
-          <h1 class="intro__title">Continuum</h1>
-          <p class="intro__subtitle">One design system for the Pepper Advantage rebrand</p>
+          <h1 class="intro__title">Continuum Design System</h1>
+          <p class="intro__subtitle">One source of truth for the Pepper Advantage rebrand</p>
         </div>
         <Image
           class="figure"
@@ -87,8 +87,8 @@ const indice = [
                 </li>
                 <li>
                   Guarantee accessible, readable financial data,{' '}<span class="prose__soft"
-                    >since contrast, figures and states were never checked the same way across
-                    products. [Confirm: was accessibility a known issue before?]</span
+                    >since contrast had never been studied for shapes, colour or text, not even for
+                    data.</span
                   >
                 </li>
               </ul>
@@ -103,8 +103,11 @@ const indice = [
                 behind the rebrand.</span
               >{' '}<span class="prose__soft"
                 >I defined its foundations, semantic tokens and component library in Figma, and set the
-                rules for how every product screen is built. [Confirm: team size, who you worked with,
-                timeline.]</span
+                rules for how every product screen is built. I shipped the first version in one month:
+                light mode, with the first three states for buttons, snackbars, breadcrumbs, cards and
+                simple headers. Over the rest of the year I kept maintaining and revising it, adding new
+                components, accessibility, states, documentation and prototypes of product scenarios to
+                test the UX. I led a team of three designers, who gave feedback on the system.</span
               >
             </p>
           </section>
@@ -119,9 +122,10 @@ const indice = [
               <li>
                 <ProcessCard step={1} title="Audit" tone="warm">
                   <p>
-                    [Confirm: an audit of the existing products revealed N button styles, N greys and N
-                    type sizes in use.] Instead of restyling each product, I set out to build one system
-                    every product could adopt.
+                    An audit of the existing products showed almost no colour studies, just three
+                    buttons, isolated information and inconsistent text. There was no Figma hierarchy, no
+                    tokens and not even component instances. Instead of restyling each product, I set out
+                    to build one system every product could adopt.
                   </p>
                 </ProcessCard>
               </li>
@@ -130,7 +134,8 @@ const indice = [
                   <p>
                     I translated the new brand into a teal-blue ramp, with #004353 as the primary action
                     colour, plus nine-step colour ramps, ten type styles in DM Sans and Inter, one
-                    outlined icon set (Lineicons, 20px) and fixed size and radius scales.
+                    outlined icon set (I started from Lineicons, then derived the styles and enhanced them
+                    with AI) and fixed size and radius scales.
                   </p>
                 </ProcessCard>
               </li>
@@ -220,7 +225,8 @@ const indice = [
             <div class="prose prose--why">
               <p>
                 Pepper Advantage products are used by customers checking their loans and by teams making
-                credit decisions. [Confirm: regulatory context, e.g. UK Consumer Duty.]
+                credit decisions, and they fall under the UK’s Consumer Duty, so every screen has to be
+                clear for every customer.
               </p>
               <p class="prose__soft">
                 I checked every token pair against WCAG AA (4.5:1 for text, 3:1 for controls and chart
@@ -245,7 +251,7 @@ const indice = [
           <section class="section" id="solution">
             <h2 class="section__title">Solution</h2>
             <ul class="prose prose--solution">
-              <li>One brand applied across [seven] products through a single Figma library.</li>
+              <li>One brand applied across seven products through a single Figma library.</li>
               <li>A two-layer token system: primitive colours and semantic tokens per component.</li>
               <li>Ten type styles with clear rules for when to use each.</li>
               <li>One icon set, size scale and radius scale.</li>
@@ -257,16 +263,19 @@ const indice = [
             <h2 class="section__title">Impact</h2>
             <ul class="prose prose--impact">
               <li>
-                Business: [The rebrand reached N products in N months.] Teams could restyle the whole
-                suite by changing tokens instead of redesigning screens.{' '}<span class="prose__soft"
-                  >[Add any figure: design time saved, fewer UI tickets, faster handoff.]</span
+                Business: The rebrand reached 5 products in 6 months during 2026. Teams could restyle
+                the whole suite by changing tokens instead of redesigning screens.{' '}<span
+                  class="prose__soft"
+                  >Handoff got faster, and so did demos to clients, because the components were already
+                  built for use and quick changes.</span
                 >
               </li>
               <li>
                 Internal team: Designers and engineers now build from the same components and names.{' '}<span
                   class="prose__soft"
-                  >[Confirm: engineering adopted the tokens in code.] This made new work faster to
-                  design, review and ship.</span
+                  >The token library lives both in Figma and in code, replicated in the Syncfusion
+                  libraries. This saved design time and made new work faster to design, review and
+                  ship.</span
                 >
               </li>
             </ul>
