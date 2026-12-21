@@ -14,6 +14,9 @@ import createNl from '../../assets/projects/ai-metrics/create-nl.webp';
 import validation from '../../assets/projects/ai-metrics/validation.webp';
 
 const anchoCompleto = '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)';
+
+import ProjectIndex from '../../components/project/ProjectIndex.astro';
+const indice = [{"num": "01", "label": "Context", "items": [{"id": "problem", "label": "The Problem"}, {"id": "role", "label": "My Role"}]}, {"num": "02", "label": "Process", "items": [{"id": "process", "label": "Design process"}]}, {"num": "03", "label": "Solution", "items": [{"id": "solution", "label": "Solution"}]}, {"num": "04", "label": "Outcomes", "items": [{"id": "impact", "label": "Impact"}]}];
 ---
 
 <Layout
@@ -37,236 +40,249 @@ const anchoCompleto = '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)
         />
       </header>
 
-      <section class="section">
-        <h2 class="section__title">The Problem</h2>
-        <div class="problem">
-          <p class="prose">
-            <span
-              >Business clients often struggled to generate meaningful metrics because they didn’t
-              always know what to look for in their data.</span
-            >{' '}<span class="prose__soft"
-              >This lack of direction made it difficult to define and create the metrics that would
-              unlock valuable insights, leading to frustration and limiting the value they could
-              extract from the platform.</span
-            >
-          </p>
-          <Image
-            class="problem__diagram"
-            src={problem}
-            alt="Diagrama del recorrido del cliente al intentar crear métricas."
-            widths={[400, 800, 1600, 2400]}
-            sizes={anchoCompleto}
-          />
-        </div>
-      </section>
+      <div class="case">
+        <ProjectIndex groups={indice} />
 
-      <section class="section section--narrow">
-        <h2 class="section__title">My role</h2>
-        <p class="prose">
-          <span
-            >As Product Designer, I worked with development and business teams to create an
-            AI-powered, no-code interaction</span
-          >{' '}<span class="prose__soft"
-            >that guides users — especially those unsure where to start — by suggesting relevant
-            metrics based on their data.</span
-          >
-        </p>
-      </section>
+        <div class="case__content">
+          <p class="group__label"><span class="group__num">01</span> Context</p>
 
-      <section class="section">
-        <h2 class="section__title">Design process</h2>
-
-        <div class="process" data-proceso>
-          <svg class="process__ellipse" viewBox="0 0 596 595" fill="none" aria-hidden="true">
-            <ellipse
-              cx="298"
-              cy="297.5"
-              rx="278"
-              ry="277.5"
-              stroke="url(#trazo)"
-              stroke-width="40"
-              stroke-dasharray="8 8"></ellipse>
-            <defs>
-              <linearGradient
-                id="trazo"
-                x1="100.449"
-                y1="92.5531"
-                x2="502.283"
-                y2="493.869"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stop-color="#4f6bff" stop-opacity="0.37"></stop>
-                <stop offset="1" stop-color="#B5C1FF" stop-opacity="0.22"></stop>
-              </linearGradient>
-            </defs>
-          </svg>
-
-          <ol class="process__list">
-          <li class="process__item process__item--1">
-            <ProcessCard step={1} title="Briefing analysis" tone="warm">
-              <p>
-                User research revealed that the biggest challenge was users’ uncertainty about which
-                metrics to create or how to start their analysis.
+          <section class="section" id="problem">
+            <h2 class="section__title">The Problem</h2>
+            <div class="problem">
+              <p class="prose">
+                <span
+                  >Business clients often struggled to generate meaningful metrics because they didn’t
+                  always know what to look for in their data.</span
+                >{' '}<span class="prose__soft"
+                  >This lack of direction made it difficult to define and create the metrics that would
+                  unlock valuable insights, leading to frustration and limiting the value they could
+                  extract from the platform.</span
+                >
               </p>
-            </ProcessCard>
-          </li>
-          <li class="process__item process__item--2">
-            <ProcessCard step={2} title="Ideation" tone="dark">
-              <p>
-                Based on the feedback, I brainstormed several flows that would allow an AI assistant
-                to guide users from a point of uncertainty to concrete, valuable insights.
-              </p>
-            </ProcessCard>
-          </li>
-          <li class="process__item process__item--3">
-            <ProcessCard step={3} title="Prototype & Validation" tone="cool">
-              <p>
-                I made metric creation easily accessible by placing the entry point prominently on
-                the dataset’s Home page.
-              </p>
-              <p>
-                In designing the AI-assisted flow, I ensured users could still create manual metrics
-                with full functionality.
-              </p>
-            </ProcessCard>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-      <section class="section solution">
-        <div class="solution__intro">
-          <h2 class="section__title">Solution</h2>
-          <div class="prose">
-            <p>
-              <span
-                >The final design introduced an AI-powered assistant integrated into the metric
-                creation flow.</span
-              >{' '}<span class="prose__soft"
-                >Users could describe the metric they were interested in (e.g., “What are the average
-                sales by region?”), and the AI would:</span
-              >
-            </p>
-            <ol>
-              <li>Open metrics panel,</li>
-              <li>Parse a request,</li>
-              <li>Suggest an appropriate metric formula + display a visual preview of the result,</li>
-            </ol>
-            <p class="prose__soft">
-              *Users can refine or adjust their request using natural language.
-            </p>
-          </div>
-        </div>
-
-        <div class="step">
-          <StepTitle step={1} title="Access to metrics" />
-          <ul class="notes">
-            <li>Sidebar access for better visibility</li>
-          </ul>
-          <div class="access">
-            <div class="access__panel">
               <Image
-                class="access__panel-image"
-                src={panel}
-                alt="Panel lateral de métricas dentro de Graphext."
-                widths={[300, 600, 900]}
-                sizes="(min-width: 1200px) 423px, (min-width: 768px) 300px, calc(100vw - 32px)"
+                class="problem__diagram"
+                src={problem}
+                alt="Diagrama del recorrido del cliente al intentar crear métricas."
+                widths={[400, 800, 1600, 2400]}
+                sizes={anchoCompleto}
               />
             </div>
-            <Image
-              class="access__wide"
-              src={access}
-              alt="Vista del conjunto de datos con el acceso a métricas destacado."
-              widths={[400, 800, 1600]}
-              sizes="(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
-            />
+          </section>
+
+          <section class="section section--narrow" id="role">
+            <h2 class="section__title">My role</h2>
+            <p class="prose">
+              <span
+                >As Product Designer, I worked with development and business teams to create an
+                AI-powered, no-code interaction</span
+              >{' '}<span class="prose__soft"
+                >that guides users — especially those unsure where to start — by suggesting relevant
+                metrics based on their data.</span
+              >
+            </p>
+          </section>
+
+          <p class="group__label"><span class="group__num">02</span> Process</p>
+
+          <section class="section" id="process">
+            <h2 class="section__title">Design process</h2>
+
+            <div class="process" data-proceso>
+              <svg class="process__ellipse" viewBox="0 0 596 595" fill="none" aria-hidden="true">
+                <ellipse
+                  cx="298"
+                  cy="297.5"
+                  rx="278"
+                  ry="277.5"
+                  stroke="url(#trazo)"
+                  stroke-width="40"
+                  stroke-dasharray="8 8"></ellipse>
+                <defs>
+                  <linearGradient
+                    id="trazo"
+                    x1="100.449"
+                    y1="92.5531"
+                    x2="502.283"
+                    y2="493.869"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stop-color="#4f6bff" stop-opacity="0.37"></stop>
+                    <stop offset="1" stop-color="#B5C1FF" stop-opacity="0.22"></stop>
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <ol class="process__list">
+              <li class="process__item process__item--1">
+                <ProcessCard step={1} title="Briefing analysis" tone="warm">
+                  <p>
+                    User research revealed that the biggest challenge was users’ uncertainty about which
+                    metrics to create or how to start their analysis.
+                  </p>
+                </ProcessCard>
+              </li>
+              <li class="process__item process__item--2">
+                <ProcessCard step={2} title="Ideation" tone="dark">
+                  <p>
+                    Based on the feedback, I brainstormed several flows that would allow an AI assistant
+                    to guide users from a point of uncertainty to concrete, valuable insights.
+                  </p>
+                </ProcessCard>
+              </li>
+              <li class="process__item process__item--3">
+                <ProcessCard step={3} title="Prototype & Validation" tone="cool">
+                  <p>
+                    I made metric creation easily accessible by placing the entry point prominently on
+                    the dataset’s Home page.
+                  </p>
+                  <p>
+                    In designing the AI-assisted flow, I ensured users could still create manual metrics
+                    with full functionality.
+                  </p>
+                </ProcessCard>
+              </li>
+            </ol>
           </div>
-        </div>
+        </section>
 
-        <div class="step">
-          <StepTitle step={2} title="Create a new metric with NL" />
+          <p class="group__label"><span class="group__num">03</span> Solution</p>
 
-          <div class="define">
-            <div class="define__inner">
-              <p class="define__label">
-                <span class="define__icon" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none">
-                    <path
-                      d="M4.5 10C4.5 10.2822 4.6777 10.6621 5.00781 10.9922C5.33793 11.3223 5.71784 11.5 6 11.5V12.5C5.71784 12.5 5.33793 12.6777 5.00781 13.0078C4.6777 13.3379 4.5 13.7178 4.5 14H3.5C3.5 13.7178 3.3223 13.3379 2.99219 13.0078C2.66207 12.6777 2.28216 12.5 2 12.5V11.5C2.28216 11.5 2.66207 11.3223 2.99219 10.9922C3.3223 10.6621 3.5 10.2822 3.5 10H4.5ZM9.5 2C9.5 3.10457 10.3954 4 11.5 4V5C10.3954 5 9.5 5.89543 9.5 7H8.5C8.5 5.89543 7.60457 5 6.5 5V4C7.60457 4 8.5 3.10457 8.5 2H9.5Z"
-                      fill="currentColor"></path>
-                  </svg>
-                </span>
-                Define calculation with prompt:
-              </p>
-
-              <div class="prompt">
-                <p class="prompt__text">
-                  Which metric best shows how well my predictive models match real customer behavior?
+          <section class="section solution" id="solution">
+            <div class="solution__intro">
+              <h2 class="section__title">Solution</h2>
+              <div class="prose">
+                <p>
+                  <span
+                    >The final design introduced an AI-powered assistant integrated into the metric
+                    creation flow.</span
+                  >{' '}<span class="prose__soft"
+                    >Users could describe the metric they were interested in (e.g., “What are the average
+                    sales by region?”), and the AI would:</span
+                  >
                 </p>
-                <div class="prompt__buttons" aria-hidden="true">
-                  <span class="prompt__button"></span>
-                  <span class="prompt__button prompt__button--primary"></span>
-                </div>
+                <ol>
+                  <li>Open metrics panel,</li>
+                  <li>Parse a request,</li>
+                  <li>Suggest an appropriate metric formula + display a visual preview of the result,</li>
+                </ol>
+                <p class="prose__soft">
+                  *Users can refine or adjust their request using natural language.
+                </p>
               </div>
             </div>
-          </div>
 
-          <div class="framed">
-            <Image
-              class="framed__image"
-              src={createNl}
-              alt="Asistente de IA proponiendo una fórmula de métrica a partir de una pregunta."
-              widths={[400, 800, 1600, 2400]}
-              sizes={anchoCompleto}
-            />
-          </div>
+            <div class="step">
+              <StepTitle step={1} title="Access to metrics" />
+              <ul class="notes">
+                <li>Sidebar access for better visibility</li>
+              </ul>
+              <div class="access">
+                <div class="access__panel">
+                  <Image
+                    class="access__panel-image"
+                    src={panel}
+                    alt="Panel lateral de métricas dentro de Graphext."
+                    widths={[300, 600, 900]}
+                    sizes="(min-width: 1200px) 423px, (min-width: 768px) 300px, calc(100vw - 32px)"
+                  />
+                </div>
+                <Image
+                  class="access__wide"
+                  src={access}
+                  alt="Vista del conjunto de datos con el acceso a métricas destacado."
+                  widths={[400, 800, 1600]}
+                  sizes="(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+                />
+              </div>
+            </div>
+
+            <div class="step">
+              <StepTitle step={2} title="Create a new metric with NL" />
+
+              <div class="define">
+                <div class="define__inner">
+                  <p class="define__label">
+                    <span class="define__icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <path
+                          d="M4.5 10C4.5 10.2822 4.6777 10.6621 5.00781 10.9922C5.33793 11.3223 5.71784 11.5 6 11.5V12.5C5.71784 12.5 5.33793 12.6777 5.00781 13.0078C4.6777 13.3379 4.5 13.7178 4.5 14H3.5C3.5 13.7178 3.3223 13.3379 2.99219 13.0078C2.66207 12.6777 2.28216 12.5 2 12.5V11.5C2.28216 11.5 2.66207 11.3223 2.99219 10.9922C3.3223 10.6621 3.5 10.2822 3.5 10H4.5ZM9.5 2C9.5 3.10457 10.3954 4 11.5 4V5C10.3954 5 9.5 5.89543 9.5 7H8.5C8.5 5.89543 7.60457 5 6.5 5V4C7.60457 4 8.5 3.10457 8.5 2H9.5Z"
+                          fill="currentColor"></path>
+                      </svg>
+                    </span>
+                    Define calculation with prompt:
+                  </p>
+
+                  <div class="prompt">
+                    <p class="prompt__text">
+                      Which metric best shows how well my predictive models match real customer behavior?
+                    </p>
+                    <div class="prompt__buttons" aria-hidden="true">
+                      <span class="prompt__button"></span>
+                      <span class="prompt__button prompt__button--primary"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="framed">
+                <Image
+                  class="framed__image"
+                  src={createNl}
+                  alt="Asistente de IA proponiendo una fórmula de métrica a partir de una pregunta."
+                  widths={[400, 800, 1600, 2400]}
+                  sizes={anchoCompleto}
+                />
+              </div>
+            </div>
+
+            <div class="step">
+              <StepTitle step={3} title="Validate calculation" />
+              <Image
+                class="step__image"
+                src={validation}
+                alt="Pantalla de validación de la métrica generada, con su fórmula y vista previa."
+                widths={[400, 800, 1600, 2400]}
+                sizes={anchoCompleto}
+              />
+              <div class="prose">
+                <p class="prose__soft">Key design decisions included:</p>
+                <ul>
+                  <li>
+                    Conversational UI<span class="prose__soft">
+                      to create a more approachable and less intimidating experience.</span
+                    >
+                  </li>
+                  <li>
+                    Inline explanations<span class="prose__soft">
+                      to clearly show how the AI generated the metric.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="prose__soft">The option for </span>advanced users to manually adjust the
+                    formula<span class="prose__soft"> if desired.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <p class="group__label"><span class="group__num">04</span> Outcomes</p>
+
+          <section class="section section--narrow" id="impact">
+            <h2 class="section__title">Impact</h2>
+            <p class="prose">
+              <span
+                >User feedback showed increased confidence in data exploration, thanks to AI guidance
+                when users were unsure where to start.</span
+              >{' '}<span class="prose__soft"
+                >Fewer support tickets about metric creation indicated the feature effectively solved a
+                major pain point, helping Graphext empower non-technical users to extract valuable
+                insights independently.</span
+              >
+            </p>
+          </section>
         </div>
-
-        <div class="step">
-          <StepTitle step={3} title="Validate calculation" />
-          <Image
-            class="step__image"
-            src={validation}
-            alt="Pantalla de validación de la métrica generada, con su fórmula y vista previa."
-            widths={[400, 800, 1600, 2400]}
-            sizes={anchoCompleto}
-          />
-          <div class="prose">
-            <p class="prose__soft">Key design decisions included:</p>
-            <ul>
-              <li>
-                Conversational UI<span class="prose__soft">
-                  to create a more approachable and less intimidating experience.</span
-                >
-              </li>
-              <li>
-                Inline explanations<span class="prose__soft">
-                  to clearly show how the AI generated the metric.</span
-                >
-              </li>
-              <li>
-                <span class="prose__soft">The option for </span>advanced users to manually adjust the
-                formula<span class="prose__soft"> if desired.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--narrow">
-        <h2 class="section__title">Impact</h2>
-        <p class="prose">
-          <span
-            >User feedback showed increased confidence in data exploration, thanks to AI guidance
-            when users were unsure where to start.</span
-          >{' '}<span class="prose__soft"
-            >Fewer support tickets about metric creation indicated the feature effectively solved a
-            major pain point, helping Graphext empower non-technical users to extract valuable
-            insights independently.</span
-          >
-        </p>
-      </section>
-
+      </div>
 
       <MoreProjects current="ai-for-creating-metrics" />
     </main>
@@ -796,7 +812,7 @@ const anchoCompleto = '(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)
     }
 
     .process {
-      grid-column: 3 / span 8;
+      grid-column: 1 / span 8;
       max-width: none;
       margin-inline: 0;
     }

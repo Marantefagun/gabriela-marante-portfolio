@@ -477,3 +477,71 @@ body {
     --size-step: 36px;
   }
 }
+
+/* ============================================================
+   Páginas de proyecto con índice lateral (ProjectIndex.astro)
+   Debajo de la portada, el contenido va en .case: en escritorio el
+   índice ocupa las 3 primeras columnas de una rejilla de 12, fijo al
+   hacer scroll, y el contenido las 9 restantes. Por debajo de 1200px
+   el índice se oculta y el contenido ocupa todo el ancho.
+   ============================================================ */
+
+.case {
+  display: flex;
+  flex-direction: column;
+}
+
+.case__content,
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-band);
+  min-width: 0;
+}
+
+/* Rótulo de grupo en el contenido: "01 Context". */
+.group__label {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+}
+
+.group__num {
+  margin-right: 0.35em;
+  color: var(--color-brand);
+}
+
+/* El rótulo va pegado al primer bloque del grupo, no a una banda. */
+.group__label + * {
+  margin-top: calc(var(--space-2) - var(--space-band));
+}
+
+/* Al saltar desde el índice, el título no queda pegado al borde. */
+.case__content [id] {
+  scroll-margin-top: var(--space-band);
+}
+
+.case__index {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .case {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-3);
+    align-items: start;
+  }
+
+  .case__index {
+    display: block;
+    position: sticky;
+    top: var(--space-band);
+    grid-column: 1 / span 3;
+  }
+
+  .case__content {
+    grid-column: 4 / -1;
+  }
+}

@@ -66,7 +66,7 @@ const previsualizacion = new URL(image ?? '/og/portada.jpg', Astro.site);
     <PageLoader />
 
     <div class="cursor" data-cursor aria-hidden="true">
-      View
+      <span data-cursor-texto>View</span>
       <svg viewBox="0 0 12 12" fill="none">
         <path
           d="M3 9L9 3M9 3H4.5M9 3V7.5"
@@ -126,6 +126,11 @@ const previsualizacion = new URL(image ?? '/og/portada.jpg', Astro.site);
         if (etiqueta) {
           const sobreEnlace = destino?.closest?.('[data-cursor-zona]');
           if (sobreEnlace) {
+            /* El texto sale de la marca: data-cursor-zona="Open press
+               review"; vacía, "View". */
+            const texto = (sobreEnlace as HTMLElement).dataset.cursorZona || 'View';
+            const rotulo = etiqueta.querySelector('[data-cursor-texto]');
+            if (rotulo && rotulo.textContent !== texto) rotulo.textContent = texto;
             cursorPendiente = { x: evento.clientX, y: evento.clientY };
             etiqueta.dataset.visible = '';
             if (!pendiente) pendiente = requestAnimationFrame(pintar);
