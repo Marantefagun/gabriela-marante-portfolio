@@ -3,7 +3,7 @@
    Pepper Advantage. De momento solo texto: las imágenes llegarán
    después. Lo que va entre [corchetes] son datos pendientes de
    confirmar. */
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import hero from '../../assets/projects/continuum/hero.png';
 import primitiveTokens from '../../assets/projects/continuum/primitive-tokens.png';
@@ -17,6 +17,34 @@ import SiteNav from '../../components/SiteNav.astro';
 import MoreProjects from '../../components/project/MoreProjects.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
 import ProjectIndex from '../../components/project/ProjectIndex.astro';
+
+// Cuadros de la columna Light (primitivos) en semantic-tokens.png, en píxeles
+// de la imagen original (2972×1962): [x, y, ancho, alto]. En hover cada cuadro
+// se levanta con un mini zoom; por defecto la imagen se ve igual.
+const tokensW = 2972;
+const tokensH = 1962;
+const tokenChips = [
+  [1348, 392, 496, 76],
+  [1348, 514, 496, 76],
+  [1348, 638, 482, 76],
+  [1348, 760, 496, 76],
+  [1348, 1054, 482, 76],
+  [1348, 1178, 482, 76],
+  [1348, 1300, 482, 76],
+  [1348, 1424, 496, 76],
+  [1348, 1546, 496, 76],
+  [1348, 1670, 476, 76],
+];
+const tokensBg = await getImage({ src: semanticTokens, width: 2972, format: 'webp', quality: 100 });
+const chipStyle = ([x, y, w, h]: number[]) =>
+  [
+    `left:${(x / tokensW) * 100}%`,
+    `top:${(y / tokensH) * 100}%`,
+    `width:${(w / tokensW) * 100}%`,
+    `height:${(h / tokensH) * 100}%`,
+    `background-size:${(tokensW / w) * 100}% auto`,
+    `background-position:${(x / (tokensW - w)) * 100}% ${(y / (tokensH - h)) * 100}%`,
+  ].join(';');
 
 const indice = [
   { num: '01', label: 'Context', items: [{ id: 'problem', label: 'The Problem' }, { id: 'role', label: 'My Role' }] },
@@ -217,15 +245,18 @@ const indice = [
               format="webp"
               quality={100}
             />
-            <Image
-              class="figure figure--tokens"
-              src={semanticTokens}
-              alt="Panel de variables de Figma: colección Semantic-Color-Tokens con 353 variables agrupadas por componente (Basics, Breadcrumb, Buttons…); cada token, como text-default o bg-hover, apunta a un color de la paleta base en modo claro y oscuro."
-              widths={[1200, 1800, 2972]}
-              sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
-              format="webp"
-              quality={100}
-            />
+            <div class="tokens-hover figure--tokens" style={`--tokens-bg:url(${tokensBg.src})`}>
+              <Image
+                class="figure"
+                src={semanticTokens}
+                alt="Panel de variables de Figma: colección Semantic-Color-Tokens con 353 variables agrupadas por componente (Basics, Breadcrumb, Buttons…); cada token, como text-default o bg-hover, apunta a un color de la paleta base en modo claro y oscuro."
+                widths={[1200, 1800, 2972]}
+                sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+                format="webp"
+                quality={100}
+              />
+              {tokenChips.map((c) => <span class="tokens-hover__chip" style={chipStyle(c)} aria-hidden="true" />)}
+            </div>
           </section>
 
           <section class="section" id="why-type">
@@ -480,6 +511,43 @@ const indice = [
 
   .figure--tokens {
     margin-top: var(--space-3);
+  }
+
+  /* ---------- Tokens: relieve en hover sobre los primitivos ---------- */
+
+  .tokens-hover {
+    position: relative;
+  }
+
+  .tokens-hover__chip {
+    position: absolute;
+    border-radius: 2.6% / 16%;
+    background-image: var(--tokens-bg);
+    background-repeat: no-repeat;
+    opacity: 0;
+    cursor: pointer;
+    transform-origin: center;
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 120ms linear;
+  }
+
+  @media (hover: hover) {
+    .tokens-hover__chip:hover {
+      opacity: 1;
+      transform: translateY(-6%) scale(1.12);
+      box-shadow:
+        0 0.6vw 1.4vw rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.35);
+      z-index: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tokens-hover__chip {
+      transition: none;
+    }
   }
 
   /* ---------- Hueco de la imagen principal ---------- */
