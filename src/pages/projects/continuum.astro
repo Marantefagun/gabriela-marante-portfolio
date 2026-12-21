@@ -10,6 +10,8 @@ import primitiveTokens from '../../assets/projects/continuum/primitive-tokens.pn
 import semanticTokens from '../../assets/projects/continuum/semantic-tokens.png';
 import typography from '../../assets/projects/continuum/typography.png';
 import accessibility from '../../assets/projects/continuum/accessibility.png';
+import oldDocumentation from '../../assets/projects/continuum/old-documentation.png';
+import portalApplied from '../../assets/projects/continuum/portal-applied.png';
 import catalystBefore from '../../assets/projects/continuum/catalyst-before.png';
 import SiteNav from '../../components/SiteNav.astro';
 import MoreProjects from '../../components/project/MoreProjects.astro';
@@ -107,6 +109,19 @@ const indice = [
               <figcaption class="shot__caption">
                 Before Continuum, this Figma page was Catalyst’s only source of truth: loose logos, icons
                 and coloured pills, with no tokens, styles or components.
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <Image
+                class="figure"
+                src={oldDocumentation}
+                alt="Lienzo de Figma del LMS con pantallas sueltas agrupadas por tema (Vulnerability, Invoice, Case Ownership), sin flujos ni anotaciones."
+                widths={[1200, 2400, 3804]}
+                sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+                format="png"
+              />
+              <figcaption class="shot__caption">
+                This is how design work used to be documented: screens dropped on a canvas, with no flows, states or notes on what happens next.
               </figcaption>
             </figure>
           </section>
@@ -278,10 +293,25 @@ const indice = [
                   class="prose__soft"
                   >The token library lives both in Figma and in code, replicated in the Syncfusion
                   libraries. This saved design time and made new work faster to design, review and
-                  ship.</span
+                  ship. I also set a new way to document work in Figma: flows laid out side by side,
+                  with notes on where each flow starts and ends, its states and what every click
+                  does.</span
                 >
               </li>
             </ul>
+            <figure class="shot">
+              <Image
+                class="figure"
+                src={portalApplied}
+                alt="Continuum aplicado a Portal en Figma: paso 2 del formulario de ingresos y gastos, con flechas entre pantallas y una nota de desarrollo que explica el estado al añadir un nuevo tipo de ingreso."
+                widths={[1200, 2400, 3804]}
+                sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+                format="png"
+              />
+              <figcaption class="shot__caption">
+                Continuum applied to Portal, the B2C product where customers review their finances, make payments and get financial help.
+              </figcaption>
+            </figure>
           </section>
           </div>
 
