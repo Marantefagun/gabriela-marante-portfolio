@@ -6,6 +6,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import hero from '../../assets/projects/continuum/hero.png';
+import primitiveTokens from '../../assets/projects/continuum/primitive-tokens.png';
 import semanticTokens from '../../assets/projects/continuum/semantic-tokens.png';
 import typography from '../../assets/projects/continuum/typography.png';
 import accessibility from '../../assets/projects/continuum/accessibility.png';
@@ -183,6 +184,14 @@ const indice = [
                 </li>
               </ul>
             </div>
+            <Image
+              class="figure figure--tokens"
+              src={primitiveTokens}
+              alt="Colección Primitive en Figma con 97 variables: la paleta base de azules del 100 (D9EAFB) al 900 (032262), seguida de los verdes."
+              widths={[1200, 1800, 2978]}
+              sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+              format="png"
+            />
             <Image
               class="figure figure--tokens"
               src={semanticTokens}
