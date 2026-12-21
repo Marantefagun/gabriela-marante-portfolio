@@ -164,9 +164,26 @@ const COLUMNAS = 10;
     let ultimoY = -1;
     let pedido = 0;
 
+    /* Geometría de las columnas: solo cambia al redimensionar, así que
+       se mide una vez y no en cada fotograma de scroll (leerla después
+       de mover las columnas obligaba a recalcular la maquetación). */
+    let cols: HTMLElement[] = [];
+    let geo: { left: number; width: number }[] = [];
+    let origen = 0;
+    const medir = () => {
+      cols = todas.filter((c) => c.offsetParent !== null);
+      geo = cols.map((c) => ({ left: c.offsetLeft, width: c.offsetWidth }));
+      origen = pintura.getBoundingClientRect().left;
+    };
+    medir();
+
+    /* Último estado pintado: si no cambia nada (footer aún lejos), no se
+       toca el DOM y el scroll del resto de la página va libre. */
+    let pintado = '';
+    let claro = false;
+
     const pintar = () => {
       pedido = 0;
-      const cols = todas.filter((c) => c.offsetParent !== null);
       const n = cols.length;
       const r = bf.getBoundingClientRect();
       const vh = window.innerHeight;
@@ -179,41 +196,49 @@ const COLUMNAS = 10;
       if (actual.length !== n) actual = fin.map(() => vh);
 
       let seguir = false;
-      const capas: string[] = [];
-      const posiciones: string[] = [];
-      const anchos: string[] = [];
-
-      cols.forEach((col, i) => {
+      const ys: number[] = [];
+      cols.forEach((_, i) => {
         const local = suave(limitar((p - i * RETRASO) / tramo));
         const objetivo = vh + (fin[i] * vh - vh) * local;
         actual[i] += (objetivo - actual[i]) * (reducido ? 1 : 0.18);
         if (Math.abs(objetivo - actual[i]) < 0.5) actual[i] = objetivo;
         else seguir = true;
-
-        const y = actual[i];
-        col.style.transform = `translateY(${y}px)`;
-
-        const desde = y + MASCARA * vh;
-        capas.push(`linear-gradient(to bottom, transparent ${desde}px, #000 ${desde + 0.04 * vh}px)`);
-        posiciones.push(`${col.offsetLeft}px 0`);
-        anchos.push(`${col.offsetWidth + 1}px 100%`);
+        ys.push(actual[i]);
       });
-
-      const m = pintura.style;
-      m.setProperty('mask-image', capas.join(','));
-      m.setProperty('-webkit-mask-image', capas.join(','));
-      m.setProperty('mask-position', posiciones.join(','));
-      m.setProperty('-webkit-mask-position', posiciones.join(','));
-      m.setProperty('mask-size', anchos.join(','));
-      m.setProperty('-webkit-mask-size', anchos.join(','));
 
       /* El cursor pasa a blanco cuando está sobre lo oscuro. */
-      const bajo = cols.find((c) => {
-        const b = c.getBoundingClientRect();
-        return ultimoX >= b.left && ultimoX < b.right;
-      });
-      const yBajo = bajo ? actual[cols.indexOf(bajo)] + MASCARA * vh : Infinity;
-      document.documentElement.toggleAttribute('data-sq-claro', ultimoY > yBajo);
+      const x = ultimoX - origen;
+      const iBajo = geo.findIndex((g) => x >= g.left && x < g.left + g.width);
+      const yBajo = iBajo >= 0 ? ys[iBajo] + MASCARA * vh : Infinity;
+      const ahoraClaro = ultimoY > yBajo;
+      if (ahoraClaro !== claro) {
+        claro = ahoraClaro;
+        document.documentElement.toggleAttribute('data-sq-claro', claro);
+      }
+
+      const firma = `${vh}|${ys.map((y) => y.toFixed(1)).join(',')}`;
+      if (firma !== pintado) {
+        pintado = firma;
+        const capas: string[] = [];
+        const posiciones: string[] = [];
+        const anchos: string[] = [];
+        cols.forEach((col, i) => {
+          const y = ys[i];
+          col.style.transform = `translateY(${y}px)`;
+          const desde = y + MASCARA * vh;
+          capas.push(`linear-gradient(to bottom, transparent ${desde}px, #000 ${desde + 0.04 * vh}px)`);
+          posiciones.push(`${geo[i].left}px 0`);
+          anchos.push(`${geo[i].width + 1}px 100%`);
+        });
+
+        const m = pintura.style;
+        m.setProperty('mask-image', capas.join(','));
+        m.setProperty('-webkit-mask-image', capas.join(','));
+        m.setProperty('mask-position', posiciones.join(','));
+        m.setProperty('-webkit-mask-position', posiciones.join(','));
+        m.setProperty('mask-size', anchos.join(','));
+        m.setProperty('-webkit-mask-size', anchos.join(','));
+      }
 
       if (seguir) pedir();
     };
@@ -229,13 +254,19 @@ const COLUMNAS = 10;
     };
 
     window.addEventListener('scroll', pedir, { passive: true });
-    window.addEventListener('resize', pedir);
+    const alRedimensionar = () => {
+      medir();
+      pintado = '';
+      pedir();
+    };
+
+    window.addEventListener('resize', alRedimensionar);
     window.addEventListener('pointermove', alMover, { passive: true });
     pintar();
 
     limpiar = () => {
       window.removeEventListener('scroll', pedir);
-      window.removeEventListener('resize', pedir);
+      window.removeEventListener('resize', alRedimensionar);
       window.removeEventListener('pointermove', alMover);
       cancelAnimationFrame(pedido);
       document.documentElement.removeAttribute('data-sq-claro');

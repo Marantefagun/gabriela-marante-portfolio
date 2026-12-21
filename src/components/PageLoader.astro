@@ -3,7 +3,7 @@
    puñado de píxeles sueltos: unos se tocan solo por la esquina y otros
    van de lado. Cada uno lleva el degradado del footer (lila, rosa,
    magenta, índigo y gris oscuro), que se desliza suave en vertical, unos
-   hacia arriba y otros hacia abajo. Aparece al entrar en la web y en cada cambio de página;
+   hacia arriba y otros hacia abajo. Aparece al entrar en la web y en los cambios de página que tardan;
    transition:persist la mantiene viva entre navegaciones. */
 const cuadrados = [
   { fila: 1, col: 1, sube: true },
@@ -105,30 +105,52 @@ const cuadrados = [
 </style>
 
 <script>
-  /* Tiempo mínimo a la vista, para que la ola se vea entera y no parpadee. */
-  const MINIMO_INICIO = 600;
-  const MINIMO_NAVEGACION = 600;
+  /* Primera visita: la pantalla de carga se ve un momento corto y se
+     quita en cuanto la página está lista para leerse (HTML y tipografía),
+     sin esperar a que bajen todas las imágenes, que ya cargan solas
+     según se llega a ellas. Tope de 2,5 s por si la red va lenta. */
+  const MINIMO_INICIO = 400;
+  const TOPE_INICIO = 2500;
+
+  /* Al navegar dentro de la web solo aparece si el cambio tarda: con la
+     página ya descargada al pasar el ratón, lo normal es que no haga
+     falta y se pasa directamente. Si llega a salir, se queda lo justo
+     para que no parpadee. */
+  const ESPERA_NAVEGACION = 220;
+  const MINIMO_NAVEGACION = 350;
 
   const loader = () => document.querySelector<HTMLElement>('[data-loader]');
-  let desde = performance.now();
+  let desde = 0;
+  let mostrado = true;
+  let aviso = 0;
   let primera = true;
 
   document.addEventListener('astro:before-preparation', () => {
-    desde = performance.now();
-    loader()?.classList.add('is-on');
+    clearTimeout(aviso);
+    mostrado = false;
+    aviso = window.setTimeout(() => {
+      desde = performance.now();
+      mostrado = true;
+      loader()?.classList.add('is-on');
+    }, ESPERA_NAVEGACION);
   });
 
+  const ocultar = (minimo: number) => {
+    clearTimeout(aviso);
+    if (!mostrado) return;
+    const resta = Math.max(0, minimo - (performance.now() - desde));
+    setTimeout(() => loader()?.classList.remove('is-on'), resta);
+  };
+
   document.addEventListener('astro:page-load', () => {
-    const minimo = primera ? MINIMO_INICIO : MINIMO_NAVEGACION;
-    const ocultar = () => {
-      const resta = Math.max(0, minimo - (performance.now() - desde));
-      setTimeout(() => loader()?.classList.remove('is-on'), resta);
-    };
-    if (primera && document.readyState !== 'complete') {
-      window.addEventListener('load', ocultar, { once: true });
-    } else {
-      ocultar();
+    if (!primera) {
+      ocultar(MINIMO_NAVEGACION);
+      return;
     }
     primera = false;
+    const tope = new Promise((listo) => setTimeout(listo, TOPE_INICIO));
+    Promise.race([document.fonts?.ready ?? Promise.resolve(), tope]).then(() =>
+      ocultar(MINIMO_INICIO),
+    );
   });
 </script>
