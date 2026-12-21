@@ -48,7 +48,7 @@
   }
 
   .sq[data-mode='project'] {
-    --w: 118px;
+    --w: var(--w-zona, 118px);
     --h: 34px;
     border-radius: 0;
   }
@@ -102,7 +102,16 @@
        otra enseguida, la etiqueta no llega a cerrarse. */
     const modoEn = (x: number, y: number) => {
       const bajo = document.elementFromPoint(x, y) as HTMLElement | null;
-      if (bajo?.closest?.('[data-cursor-zona]')) {
+      const zona = bajo?.closest?.<HTMLElement>('[data-cursor-zona]');
+      if (zona) {
+        /* El texto sale de la marca (data-cursor-zona="Open press
+           review"); vacía, "View project". El ancho se ajusta al texto. */
+        const texto = zona.dataset.cursorZona || 'View project';
+        const rotulo = sq.querySelector<HTMLElement>('.sq__label');
+        if (rotulo && rotulo.textContent !== texto) {
+          rotulo.textContent = texto;
+          sq.style.setProperty('--w-zona', `${Math.ceil(rotulo.scrollWidth) + 28}px`);
+        }
         clearTimeout(salida);
         salida = 0;
         sq.dataset.mode = 'project';
