@@ -9,6 +9,7 @@ import hero from '../../assets/projects/continuum/hero.png';
 import semanticTokens from '../../assets/projects/continuum/semantic-tokens.png';
 import typography from '../../assets/projects/continuum/typography.png';
 import accessibility from '../../assets/projects/continuum/accessibility.png';
+import catalystBefore from '../../assets/projects/continuum/catalyst-before.png';
 import SiteNav from '../../components/SiteNav.astro';
 import MoreProjects from '../../components/project/MoreProjects.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
@@ -93,6 +94,20 @@ const indice = [
                 </li>
               </ul>
             </div>
+            <figure class="shot">
+              <Image
+                class="figure"
+                src={catalystBefore}
+                alt="Página de Figma que Catalyst usaba como fuente de verdad: opciones de logo, una fila de pills de colores Lorem Ipsum y filas de iconos sueltos, sin tokens ni componentes."
+                widths={[1200, 1854]}
+                sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+                format="png"
+              />
+              <figcaption class="shot__caption">
+                Before Continuum, this Figma page was Catalyst’s only source of truth: loose logos, icons
+                and coloured pills, with no tokens, styles or components.
+              </figcaption>
+            </figure>
           </section>
 
           <section class="section" id="role">
@@ -406,6 +421,19 @@ const indice = [
     width: 100%;
     height: auto;
     border-radius: var(--radius-lg);
+  }
+
+  .shot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: var(--space-3) 0 0;
+  }
+
+  .shot__caption {
+    color: var(--color-muted);
+    font-size: var(--text-body);
+    line-height: 1.5;
   }
 
   .figure--tokens {
