@@ -7,6 +7,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import hero from '../../assets/projects/continuum/hero.png';
 import semanticTokens from '../../assets/projects/continuum/semantic-tokens.png';
+import typography from '../../assets/projects/continuum/typography.png';
 import SiteNav from '../../components/SiteNav.astro';
 import MoreProjects from '../../components/project/MoreProjects.astro';
 import ProcessCard from '../../components/project/ProcessCard.astro';
@@ -203,6 +204,14 @@ const indice = [
                 and are easy to compare at a glance.</span
               >
             </p>
+            <Image
+              class="figure figure--tokens"
+              src={typography}
+              alt="Página Typography del design system en Figma: Inter y DM Sans, con los estilos Heading 1 a 6 y Body 1 a 3, su tamaño y altura de línea, un ejemplo y la guía de uso de cada uno."
+              widths={[800, 1200, 1600, 2480]}
+              sizes="(min-width: 1200px) 60vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+              quality={90}
+            />
           </section>
 
           <section class="section" id="why-accessibility">
