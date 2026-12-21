@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import ProjectTile from '../components/ProjectTile.astro';
 import BlueFooter from '../components/BlueFooter.astro';
 
+import continuum from '../assets/projects/continuum-cover.webp';
 import graphext1 from '../assets/projects/graphext-1.webp';
 import graphext2 from '../assets/projects/graphext-2.webp';
 import serinaOrb from '../assets/projects/serina-orb.webp';
@@ -31,25 +32,32 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
 
       <div class="work__grid">
         <ProjectTile
+          image={continuum}
+          alt="Portada de Continuum: una mano sostiene un iPhone con la app de Continuum: hipoteca residencial con saldo de 125.393,73 £, próximo pago y botón Make a payment."
+          title="Continuum Design System"
+          slug="continuum"
+          index={1}
+        />
+        <ProjectTile
           image={graphext1}
           alt="Portátil mostrando un panel de Graphext con flujos de integración de datos."
           title="Data Integration Flows"
           slug="data-integration-flows"
-          index={1}
+          index={2}
         />
         <ProjectTile
           image={graphext2}
           alt="Portátil sobre un escritorio con un cuadro de mando de métricas en Graphext."
           title="AI for Creating Metrics"
           slug="ai-for-creating-metrics"
-          index={2}
+          index={3}
         />
         <ProjectTile
           image={serinaOrb}
           alt="Persona con unas gafas de realidad virtual en un entorno clínico, usando Serina Orb."
           title="Serina Orb"
           slug="serina-orb"
-          index={3}
+          index={4}
           badge={ifDesignAward}
           badgeAlt="iF Design Award 2023"
         />
@@ -58,14 +66,14 @@ import ifDesignAward from '../assets/projects/if-design-award.webp';
           alt="Profesional sanitario sosteniendo una tableta con el panel de Nuba."
           title="Nuba"
           slug="nuba"
-          index={4}
+          index={5}
         />
         <ProjectTile
           image={bubblaOppo}
           alt="Dos móviles plegables de OPPO mostrando la aplicación Bubbla."
           title="BUBBLA x OPPO"
           slug="bubbla-x-oppo"
-          index={5}
+          index={6}
         />
       </div>
     </section>

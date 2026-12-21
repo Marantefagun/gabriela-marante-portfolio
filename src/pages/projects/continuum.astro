@@ -1,0 +1,508 @@
+---
+/* Caso de estudio: Continuum, el sistema de diseño del rebranding de
+   Pepper Advantage. De momento solo texto: las imágenes llegarán
+   después. Lo que va entre [corchetes] son datos pendientes de
+   confirmar. */
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import hero from '../../assets/projects/continuum/hero.png';
+import primitiveTokens from '../../assets/projects/continuum/primitive-tokens.png';
+import semanticTokens from '../../assets/projects/continuum/semantic-tokens.png';
+import typography from '../../assets/projects/continuum/typography.png';
+import accessibility from '../../assets/projects/continuum/accessibility.png';
+import oldDocumentation from '../../assets/projects/continuum/old-documentation.png';
+import portalApplied from '../../assets/projects/continuum/portal-applied.png';
+import catalystBefore from '../../assets/projects/continuum/catalyst-before.png';
+import SiteNav from '../../components/SiteNav.astro';
+import MoreProjects from '../../components/project/MoreProjects.astro';
+import ProcessCard from '../../components/project/ProcessCard.astro';
+import ProjectIndex from '../../components/project/ProjectIndex.astro';
+
+const indice = [
+  { num: '01', label: 'Context', items: [{ id: 'problem', label: 'The Problem' }, { id: 'role', label: 'My Role' }] },
+  { num: '02', label: 'Process', items: [{ id: 'process', label: 'How I solved it' }] },
+  {
+    num: '03',
+    label: 'Decisions',
+    items: [
+      { id: 'why-tokens', label: 'Semantic tokens' },
+      { id: 'why-type', label: 'Two typefaces' },
+      { id: 'why-accessibility', label: 'Accessibility' },
+    ],
+  },
+  { num: '04', label: 'Outcomes', items: [{ id: 'solution', label: 'Solution' }, { id: 'impact', label: 'Impact' }] },
+];
+---
+
+<Layout
+  title="Continuum — Gabriela Marante"
+  description="Continuum, el sistema de diseño detrás del rebranding de Pepper Advantage."
+>
+  <div class="shell" id="top">
+    <SiteNav />
+
+    <main class="main" data-scroll-suave>
+      <header class="intro">
+        <div class="intro__heading">
+          <h1 class="intro__title">Continuum Design System</h1>
+          <p class="intro__subtitle">One source of truth for the Pepper Advantage rebrand</p>
+        </div>
+        <Image
+          class="figure"
+          src={hero}
+          alt="Documentación de Continuum en Figma: variantes de checkbox y radio por tipo y estado (por defecto, hover, deshabilitado y foco) en modo claro y oscuro."
+          widths={[1200, 2000, 3110]}
+          sizes="(min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+          format="png"
+          loading="eager"
+        />
+      </header>
+
+      <div class="case">
+        <ProjectIndex groups={indice} />
+
+        <div class="case__content">
+          <div class="group" id="context">
+            <p class="group__label"><span class="group__num">01</span> Context</p>
+
+          <section class="section" id="problem">
+            <h2 class="section__title">The Problem</h2>
+            <div class="prose prose--problem">
+              <p>
+                <span
+                  >Pepper Advantage was rebranding, but its products had grown one by one, each with its
+                  own colours, type and components.</span
+                >{' '}<span class="prose__soft"
+                  >Portal, Insights, Catalyst, Allocate, Originate, Collateral and Citadel looked and
+                  behaved like seven different companies. This made it nearly impossible to:</span
+                >
+              </p>
+              <ul>
+                <li>
+                  Roll out the new brand consistently,{' '}<span class="prose__soft"
+                    >without redesigning every product screen by screen.</span
+                  >
+                </li>
+                <li>
+                  Ship features fast,{' '}<span class="prose__soft"
+                    >because designers and engineers kept rebuilding the same buttons, inputs and
+                    tables, each with slightly different states.</span
+                  >
+                </li>
+                <li>
+                  Guarantee accessible, readable financial data,{' '}<span class="prose__soft"
+                    >since contrast had never been studied for shapes, colour or text, not even for
+                    data.</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <Image
+                class="figure"
+                src={catalystBefore}
+                alt="Página de Figma que Catalyst usaba como fuente de verdad: opciones de logo, una fila de pills de colores Lorem Ipsum y filas de iconos sueltos, sin tokens ni componentes."
+                widths={[1200, 1854]}
+                sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+                format="png"
+              />
+              <figcaption class="shot__caption">
+                Before Continuum, this Figma page was Catalyst’s only source of truth: loose logos, icons
+                and coloured pills, with no tokens, styles or components.
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <Image
+                class="figure"
+                src={oldDocumentation}
+                alt="Lienzo de Figma del LMS con pantallas sueltas agrupadas por tema (Vulnerability, Invoice, Case Ownership), sin flujos ni anotaciones."
+                widths={[1200, 2400, 3804]}
+                sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+                format="png"
+              />
+              <figcaption class="shot__caption">
+                This is how design work used to be documented: screens dropped on a canvas, with no flows, states or notes on what happens next.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="section" id="role">
+            <h2 class="section__title">My Role</h2>
+            <p class="prose prose--role">
+              <span
+                >As Lead Product Designer at Pepper Advantage, I led Continuum, the design system behind
+                the rebrand, in a team of three designers.</span
+              >{' '}<span class="prose__soft"
+                >I shipped the first version in one month, then spent the year growing it with new
+                components, states, accessibility and documentation.</span
+              >
+            </p>
+          </section>
+          </div>
+
+          <div class="group" id="process-group">
+            <p class="group__label"><span class="group__num">02</span> Process</p>
+
+          <section class="section" id="process">
+            <h2 class="section__title">How I solved it</h2>
+            <ol class="cards">
+              <li>
+                <ProcessCard step={1} title="Audit" tone="warm">
+                  <p>No colour studies, three buttons, no tokens or instances in Figma. So I built one system instead of restyling each product.</p>
+                </ProcessCard>
+              </li>
+              <li>
+                <ProcessCard step={2} title="Foundations" tone="dark">
+                  <p>A teal-blue brand ramp, ten type styles and icons built from Lineicons, refined with AI.</p>
+                </ProcessCard>
+              </li>
+              <li>
+                <ProcessCard step={3} title="Tokens" tone="cool">
+                  <p>Primitive colours underneath, semantic tokens per component on top.</p>
+                </ProcessCard>
+              </li>
+              <li>
+                <ProcessCard step={4} title="States & Accessibility" tone="muted">
+                  <p>Every component ships with all its states, checked against WCAG AA.</p>
+                </ProcessCard>
+              </li>
+            </ol>
+          </section>
+          </div>
+
+          <div class="group" id="decisions">
+            <p class="group__label"><span class="group__num">03</span> Decisions</p>
+
+          <section class="section" id="why-tokens">
+            <h2 class="section__title">Why semantic tokens on top of primitives?</h2>
+            <div class="prose prose--why">
+              <p>
+                A rebrand is the moment a company learns how expensive hard-coded colours are. I
+                separated what a colour is from what it does. This allowed us to:
+              </p>
+              <ul>
+                <li>
+                  Change the brand once and see it everywhere,{' '}<span class="prose__soft"
+                    >without hunting hex values across seven products.</span
+                  >
+                </li>
+                <li>
+                  Give designers and engineers one shared language,{' '}<span class="prose__soft"
+                    >so “button primary hover” means the same thing in Figma and in code.</span
+                  >
+                </li>
+                <li>
+                  Keep every state predictable,{' '}<span class="prose__soft"
+                    >because each component has its own tokens for hover, selected, disabled and
+                    error.</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <Image
+              class="figure figure--tokens"
+              src={primitiveTokens}
+              alt="Colección Primitive en Figma con 97 variables: la paleta base de azules del 100 (D9EAFB) al 900 (032262), seguida de los verdes."
+              widths={[1200, 1800, 2978]}
+              sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+              format="png"
+            />
+            <Image
+              class="figure figure--tokens"
+              src={semanticTokens}
+              alt="Panel de variables de Figma: colección Semantic-Color-Tokens con 353 variables agrupadas por componente (Basics, Breadcrumb, Buttons…); cada token, como text-default o bg-hover, apunta a un color de la paleta base en modo claro y oscuro."
+              widths={[1200, 1800, 2972]}
+              sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+              format="png"
+            />
+          </section>
+
+          <section class="section" id="why-type">
+            <h2 class="section__title">Why two typefaces?</h2>
+            <p class="prose prose--why">
+              <span
+                >DM Sans gives titles the character of the new brand, while Inter stays legible at the
+                small sizes financial screens need.</span
+              >{' '}<span class="prose__soft"
+                >Inter also has same-width (tabular) figures, so balances and amounts line up in tables
+                and are easy to compare at a glance.</span
+              >
+            </p>
+            <Image
+              class="figure figure--tokens"
+              src={typography}
+              alt="Página Typography del design system en Figma: Inter y DM Sans, con los estilos Heading 1 a 6 y Body 1 a 3, su tamaño y altura de línea, un ejemplo y la guía de uso de cada uno."
+              widths={[1200, 1800, 2400, 3110]}
+              sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+              format="png"
+            />
+          </section>
+
+          <section class="section" id="why-accessibility">
+            <h2 class="section__title">Why accessibility as a rule, not a review?</h2>
+            <div class="prose prose--why">
+              <p>
+                Pepper Advantage products are used by customers checking their loans and by teams making
+                credit decisions, and they fall under the UK’s Consumer Duty, so every screen has to be
+                clear for every customer.
+              </p>
+              <p class="prose__soft">
+                I checked every token pair against WCAG AA (4.5:1 for text, 3:1 for controls and chart
+                marks) and documented the known misses. For example, the bright brand blue #009cb0
+                reaches only 3.29:1 on white, so data lines and points use the darker #006172 instead.
+              </p>
+            </div>
+            <Image
+              class="figure figure--tokens"
+              src={accessibility}
+              alt="Página Buttons del design system en Figma con las variantes primaria, secundaria y terciaria en modo claro y oscuro, y el plugin Stark comprobando el botón primario: contraste 14,9:1, que pasa AA y AAA."
+              widths={[1200, 1800, 2400, 3104]}
+              sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+              format="png"
+            />
+          </section>
+          </div>
+
+          <div class="group" id="outcomes">
+            <p class="group__label"><span class="group__num">04</span> Outcomes</p>
+
+          <section class="section" id="solution">
+            <h2 class="section__title">Solution</h2>
+            <ul class="prose prose--solution">
+              <li>One brand applied across seven products through a single Figma library.</li>
+              <li>A two-layer token system: primitive colours and semantic tokens per component.</li>
+              <li>Ten type styles with clear rules for when to use each.</li>
+              <li>One icon set, size scale and radius scale.</li>
+              <li>Components with every state designed and tested for WCAG AA.</li>
+            </ul>
+          </section>
+
+          <section class="section" id="impact">
+            <h2 class="section__title">Impact</h2>
+            <ul class="prose prose--impact">
+              <li>
+                Business: 5 products rebranded in 6 months.{' '}<span class="prose__soft"
+                  >Faster handoff and client demos.</span
+                >
+              </li>
+              <li>
+                Internal team: One library in Figma and code.{' '}<span class="prose__soft"
+                  >Flows now documented with states and next steps.</span
+                >
+              </li>
+            </ul>
+            <figure class="shot">
+              <Image
+                class="figure"
+                src={portalApplied}
+                alt="Continuum aplicado a Portal en Figma: paso 2 del formulario de ingresos y gastos, con flechas entre pantallas y una nota de desarrollo que explica el estado al añadir un nuevo tipo de ingreso."
+                widths={[1200, 2400, 2940]}
+                sizes="(min-width: 1200px) 75vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
+                format="png"
+              />
+              <figcaption class="shot__caption">
+                Continuum applied to Portal, the B2C product where customers review their finances, make payments and get financial help.
+              </figcaption>
+            </figure>
+          </section>
+          </div>
+
+        </div>
+      </div>
+
+      <MoreProjects current="continuum" />
+    </main>
+  </div>
+</Layout>
+
+<style>
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-band);
+  }
+
+  /* ---------- Portada ---------- */
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .intro__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .intro__title {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: var(--text-title);
+    font-weight: var(--weight-medium);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+
+  .intro__subtitle {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: var(--text-lead);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-default);
+  }
+
+  /* ---------- Secciones ---------- */
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+
+  .section__title {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+    font-weight: var(--weight-medium);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .prose {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: var(--text-lead);
+    font-weight: var(--weight-light);
+    line-height: var(--leading-default);
+  }
+
+  .prose__soft {
+    color: var(--color-muted);
+  }
+
+  .prose :global(p) {
+    margin: 0;
+  }
+
+  .prose :global(p + p),
+  .prose :global(p + ul),
+  .prose :global(p + ol) {
+    margin-top: 1.25em;
+    margin-top: 1lh;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0;
+    padding-left: 1.5em;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.5em;
+  }
+
+  .prose__sub {
+    margin-top: 0.5em;
+    list-style: lower-alpha;
+  }
+
+  /* La sección "The Problem" usa peso normal, no Light. */
+  .prose--problem {
+    font-weight: var(--weight-regular);
+  }
+
+  /* ---------- Tarjetas de proceso ---------- */
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ============================================================
+     Tablet
+     ============================================================ */
+
+  @media (min-width: 768px) {
+    .section {
+      gap: var(--space-3);
+    }
+
+    .intro {
+      gap: var(--space-4);
+    }
+
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* ============================================================
+     Escritorio
+     ============================================================ */
+
+  .figure {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .shot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: var(--space-3) 0 0;
+  }
+
+  .shot__caption {
+    color: var(--color-muted);
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+
+  .figure--tokens {
+    margin-top: var(--space-3);
+  }
+
+  /* ---------- Hueco de la imagen principal ---------- */
+
+  .intro__frame {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border: 1px dashed #cfcfcf;
+    background-color: #f2f2f2;
+  }
+
+  .intro__frame-label {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: var(--weight-regular);
+  }
+
+  @media (min-width: 1200px) {
+    .section__title,
+    .prose {
+      max-width: 46rem;
+    }
+
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .cards {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
+

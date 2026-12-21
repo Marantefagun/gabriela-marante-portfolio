@@ -10,6 +10,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  { slug: 'continuum', label: 'Continuum', published: true },
   { slug: 'data-integration-flows', label: 'Data Integration Flows', published: true },
   { slug: 'ai-for-creating-metrics', label: 'AI for Metrics', published: true },
   { slug: 'serina-orb', label: 'Serina Orb', published: true },
