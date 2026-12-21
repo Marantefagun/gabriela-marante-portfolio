@@ -7,6 +7,20 @@ export default defineConfig({
      previsualización: las redes sociales exigen rutas absolutas. */
   site: 'https://gabriela-marante.com',
 
+  /* Al pasar el ratón por un enlace interno, la página siguiente se
+     descarga por adelantado: al hacer clic ya está y el cambio es
+     casi inmediato. */
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
+
+  /* Sharp de siempre, más WebP sin pérdida para quality={100}
+     (ver src/lib/image-service.ts). */
+  image: {
+    service: { entrypoint: './src/lib/image-service.ts' },
+  },
+
   fonts: [
     {
       provider: fontProviders.google(),
